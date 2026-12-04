@@ -1,0 +1,177 @@
+{
+  "kpis": {
+    "cultures_identified": 55,
+    "sources_catalogued": 61,
+    "narratives_collected": 6,
+    "variants_documented": 76,
+    "motifs_indexed": 18,
+    "languages_covered": 55,
+    "primary_sources": 30,
+    "open_research_gaps": 5,
+    "verified_records": 76
+  },
+  "regional_matrix": [
+    {
+      "region_code": "REG-01",
+      "name_en": "Middle East & West Asia",
+      "name_fa": "خاورمیانه و غرب آسیا",
+      "communities": 4,
+      "variants": 11,
+      "sources": 9,
+      "oral_sources": 0,
+      "open_gaps": 0
+    },
+    {
+      "region_code": "REG-02",
+      "name_en": "North & East Africa",
+      "name_fa": "شمال و شرق آفریقا",
+      "communities": 4,
+      "variants": 5,
+      "sources": 5,
+      "oral_sources": 1,
+      "open_gaps": 0
+    },
+    {
+      "region_code": "REG-03",
+      "name_en": "Europe",
+      "name_fa": "اروپا",
+      "communities": 6,
+      "variants": 9,
+      "sources": 6,
+      "oral_sources": 0,
+      "open_gaps": 0
+    },
+    {
+      "region_code": "REG-04",
+      "name_en": "South Asia",
+      "name_fa": "جنوب آسیا",
+      "communities": 2,
+      "variants": 6,
+      "sources": 4,
+      "oral_sources": 1,
+      "open_gaps": 0
+    },
+    {
+      "region_code": "REG-05",
+      "name_en": "East Asia",
+      "name_fa": "شرق آسیا",
+      "communities": 5,
+      "variants": 6,
+      "sources": 6,
+      "oral_sources": 3,
+      "open_gaps": 0
+    },
+    {
+      "region_code": "REG-06",
+      "name_en": "Southeast Asia",
+      "name_fa": "جنوب شرق آسیا",
+      "communities": 5,
+      "variants": 5,
+      "sources": 5,
+      "oral_sources": 3,
+      "open_gaps": 1
+    },
+    {
+      "region_code": "REG-07",
+      "name_en": "Central America & Mexico (Mesoamerica)",
+      "name_fa": "آمریکای مرکزی و مکزیک",
+      "communities": 3,
+      "variants": 5,
+      "sources": 3,
+      "oral_sources": 0,
+      "open_gaps": 0
+    },
+    {
+      "region_code": "REG-08",
+      "name_en": "South America",
+      "name_fa": "آمریکای جنوبی",
+      "communities": 4,
+      "variants": 5,
+      "sources": 3,
+      "oral_sources": 1,
+      "open_gaps": 1
+    },
+    {
+      "region_code": "REG-09",
+      "name_en": "North America",
+      "name_fa": "آمریکای شمالی",
+      "communities": 6,
+      "variants": 6,
+      "sources": 3,
+      "oral_sources": 3,
+      "open_gaps": 0
+    },
+    {
+      "region_code": "REG-10",
+      "name_en": "Oceania",
+      "name_fa": "اقیانوسیه",
+      "communities": 4,
+      "variants": 6,
+      "sources": 4,
+      "oral_sources": 3,
+      "open_gaps": 1
+    },
+    {
+      "region_code": "REG-11",
+      "name_en": "Sub-Saharan Africa",
+      "name_fa": "آفریقای جنوب صحرا",
+      "communities": 7,
+      "variants": 7,
+      "sources": 4,
+      "oral_sources": 3,
+      "open_gaps": 1
+    },
+    {
+      "region_code": "REG-12",
+      "name_en": "North Asia & Circumpolar Arctic",
+      "name_fa": "آسیای شمالی و مناطق قطبی",
+      "communities": 5,
+      "variants": 5,
+      "sources": 2,
+      "oral_sources": 2,
+      "open_gaps": 1
+    }
+  ],
+  "open_gaps": [
+    {
+      "id": 1,
+      "region_code": "REG-06",
+      "category": "MISSING_ORAL_RECORDS",
+      "severity": "HIGH",
+      "description": "Mainland Southeast Asian indigenous minority oral cosmogonies (Karen, Hmong, Mon) not yet extracted into Pilot.",
+      "is_resolved": 0
+    },
+    {
+      "id": 2,
+      "region_code": "REG-08",
+      "category": "MISSING_ORAL_RECORDS",
+      "severity": "CRITICAL",
+      "description": "Amazonian and Southern Cone (Mapuche, Yanomami, Tupi-Guaraní) fire and underworld narratives require Wave-1 curation via AILLA.",
+      "is_resolved": 0
+    },
+    {
+      "id": 3,
+      "region_code": "REG-10",
+      "category": "COPYRIGHT_BLOCKED",
+      "severity": "HIGH",
+      "description": "Aboriginal Australian Dreaming full texts require formal community consent via AIATSIS before any text expansion beyond metadata.",
+      "is_resolved": 0
+    },
+    {
+      "id": 4,
+      "region_code": "REG-11",
+      "category": "UNEXAMINED_ARCHIVE",
+      "severity": "CRITICAL",
+      "description": "Central and East African Bantu/Nilotic flood and dragon/serpent narratives (Mwindo, Baganda, Luo) awaiting Wave-1 source extraction.",
+      "is_resolved": 0
+    },
+    {
+      "id": 5,
+      "region_code": "REG-12",
+      "category": "LANGUAGE_TRANSLATION_NEEDED",
+      "severity": "HIGH",
+      "description": "Sámi, Chukchi, and Evenki primary oral texts require Russian/Nordic-to-English scholarly verification.",
+      "is_resolved": 0
+    }
+  ]
+}

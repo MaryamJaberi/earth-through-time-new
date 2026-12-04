@@ -1,0 +1,50 @@
+{
+  "package_name": "Global Atlas of Myths, Legends & Traditional Narratives — Open Data Release v1.0.0",
+  "release_version": "1.0.0",
+  "taxonomy_version": "1.1.0",
+  "generated_at_utc": "2026-12-04T12:08:05.300789+00:00",
+  "export_role": "PUBLIC_READER",
+  "restricted_access_redaction_verified": true,
+  "license": {
+    "metadata_and_taxonomy": "CC BY-SA 4.0",
+    "software_and_schema": "Apache 2.0",
+    "indigenous_and_community_heritage": "Traditional Knowledge (TK) Labels & Community Consent Policy (Restricted records exported as metadata-only)"
+  },
+  "record_counts": {
+    "published_variants": 76,
+    "regions_covered": 12,
+    "kpis": {
+      "cultures_identified": 55,
+      "sources_catalogued": 61,
+      "narratives_collected": 6,
+      "variants_documented": 76,
+      "motifs_indexed": 18,
+      "languages_covered": 55,
+      "primary_sources": 30,
+      "open_research_gaps": 5,
+      "verified_records": 76
+    }
+  },
+  "files": [
+    {
+      "filename": "global_narrative_atlas_v1.0_public.json",
+      "bytes": 270878,
+      "sha256": "42b56e78002105da753b75cad36a56542aef48a8cdea2db8247a87ca49fc8155"
+    },
+    {
+      "filename": "global_narrative_atlas_v1.0_public.jsonld",
+      "bytes": 90280,
+      "sha256": "f65f6d0231180f113134eb082482242e2a722fdc1e53ace8e24d33e85ab44b4d"
+    },
+    {
+      "filename": "global_narrative_atlas_v1.0_public.csv",
+      "bytes": 15774,
+      "sha256": "83eab3ce7f059a94a61d5c550364feb4dae4ca6c618a323e5f92c720932cf6b5"
+    },
+    {
+      "filename": "global_coverage_report_v1.0.json",
+      "bytes": 4875,
+      "sha256": "e23dbb17f9213179fd3a0ac41bb03093f8f53551aa4e81608ba721a01e811cb5"
+    }
+  ]
+}

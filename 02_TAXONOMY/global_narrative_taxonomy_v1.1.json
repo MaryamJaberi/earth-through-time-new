@@ -1,0 +1,2548 @@
+{
+  "schema_metadata": {
+    "name": "Global Narrative Taxonomy",
+    "version": "1.1.0",
+    "document_id": "DOC-03",
+    "project": "Global Atlas of Myths, Legends & Traditional Narratives",
+    "canonical_metadata_language": "en",
+    "multilingual_policy": "English canonical labels paired with native titles, original scripts, and unlimited translations.",
+    "classification_principles": [
+      "Multi-select across genres, themes, motifs, cultures, and religious traditions.",
+      "Open and extensible: regional subgenres and indigenous categories may be added without breaking schema.",
+      "Internal project codes never depend on external index IDs (ATU, Thompson, Berezkin, Wikidata, PeriodO)."
+    ],
+    "last_updated": "2026-12-03",
+    "status": "GATE_4_FROZEN_AFTER_PILOT_QA",
+    "changelog_v1_1": [
+      "Added TMP-07 (oral_composition_range) to separate ancient structured oral composition (e.g., Rigveda, Avesta) from physical writing and modern ethnographic recording.",
+      "Added DIV-07 (Performance & Ritual Context Differences) to variant_divergence_axes.",
+      "Expanded pilot_motif_seed_catalog from 10 to 14 verified motifs (MOT-00001..MOT-00014)."
+    ]
+  },
+  "genres": [
+    {
+      "code": "GEN-01",
+      "label_en": "Myth",
+      "label_fa": "اسطوره",
+      "definition": "Foundational sacred or cosmological narratives explaining the origins of the universe, deities, humanity, death, and cosmic order.",
+      "subgenres": [
+        {
+          "code": "GEN-01.1",
+          "label_en": "Cosmogony & Creation Myth",
+          "label_fa": "اسطوره آفرینش و کیهان‌زایی",
+          "level_3": [
+            {
+              "code": "GEN-01.1.1",
+              "label_en": "Ex Nihilo & Divine Word Creation",
+              "level_4": [
+                "Spoken Creation",
+                "Thought/Dream Creation",
+                "Breath/Emanation Creation"
+              ]
+            },
+            {
+              "code": "GEN-01.1.2",
+              "label_en": "Cosmic Egg & World Parents",
+              "level_4": [
+                "World Egg Hatching",
+                "Separation of Sky and Earth",
+                "Emergence from Primordial Waters"
+              ]
+            },
+            {
+              "code": "GEN-01.1.3",
+              "label_en": "Earth-Diver & Primordial Sacrifice",
+              "level_4": [
+                "Animal Earth-Diver",
+                "Dismemberment of Primordial Giant",
+                "Chaoskampf Order-Creation"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "GEN-01.2",
+          "label_en": "Theogony & Divine Cycles",
+          "label_fa": "تبارشناسی خدایان و چرخه ایزدان",
+          "level_3": [
+            {
+              "code": "GEN-01.2.1",
+              "label_en": "Succession & Generation of Deities",
+              "level_4": [
+                "Overthrow of Elder Gods",
+                "Divine Marriage & Offspring",
+                "Partition of Cosmic Realms"
+              ]
+            },
+            {
+              "code": "GEN-01.2.2",
+              "label_en": "Dying and Rising Deity Cycles",
+              "level_4": [
+                "Seasonal Vegetation Cycle",
+                "Descent & Ransom of Deity"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "GEN-01.3",
+          "label_en": "Anthropogony & Cultural Origins",
+          "label_fa": "منشأ انسان و فرهنگ",
+          "level_3": [
+            {
+              "code": "GEN-01.3.1",
+              "label_en": "Creation of Humanity",
+              "level_4": [
+                "Shaped from Clay/Earth",
+                "Born from Trees/Plants",
+                "Emergence from Underworld"
+              ]
+            },
+            {
+              "code": "GEN-01.3.2",
+              "label_en": "Origin of Death & Mortality",
+              "level_4": [
+                "Failed Message of Immortality",
+                "Forbidden Fruit/Taboo Breach",
+                "Shedding Skin Lost"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "GEN-01.4",
+          "label_en": "Eschatology & Cosmic Catastrophe",
+          "label_fa": "فاجعه کیهانی و آخرالزمان",
+          "level_3": [
+            {
+              "code": "GEN-01.4.1",
+              "label_en": "Deluge & Great Cataclysm",
+              "level_4": [
+                "Universal Flood",
+                "Great Winter/Fimbulwinter",
+                "World Conflagration"
+              ]
+            },
+            {
+              "code": "GEN-01.4.2",
+              "label_en": "End of Time & World Renewal",
+              "level_4": [
+                "Final Cosmic Battle",
+                "Cyclic Destruction & Rebirth"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GEN-02",
+      "label_en": "Epic",
+      "label_fa": "حماسه",
+      "definition": "Extended narrative poems or prose cycles chronicling heroic deeds, wars, royal lineages, great journeys, and collective destinies.",
+      "subgenres": [
+        {
+          "code": "GEN-02.1",
+          "label_en": "Heroic & Martial Epic",
+          "label_fa": "حماسه پهلوانی و جنگی",
+          "level_3": [
+            {
+              "code": "GEN-02.1.1",
+              "label_en": "Monster-Slaying & Quest Epic",
+              "level_4": [
+                "Search for Immortality",
+                "Seven Labors / Trials",
+                "Liberation of Homeland"
+              ]
+            },
+            {
+              "code": "GEN-02.1.2",
+              "label_en": "Siege & Dynastic War Epic",
+              "level_4": [
+                "Coalition War Cycle",
+                "Fratricidal Civil War",
+                "Tragic Duel (Father vs. Son)"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "GEN-02.2",
+          "label_en": "National & Dynastic Epic",
+          "label_fa": "حماسه ملی و شاهنامه‌ای",
+          "level_3": [
+            {
+              "code": "GEN-02.2.1",
+              "label_en": "Royal Chronicle Cycle",
+              "level_4": [
+                "Founding Monarch Cycle",
+                "Golden Age & Fall"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "GEN-02.3",
+          "label_en": "Religious & Mythic Epic",
+          "label_fa": "حماسه دینی و اسطوره‌ای",
+          "level_3": [
+            {
+              "code": "GEN-02.3.1",
+              "label_en": "Divine Incarnation & Dharma War",
+              "level_4": [
+                "Cosmic Duty Epic",
+                "Sacred Pilgrimage Epic"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GEN-03",
+      "label_en": "Folktale",
+      "label_fa": "افسانه عامیانه",
+      "definition": "Traditional secular oral narratives featuring magic, cleverness, talking animals, family trials, courtship, and transformation.",
+      "subgenres": [
+        {
+          "code": "GEN-03.1",
+          "label_en": "Tales of Magic & Wonder",
+          "label_fa": "داستان‌های جادویی",
+          "level_3": [
+            {
+              "code": "GEN-03.1.1",
+              "label_en": "Supernatural Adversaries & Helpers",
+              "level_4": [
+                "Dragon/Ogre Slayer",
+                "Animal Bridegroom/Bride",
+                "Magic Object Quest"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "GEN-03.2",
+          "label_en": "Animal Tales",
+          "label_fa": "داستان‌های حیوانات",
+          "level_3": [
+            {
+              "code": "GEN-03.2.1",
+              "label_en": "Clever vs. Foolish Beasts",
+              "level_4": [
+                "Wild Animals",
+                "Domestic & Wild Encounters",
+                "Birds & Fish Cycles"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "GEN-03.3",
+          "label_en": "Realistic, Domestic & Humorous Folktales",
+          "label_fa": "داستان‌های خانوادگی، خنده‌دار و واقع‌گرا",
+          "level_3": [
+            {
+              "code": "GEN-03.3.1",
+              "label_en": "Cleverness & Marital Riddles",
+              "level_4": [
+                "Clever Peasant/Girl",
+                "Foolish Numskull Tales",
+                "Cumulative/Formula Tales"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GEN-04",
+      "label_en": "Fairy Tale",
+      "label_fa": "قصه پریان",
+      "definition": "Enchantment-centered wonder narratives involving fairies, curses, magical metamorphosis, and wish fulfillment.",
+      "subgenres": [
+        {
+          "code": "GEN-04.1",
+          "label_en": "Enchantment & Disenchantment",
+          "label_fa": "طلسم و طلسم‌شکنی",
+          "level_3": [
+            {
+              "code": "GEN-04.1.1",
+              "label_en": "Transformed Lovers & Relatives",
+              "level_4": [
+                "Curse Broken by Devotion",
+                "Persecuted Heroine (Cinderella Cycle)",
+                "Sleeping Enchantment"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "GEN-04.2",
+          "label_en": "Otherworld Fairy Encounters",
+          "label_fa": "مواجهه با جهان پریان",
+          "level_3": [
+            {
+              "code": "GEN-04.2.1",
+              "label_en": "Pacts, Gifts & Time Dilation",
+              "level_4": [
+                "Changeling Narratives",
+                "Fairy Midwife",
+                "Supernatural Time Lapse"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GEN-05",
+      "label_en": "Legend",
+      "label_fa": "افسانه محلی و اسطوره‌وار",
+      "definition": "Narratives anchored in real or supposedly real historical places, founders, local heroes, sacred shrines, or extraordinary local events.",
+      "subgenres": [
+        {
+          "code": "GEN-05.1",
+          "label_en": "Local Hero & Outlaw Legends",
+          "label_fa": "قهرمانان محلی",
+          "level_3": [
+            {
+              "code": "GEN-05.1.1",
+              "label_en": "Noble Bandit & Folk Protector",
+              "level_4": [
+                "Resistance Hero",
+                "Sleeping King Under Mountain"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "GEN-05.2",
+          "label_en": "Place, Shrine & Foundation Legends",
+          "label_fa": "افسانه مکان‌ها و بنیان‌گذاری",
+          "level_3": [
+            {
+              "code": "GEN-05.2.1",
+              "label_en": "City & Landmark Origins",
+              "level_4": [
+                "Sunken City Legend",
+                "Sacred Spring/Mountain Legend",
+                "Hidden Treasure Site"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GEN-06",
+      "label_en": "Sacred Narrative",
+      "label_fa": "روایت دینی و مقدس",
+      "definition": "Narratives held as sacred, revealed, scriptural, or canonically authoritative by a living or historical religious tradition.",
+      "subgenres": [
+        {
+          "code": "GEN-06.1",
+          "label_en": "Prophetic & Revelatory Narratives",
+          "label_fa": "روایت پیامبران و وحی",
+          "level_3": [
+            {
+              "code": "GEN-06.1.1",
+              "label_en": "Call, Trial & Deliverance of Prophets",
+              "level_4": [
+                "Scriptural Covenant Narrative",
+                "Ascension / Night Journey",
+                "Divine Lawgiving"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "GEN-06.2",
+          "label_en": "Hagiography, Saints & Bodhisattva/Jataka Cycles",
+          "label_fa": "قدیسان، معجزات و زندگینامه معنوی",
+          "level_3": [
+            {
+              "code": "GEN-06.2.1",
+              "label_en": "Miracle & Devotional Narratives",
+              "level_4": [
+                "Healing & Salvation Miracle",
+                "Martyrdom & Spiritual Victory",
+                "Past-Life Compassion Tale"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "GEN-06.3",
+          "label_en": "Sacred Cosmogony & Eschatology",
+          "label_fa": "آفرینش مقدس و رستگاری",
+          "level_3": [
+            {
+              "code": "GEN-06.3.1",
+              "label_en": "Scriptural Origins & Afterlife",
+              "level_4": [
+                "Sacred Creation Account",
+                "Judgment & Resurrection Account"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GEN-07",
+      "label_en": "Fable",
+      "label_fa": "حکایت تمثیلی حیوانات",
+      "definition": "Concise moral or satirical stories employing anthropomorphized animals, plants, or objects to convey ethical or practical wisdom.",
+      "subgenres": [
+        {
+          "code": "GEN-07.1",
+          "label_en": "Classical & Literary Animal Fables",
+          "label_fa": "فابل‌های کلاسیک (ازوپ، پنچه تنترا، کلیله و دمنه)",
+          "level_3": [
+            {
+              "code": "GEN-07.1.1",
+              "label_en": "Frame-Story Statecraft Fables",
+              "level_4": [
+                "Political Counsel Fable",
+                "Prudence & Deception Fable"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GEN-08",
+      "label_en": "Parable",
+      "label_fa": "تمثیل فلسفی و اخلاقی",
+      "definition": "Human-centered allegorical narratives illustrating spiritual, philosophical, legal, or moral insights.",
+      "subgenres": [
+        {
+          "code": "GEN-08.1",
+          "label_en": "Mystical, Philosophical & Teaching Parables",
+          "label_fa": "تمثیل عرفانی، دینی و آموزشی",
+          "level_3": [
+            {
+              "code": "GEN-08.1.1",
+              "label_en": "Didactic Allegories",
+              "level_4": [
+                "Sufi/Mystical Teaching Story",
+                "Zen/Buddhist Koan & Parable",
+                "Scriptural Parable"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GEN-09",
+      "label_en": "Supernatural Tale",
+      "label_fa": "روایت فراطبیعی",
+      "definition": "Accounts of encounters with ghosts, spirits, jinn, demons, curses, possession, witches, and uncanny phenomena.",
+      "subgenres": [
+        {
+          "code": "GEN-09.1",
+          "label_en": "Spirit, Ghost & Haunting Narratives",
+          "label_fa": "ارواح و تسخیر",
+          "level_3": [
+            {
+              "code": "GEN-09.1.1",
+              "label_en": "Revenants & Restless Dead",
+              "level_4": [
+                "Vengeful Ghost",
+                "Protective Ancestor Spirit",
+                "Haunted Threshold"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "GEN-09.2",
+          "label_en": "Jinn, Demons, Curses & Sorcery",
+          "label_fa": "جن، دیو، نفرین و جادو",
+          "level_3": [
+            {
+              "code": "GEN-09.2.1",
+              "label_en": "Liminal Beings & Protection",
+              "level_4": [
+                "Wilderness Spirit Encounter",
+                "Exorcism & Talisman Narrative",
+                "Shapeshifter Encounter"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GEN-10",
+      "label_en": "Heroic Tale",
+      "label_fa": "داستان قهرمانی",
+      "definition": "Focused narratives centered on an individual hero's extraordinary birth, tests, combat, sacrifice, or rescue mission.",
+      "subgenres": [
+        {
+          "code": "GEN-10.1",
+          "label_en": "Heroic Biography & Initiation",
+          "label_fa": "زندگی‌نامه و آزمون قهرمان",
+          "level_3": [
+            {
+              "code": "GEN-10.1.1",
+              "label_en": "Exposed Child & Return",
+              "level_4": [
+                "Child Cast into River/Wilderness",
+                "Fostered by Animals/Shepherds",
+                "Reclaiming Birthright"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GEN-11",
+      "label_en": "Trickster Tale",
+      "label_fa": "داستان حیله‌گران و طنز",
+      "definition": "Narratives revolving around trickster figures who subvert authority, break taboos, outwit stronger adversaries, or inadvertently reshape the world.",
+      "subgenres": [
+        {
+          "code": "GEN-11.1",
+          "label_en": "Culture-Hero Trickster Cycles",
+          "label_fa": "حیله‌گر فرهنگ‌آور (آنانسی، کایوت، راون، لوکی)",
+          "level_3": [
+            {
+              "code": "GEN-11.1.1",
+              "label_en": "Theft of Fire, Light or Wisdom",
+              "level_4": [
+                "Animal Trickster Theft",
+                "Divine/Liminal Trickster Theft"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "GEN-11.2",
+          "label_en": "Social Satire & Clever Rogue Cycles",
+          "label_fa": "طنز اجتماعی و زیرکی (ملا نصرالدین، جحا، تیل اولنشپیگل)",
+          "level_3": [
+            {
+              "code": "GEN-11.2.1",
+              "label_en": "Power Inversion Satire",
+              "level_4": [
+                "Outwitting Rulers/Judges",
+                "Absurd Logic Humor"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GEN-12",
+      "label_en": "Historical Narrative",
+      "label_fa": "روایت تاریخی و نیمه‌تاریخی",
+      "definition": "Traditional chronicles blending historical figures, dynasties, battles, and migrations with legendary or mythic motifs.",
+      "subgenres": [
+        {
+          "code": "GEN-12.1",
+          "label_en": "Dynastic & Chronicle Legends",
+          "label_fa": "نیمه‌تاریخی و پادشاهان",
+          "level_3": [
+            {
+              "code": "GEN-12.1.1",
+              "label_en": "Legendary Kings & Sages",
+              "level_4": [
+                "Foundation of Empire",
+                "Conquest & Disaster Memory",
+                "Court Chronicle Romance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GEN-13",
+      "label_en": "Ritual Narrative",
+      "label_fa": "روایت آیینی و مناسکی",
+      "definition": "Narratives performed exclusively or primarily within ceremonies, healing rites, seasonal festivals, funerary passages, or initiations.",
+      "subgenres": [
+        {
+          "code": "GEN-13.1",
+          "label_en": "Ceremonial, Healing & Passage Narratives",
+          "label_fa": "مناسکی، درمانی و گذارهای زندگی",
+          "level_3": [
+            {
+              "code": "GEN-13.1.1",
+              "label_en": "Liturgical & Shamanic Recitations",
+              "level_4": [
+                "Healing Chant Narrative",
+                "Seasonal Festival Charter Myth",
+                "Funerary Guide to Underworld"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GEN-14",
+      "label_en": "Oral Poetry",
+      "label_fa": "شعر و روایت آهنگین شفاهی",
+      "definition": "Chanted, sung, or metrically composed narrative traditions transmitted orally by bards, griots, ashiks, and community singers.",
+      "subgenres": [
+        {
+          "code": "GEN-14.1",
+          "label_en": "Bardic & Griot Performance Cycles",
+          "label_fa": "منظومه و آواز روایی",
+          "level_3": [
+            {
+              "code": "GEN-14.1.1",
+              "label_en": "Praise & Genealogical Narrative Song",
+              "level_4": [
+                "Griot Lineage Recitation",
+                "Ashik/Dastan Musical Romance",
+                "Shamanic Epic Chant"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GEN-15",
+      "label_en": "Ballad",
+      "label_fa": "تصنیف روایی (بالاد)",
+      "definition": "Compact narrative songs centering on dramatic episodes of love, betrayal, tragedy, heroism, or supernatural encounters.",
+      "subgenres": [
+        {
+          "code": "GEN-15.1",
+          "label_en": "Tragic, Romantic & Border Ballads",
+          "label_fa": "بالاد عاشقانه، حماسی و تراژیک",
+          "level_3": [
+            {
+              "code": "GEN-15.1.1",
+              "label_en": "Dramatic Song Episodes",
+              "level_4": [
+                "Star-Crossed Lovers Ballad",
+                "Supernatural Bride/Lover Ballad",
+                "Historical Tragedy Ballad"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GEN-16",
+      "label_en": "Origin Tale",
+      "label_fa": "داستان منشأ (علت‌شناسانه)",
+      "definition": "Etiological tales explaining how specific animals, landmarks, customs, names, or natural phenomena acquired their traits.",
+      "subgenres": [
+        {
+          "code": "GEN-16.1",
+          "label_en": "Etiological Nature & Custom Tales",
+          "label_fa": "منشأ پدیده‌ها، نام‌ها و آداب",
+          "level_3": [
+            {
+              "code": "GEN-16.1.1",
+              "label_en": "Pourquoi & Toponymic Tales",
+              "level_4": [
+                "Why Animals Look/Act Thus",
+                "Origin of Place Name",
+                "Origin of Social Custom/Taboo"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GEN-17",
+      "label_en": "Migration Legend",
+      "label_fa": "افسانه مهاجرت و کوچ",
+      "definition": "Collective memory narratives recounting ancestral journeys, exiles, sea voyages, and settlement of promised or new homelands.",
+      "subgenres": [
+        {
+          "code": "GEN-17.1",
+          "label_en": "Ancestral Migration & Voyaging Traditions",
+          "label_fa": "کوچ، تبعید و سفر جمعی",
+          "level_3": [
+            {
+              "code": "GEN-17.1.1",
+              "label_en": "Land & Oceanic Settlement Cycles",
+              "level_4": [
+                "Canoe Voyaging Tradition (Polynesia)",
+                "Steppe/Overland Migration",
+                "Exile & Return Narrative"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GEN-18",
+      "label_en": "Contemporary Legend",
+      "label_fa": "افسانه معاصر و شهری",
+      "definition": "Extensible category for emerging modern oral traditions, urban legends, and digital-era folkloric narratives with explicit temporal tags.",
+      "subgenres": [
+        {
+          "code": "GEN-18.1",
+          "label_en": "Urban & Digital Folklore",
+          "label_fa": "افسانه شهری و روایت دیجیتال",
+          "level_3": [
+            {
+              "code": "GEN-18.1.1",
+              "label_en": "Modern Cautionary & Uncanny Legends",
+              "level_4": [
+                "Urban Cautionary Legend",
+                "Digital/Netlore Legend",
+                "Modern Historical Rumor Cycle"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GEN-19",
+      "label_en": "Anecdote",
+      "label_fa": "حکایت و خاطره سنتی",
+      "definition": "Short traditional accounts, biographical vignettes, witty exchanges, and community memory episodes.",
+      "subgenres": [
+        {
+          "code": "GEN-19.1",
+          "label_en": "Biographical & Local Memory Vignettes",
+          "label_fa": "حکایت کوتاه و خاطره سنتی",
+          "level_3": [
+            {
+              "code": "GEN-19.1.1",
+              "label_en": "Community & Court Anecdotes",
+              "level_4": [
+                "Sage/Poet Witty Exchange",
+                "Local Eccentric Character Tale"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GEN-20",
+      "label_en": "Wisdom Narrative",
+      "label_fa": "روایت حکمت و فلسفه سنتی",
+      "definition": "Structured narrative teachings transmitting traditional ethics, cosmology of conduct, proverbs-in-story, and ancestral philosophy.",
+      "subgenres": [
+        {
+          "code": "GEN-20.1",
+          "label_en": "Proverbial & Ancestral Counsel Narratives",
+          "label_fa": "حکمت، فلسفه و آموزه‌های سنتی",
+          "level_3": [
+            {
+              "code": "GEN-20.1.1",
+              "label_en": "Dilemma & Counsel Tales",
+              "level_4": [
+                "African Dilemma Tale",
+                "Mirror for Princes Narrative",
+                "Ancestral Law Teaching"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "themes": [
+    {
+      "code": "THM-01",
+      "label_en": "Creation",
+      "label_fa": "آفرینش",
+      "subthemes": [
+        "Origin of Universe",
+        "Cosmic Egg",
+        "Primordial Waters",
+        "Divine Crafting"
+      ]
+    },
+    {
+      "code": "THM-02",
+      "label_en": "Cosmology",
+      "label_fa": "کیهان‌شناسی",
+      "subthemes": [
+        "Sky & Earth",
+        "World Tree / Axis Mundi",
+        "Sun, Moon & Stars",
+        "Cosmic Time & Cycles"
+      ]
+    },
+    {
+      "code": "THM-03",
+      "label_en": "Gods & Divinity",
+      "label_fa": "خدایان و الوهیت",
+      "subthemes": [
+        "Pantheon Hierarchy",
+        "Divine Intervention",
+        "Theophany",
+        "Angels & Demons"
+      ]
+    },
+    {
+      "code": "THM-04",
+      "label_en": "Humanity",
+      "label_fa": "انسان‌شناسی اسطوره‌ای",
+      "subthemes": [
+        "Origin of Humans",
+        "Origin of Languages",
+        "Human Diversity",
+        "First Ancestors"
+      ]
+    },
+    {
+      "code": "THM-05",
+      "label_en": "Nature",
+      "label_fa": "طبیعت",
+      "subthemes": [
+        "Sacred Mountains & Rivers",
+        "Forests & Seas",
+        "Animal Guides",
+        "Ecological Balance"
+      ]
+    },
+    {
+      "code": "THM-06",
+      "label_en": "Catastrophe",
+      "label_fa": "فاجعه",
+      "subthemes": [
+        "Great Flood / Deluge",
+        "Cosmic Fire",
+        "Drought & Famine",
+        "World Destruction"
+      ]
+    },
+    {
+      "code": "THM-07",
+      "label_en": "Death",
+      "label_fa": "مرگ",
+      "subthemes": [
+        "Origin of Mortality",
+        "Underworld Journey",
+        "Return from the Dead",
+        "Funerary Rites"
+      ]
+    },
+    {
+      "code": "THM-08",
+      "label_en": "Afterlife",
+      "label_fa": "زندگی پس از مرگ",
+      "subthemes": [
+        "Paradise & Heavens",
+        "Underworld & Hell",
+        "Reincarnation",
+        "Resurrection & Judgment"
+      ]
+    },
+    {
+      "code": "THM-09",
+      "label_en": "Heroism",
+      "label_fa": "قهرمانی",
+      "subthemes": [
+        "Quest & Trials",
+        "Monster Slaying",
+        "Sacrifice",
+        "Triumph & Tragic Fall"
+      ]
+    },
+    {
+      "code": "THM-10",
+      "label_en": "Power",
+      "label_fa": "قدرت",
+      "subthemes": [
+        "Kingship & Legitimacy",
+        "Divine Mandate / Farr",
+        "Usurpation",
+        "Rebellion"
+      ]
+    },
+    {
+      "code": "THM-11",
+      "label_en": "War",
+      "label_fa": "جنگ",
+      "subthemes": [
+        "Cosmic Order vs. Chaos",
+        "Conquest & Defense",
+        "Heroic Duel",
+        "Peace & Treaties"
+      ]
+    },
+    {
+      "code": "THM-12",
+      "label_en": "Love",
+      "label_fa": "عشق",
+      "subthemes": [
+        "Forbidden Love",
+        "Divine/Mystical Love",
+        "Devotion & Separation",
+        "Courtship Trials"
+      ]
+    },
+    {
+      "code": "THM-13",
+      "label_en": "Family",
+      "label_fa": "خانواده",
+      "subthemes": [
+        "Parents & Children",
+        "Sibling Rivalry",
+        "Marriage & Kinship",
+        "Filial Piety & Betrayal"
+      ]
+    },
+    {
+      "code": "THM-14",
+      "label_en": "Morality",
+      "label_fa": "اخلاق",
+      "subthemes": [
+        "Good vs. Evil",
+        "Greed & Envy",
+        "Hospitality & Justice",
+        "Forgiveness & Retribution"
+      ]
+    },
+    {
+      "code": "THM-15",
+      "label_en": "Fate",
+      "label_fa": "سرنوشت",
+      "subthemes": [
+        "Prophecy & Oracle",
+        "Unavoidable Destiny",
+        "Free Will vs. Fate",
+        "Hubris & Punishment"
+      ]
+    },
+    {
+      "code": "THM-16",
+      "label_en": "Magic",
+      "label_fa": "جادو و فراطبیعت",
+      "subthemes": [
+        "Spells & Curses",
+        "Magical Objects",
+        "Miracles",
+        "Divination"
+      ]
+    },
+    {
+      "code": "THM-17",
+      "label_en": "Knowledge",
+      "label_fa": "دانش و خرد",
+      "subthemes": [
+        "Origin of Wisdom",
+        "Origin of Writing",
+        "Music & Arts",
+        "Secret/Forbidden Knowledge"
+      ]
+    },
+    {
+      "code": "THM-18",
+      "label_en": "Technology",
+      "label_fa": "فناوری و فرهنگ مادی",
+      "subthemes": [
+        "Theft or Gift of Fire",
+        "Origin of Agriculture",
+        "Metallurgy & Tools",
+        "Navigation & Craft"
+      ]
+    },
+    {
+      "code": "THM-19",
+      "label_en": "Society",
+      "label_fa": "جامعه",
+      "subthemes": [
+        "Social Classes",
+        "Origin of Law",
+        "Custom & Taboo",
+        "Community Solidarity"
+      ]
+    },
+    {
+      "code": "THM-20",
+      "label_en": "Identity",
+      "label_fa": "هویت",
+      "subthemes": [
+        "Ethnic & Clan Origins",
+        "Genealogy & Lineage",
+        "Language & Naming",
+        "Belonging"
+      ]
+    },
+    {
+      "code": "THM-21",
+      "label_en": "Migration",
+      "label_fa": "مهاجرت",
+      "subthemes": [
+        "Exile & Wandering",
+        "Sea Voyages",
+        "Promised Homeland",
+        "Cultural Contact"
+      ]
+    },
+    {
+      "code": "THM-22",
+      "label_en": "Religion",
+      "label_fa": "دین و مناسک",
+      "subthemes": [
+        "Ritual Charter",
+        "Faith & Covenant",
+        "Revelation",
+        "Sacred Places & Taboos"
+      ]
+    },
+    {
+      "code": "THM-23",
+      "label_en": "Gender",
+      "label_fa": "جنسیت و نقش‌های قدرت",
+      "subthemes": [
+        "Gender Roles & Inversion",
+        "Matriarchal/Patriarchal Motifs",
+        "Heroines & Goddesses",
+        "Marriage Alliances"
+      ]
+    },
+    {
+      "code": "THM-24",
+      "label_en": "Transformation",
+      "label_fa": "دگرگونی",
+      "subthemes": [
+        "Shapeshifting",
+        "Rebirth & Renewal",
+        "Human-to-Nature Metamorphosis",
+        "Apotheosis"
+      ]
+    }
+  ],
+  "narrative_structure": {
+    "events": [
+      {
+        "code": "EVT-01",
+        "label_en": "Birth",
+        "label_fa": "تولد",
+        "propp_mapping": []
+      },
+      {
+        "code": "EVT-02",
+        "label_en": "Creation",
+        "label_fa": "آفرینش",
+        "propp_mapping": []
+      },
+      {
+        "code": "EVT-03",
+        "label_en": "Prophecy",
+        "label_fa": "پیشگویی",
+        "propp_mapping": []
+      },
+      {
+        "code": "EVT-04",
+        "label_en": "Prohibition",
+        "label_fa": "ممنوعیت",
+        "propp_mapping": [
+          "PROPP-02"
+        ]
+      },
+      {
+        "code": "EVT-05",
+        "label_en": "Violation",
+        "label_fa": "نقض ممنوعیت",
+        "propp_mapping": [
+          "PROPP-03"
+        ]
+      },
+      {
+        "code": "EVT-06",
+        "label_en": "Departure",
+        "label_fa": "ترک خانه",
+        "propp_mapping": [
+          "PROPP-01",
+          "PROPP-11"
+        ]
+      },
+      {
+        "code": "EVT-07",
+        "label_en": "Journey",
+        "label_fa": "سفر",
+        "propp_mapping": [
+          "PROPP-15"
+        ]
+      },
+      {
+        "code": "EVT-08",
+        "label_en": "Test",
+        "label_fa": "آزمون",
+        "propp_mapping": [
+          "PROPP-12",
+          "PROPP-13",
+          "PROPP-25",
+          "PROPP-26"
+        ]
+      },
+      {
+        "code": "EVT-09",
+        "label_en": "Conflict",
+        "label_fa": "درگیری",
+        "propp_mapping": [
+          "PROPP-08",
+          "PROPP-16",
+          "PROPP-18"
+        ]
+      },
+      {
+        "code": "EVT-10",
+        "label_en": "Transformation",
+        "label_fa": "دگرگونی",
+        "propp_mapping": [
+          "PROPP-29"
+        ]
+      },
+      {
+        "code": "EVT-11",
+        "label_en": "Sacrifice",
+        "label_fa": "قربانی",
+        "propp_mapping": []
+      },
+      {
+        "code": "EVT-12",
+        "label_en": "Death",
+        "label_fa": "مرگ",
+        "propp_mapping": []
+      },
+      {
+        "code": "EVT-13",
+        "label_en": "Resurrection",
+        "label_fa": "رستاخیز",
+        "propp_mapping": []
+      },
+      {
+        "code": "EVT-14",
+        "label_en": "Return",
+        "label_fa": "بازگشت",
+        "propp_mapping": [
+          "PROPP-20"
+        ]
+      },
+      {
+        "code": "EVT-15",
+        "label_en": "Recognition",
+        "label_fa": "شناسایی",
+        "propp_mapping": [
+          "PROPP-27",
+          "PROPP-28"
+        ]
+      },
+      {
+        "code": "EVT-16",
+        "label_en": "Reward",
+        "label_fa": "پاداش",
+        "propp_mapping": [
+          "PROPP-14",
+          "PROPP-19"
+        ]
+      },
+      {
+        "code": "EVT-17",
+        "label_en": "Punishment",
+        "label_fa": "مجازات",
+        "propp_mapping": [
+          "PROPP-30"
+        ]
+      },
+      {
+        "code": "EVT-18",
+        "label_en": "Marriage",
+        "label_fa": "ازدواج",
+        "propp_mapping": [
+          "PROPP-31"
+        ]
+      },
+      {
+        "code": "EVT-19",
+        "label_en": "Betrayal",
+        "label_fa": "خیانت",
+        "propp_mapping": [
+          "PROPP-06",
+          "PROPP-07",
+          "PROPP-24"
+        ]
+      },
+      {
+        "code": "EVT-20",
+        "label_en": "Restoration",
+        "label_fa": "بازگشت نظم",
+        "propp_mapping": [
+          "PROPP-19",
+          "PROPP-31"
+        ]
+      }
+    ],
+    "propp_31_functions": [
+      {
+        "code": "PROPP-01",
+        "symbol": "β",
+        "label": "Absentation"
+      },
+      {
+        "code": "PROPP-02",
+        "symbol": "γ",
+        "label": "Interdiction"
+      },
+      {
+        "code": "PROPP-03",
+        "symbol": "δ",
+        "label": "Violation of Interdiction"
+      },
+      {
+        "code": "PROPP-04",
+        "symbol": "ε",
+        "label": "Reconnaissance"
+      },
+      {
+        "code": "PROPP-05",
+        "symbol": "ζ",
+        "label": "Delivery"
+      },
+      {
+        "code": "PROPP-06",
+        "symbol": "η",
+        "label": "Trickery"
+      },
+      {
+        "code": "PROPP-07",
+        "symbol": "θ",
+        "label": "Complicity"
+      },
+      {
+        "code": "PROPP-08",
+        "symbol": "A/a",
+        "label": "Villainy or Lack"
+      },
+      {
+        "code": "PROPP-09",
+        "symbol": "B",
+        "label": "Mediation"
+      },
+      {
+        "code": "PROPP-10",
+        "symbol": "C",
+        "label": "Beginning Counteraction"
+      },
+      {
+        "code": "PROPP-11",
+        "symbol": "↑",
+        "label": "Departure"
+      },
+      {
+        "code": "PROPP-12",
+        "symbol": "D",
+        "label": "First Function of the Donor"
+      },
+      {
+        "code": "PROPP-13",
+        "symbol": "E",
+        "label": "Hero's Reaction"
+      },
+      {
+        "code": "PROPP-14",
+        "symbol": "F",
+        "label": "Receipt of a Magical Agent"
+      },
+      {
+        "code": "PROPP-15",
+        "symbol": "G",
+        "label": "Guidance / Spatial Transference"
+      },
+      {
+        "code": "PROPP-16",
+        "symbol": "H",
+        "label": "Struggle"
+      },
+      {
+        "code": "PROPP-17",
+        "symbol": "J",
+        "label": "Branding"
+      },
+      {
+        "code": "PROPP-18",
+        "symbol": "I",
+        "label": "Victory"
+      },
+      {
+        "code": "PROPP-19",
+        "symbol": "K",
+        "label": "Liquidation of Lack / Misfortune"
+      },
+      {
+        "code": "PROPP-20",
+        "symbol": "↓",
+        "label": "Return"
+      },
+      {
+        "code": "PROPP-21",
+        "symbol": "Pr",
+        "label": "Pursuit"
+      },
+      {
+        "code": "PROPP-22",
+        "symbol": "Rs",
+        "label": "Rescue"
+      },
+      {
+        "code": "PROPP-23",
+        "symbol": "o",
+        "label": "Unrecognized Arrival"
+      },
+      {
+        "code": "PROPP-24",
+        "symbol": "L",
+        "label": "Unfounded Claims"
+      },
+      {
+        "code": "PROPP-25",
+        "symbol": "M",
+        "label": "Difficult Task"
+      },
+      {
+        "code": "PROPP-26",
+        "symbol": "N",
+        "label": "Solution"
+      },
+      {
+        "code": "PROPP-27",
+        "symbol": "Q",
+        "label": "Recognition"
+      },
+      {
+        "code": "PROPP-28",
+        "symbol": "Ex",
+        "label": "Exposure"
+      },
+      {
+        "code": "PROPP-29",
+        "symbol": "T",
+        "label": "Transfiguration"
+      },
+      {
+        "code": "PROPP-30",
+        "symbol": "U",
+        "label": "Punishment"
+      },
+      {
+        "code": "PROPP-31",
+        "symbol": "W",
+        "label": "Wedding / Ascension to Throne"
+      }
+    ],
+    "levi_strauss_opposition_axes": [
+      "Chaos vs. Order",
+      "Nature vs. Culture",
+      "Life vs. Death",
+      "Sky / Above vs. Underworld / Below",
+      "Raw vs. Cooked",
+      "Sacred vs. Profane",
+      "Kinship vs. Outsider",
+      "Immortality vs. Mortality"
+    ],
+    "narratology_facets": {
+      "narrator_type": [
+        "OMNISCIENT_THIRD",
+        "LIMITED_THIRD",
+        "FIRST_PERSON",
+        "CHORAL_RITUAL",
+        "FRAME_NARRATOR"
+      ],
+      "temporal_structure": [
+        "LINEAR",
+        "CYCLICAL",
+        "FRAME_EMBEDDED",
+        "IN_MEDIAS_RES",
+        "PROPHECY_RETROSPECT"
+      ],
+      "ending_type": [
+        "RESTORATIVE",
+        "TRAGIC",
+        "ETIOLOGICAL",
+        "MORAL_DIDACTIC",
+        "OPEN_AMBIGUOUS",
+        "DILEMMA_QUESTION"
+      ]
+    }
+  },
+  "geographic_cultural_hierarchy": {
+    "border_policy": "decoupled_from_modern_nation_states",
+    "levels": [
+      "Level 1: Geographic Region (12)",
+      "Level 2: Historical Civilization / Cultural Sphere",
+      "Level 3: Community, Ethnic Group, Language Family & Script"
+    ],
+    "regions": [
+      {
+        "code": "REG-01",
+        "label_en": "Middle East & West Asia",
+        "label_fa": "خاورمیانه و غرب آسیا",
+        "cultural_spheres": [
+          {
+            "code": "CUL-01.1",
+            "name": "Mesopotamian",
+            "communities_languages": [
+              "Sumerian (Cuneiform)",
+              "Akkadian / Babylonian / Assyrian",
+              "Hurrian",
+              "Elamite"
+            ]
+          },
+          {
+            "code": "CUL-01.2",
+            "name": "Greater Iranian",
+            "communities_languages": [
+              "Avestan / Old Persian",
+              "Middle Persian / Parthian",
+              "New Persian",
+              "Kurdish",
+              "Baloch",
+              "Ossetian",
+              "Tajik",
+              "Sogdian"
+            ]
+          },
+          {
+            "code": "CUL-01.3",
+            "name": "Anatolian & Caucasian",
+            "communities_languages": [
+              "Hittite / Luwian",
+              "Armenian",
+              "Georgian / Kartvelian",
+              "Circassian / Nart Traditions",
+              "Azerbaijani"
+            ]
+          },
+          {
+            "code": "CUL-01.4",
+            "name": "Levantine, Arabian & Jewish Traditions",
+            "communities_languages": [
+              "Ugaritic / Canaanite / Phoenician",
+              "Hebrew / Aramaic",
+              "Classical & Regional Arabic",
+              "South Arabian / Yemeni"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "REG-02",
+        "label_en": "North & East Africa",
+        "label_fa": "شمال و شرق آفریقا",
+        "cultural_spheres": [
+          {
+            "code": "CUL-02.1",
+            "name": "Nile Valley (Egypt & Nubia)",
+            "communities_languages": [
+              "Ancient Egyptian (Hieroglyphic/Demotic)",
+              "Coptic",
+              "Nubian / Kushite"
+            ]
+          },
+          {
+            "code": "CUL-02.2",
+            "name": "Horn of Africa & Swahili Coast",
+            "communities_languages": [
+              "Ge'ez / Amharic / Tigray",
+              "Oromo",
+              "Somali",
+              "Swahili Coastal Traditions"
+            ]
+          },
+          {
+            "code": "CUL-02.3",
+            "name": "Maghreb & Amazigh (Berber)",
+            "communities_languages": [
+              "Amazigh / Tamazight (Tifinagh)",
+              "Tuareg",
+              "Maghrebi Arabic Oral Traditions"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "REG-03",
+        "label_en": "Europe",
+        "label_fa": "اروپا",
+        "cultural_spheres": [
+          {
+            "code": "CUL-03.1",
+            "name": "Classical Mediterranean",
+            "communities_languages": [
+              "Ancient & Modern Greek",
+              "Roman / Latin",
+              "Etruscan"
+            ]
+          },
+          {
+            "code": "CUL-03.2",
+            "name": "Celtic",
+            "communities_languages": [
+              "Irish Gaelic",
+              "Scottish Gaelic",
+              "Welsh",
+              "Breton",
+              "Gaulish"
+            ]
+          },
+          {
+            "code": "CUL-03.3",
+            "name": "Germanic & Nordic",
+            "communities_languages": [
+              "Old Norse / Icelandic",
+              "Anglo-Saxon / English",
+              "German / Dutch / Flemish",
+              "Scandinavian Folk"
+            ]
+          },
+          {
+            "code": "CUL-03.4",
+            "name": "Slavic, Baltic, Finnic & Basque",
+            "communities_languages": [
+              "East/West/South Slavic",
+              "Lithuanian / Latvian (Baltic)",
+              "Finnish / Estonian / Karelian (Kalevala)",
+              "Hungarian",
+              "Basque"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "REG-04",
+        "label_en": "South Asia",
+        "label_fa": "جنوب آسیا",
+        "cultural_spheres": [
+          {
+            "code": "CUL-04.1",
+            "name": "Vedic, Sanskritic & Indo-Aryan",
+            "communities_languages": [
+              "Vedic & Classical Sanskrit",
+              "Pali / Prakrit",
+              "Hindi / Urdu / Punjabi / Bengali / Marathi / Nepali / Sinhala"
+            ]
+          },
+          {
+            "code": "CUL-04.2",
+            "name": "Dravidian South India & Sri Lanka",
+            "communities_languages": [
+              "Tamil (Sangam)",
+              "Telugu",
+              "Kannada",
+              "Malayalam",
+              "Tulu"
+            ]
+          },
+          {
+            "code": "CUL-04.3",
+            "name": "Himalayan, Adivasi & Indigenous South Asia",
+            "communities_languages": [
+              "Gondi",
+              "Santhali (Munda)",
+              "Khasi",
+              "Newar / Sherpa / Lepcha"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "REG-05",
+        "label_en": "East Asia",
+        "label_fa": "شرق آسیا",
+        "cultural_spheres": [
+          {
+            "code": "CUL-05.1",
+            "name": "Chinese & Sinitic Traditions",
+            "communities_languages": [
+              "Classical & Regional Chinese",
+              "Miao / Hmong",
+              "Yi",
+              "Naxi (Dongba)",
+              "Zhuang"
+            ]
+          },
+          {
+            "code": "CUL-05.2",
+            "name": "Japanese & Ryukyuan & Ainu",
+            "communities_languages": [
+              "Old & Classical Japanese",
+              "Ryukyuan / Okinawan",
+              "Ainu (Yukar)"
+            ]
+          },
+          {
+            "code": "CUL-05.3",
+            "name": "Korean",
+            "communities_languages": [
+              "Classical & Regional Korean",
+              "Jeju Shamanic Bonpuri"
+            ]
+          },
+          {
+            "code": "CUL-05.4",
+            "name": "Tibetan & Mongolic",
+            "communities_languages": [
+              "Tibetan (Gesar Epic / Bön)",
+              "Mongolian / Buryat / Oirat"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "REG-06",
+        "label_en": "Southeast Asia",
+        "label_fa": "جنوب شرق آسیا",
+        "cultural_spheres": [
+          {
+            "code": "CUL-06.1",
+            "name": "Mainland Southeast Asia",
+            "communities_languages": [
+              "Khmer",
+              "Thai / Lao",
+              "Vietnamese",
+              "Burmese / Mon / Karen / Shan"
+            ]
+          },
+          {
+            "code": "CUL-06.2",
+            "name": "Maritime Southeast Asia",
+            "communities_languages": [
+              "Javanese / Balinese / Sundanese (Wayang)",
+              "Malay",
+              "Bugis (La Galigo)",
+              "Dayak",
+              "Tagalog / Visayan / Ifugao (Hudhud)"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "REG-07",
+        "label_en": "Central America & Mexico (Mesoamerica)",
+        "label_fa": "آمریکای مرکزی و مکزیک",
+        "cultural_spheres": [
+          {
+            "code": "CUL-07.1",
+            "name": "Maya Sphere",
+            "communities_languages": [
+              "K'iche' Maya (Popol Vuh)",
+              "Yucatec Maya",
+              "Tzotzil / Tzeltal"
+            ]
+          },
+          {
+            "code": "CUL-07.2",
+            "name": "Central Mexican & Oaxacan",
+            "communities_languages": [
+              "Nahua / Aztec (Nahuatl)",
+              "Olmec",
+              "Mixtec",
+              "Zapotec",
+              "Purepecha",
+              "Huichol (Wixárika)"
+            ]
+          },
+          {
+            "code": "CUL-07.3",
+            "name": "Isthmian & Caribbean Indigenous",
+            "communities_languages": [
+              "Taíno",
+              "Bribri",
+              "Guna"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "REG-08",
+        "label_en": "South America",
+        "label_fa": "آمریکای جنوبی",
+        "cultural_spheres": [
+          {
+            "code": "CUL-08.1",
+            "name": "Andean Civilizations",
+            "communities_languages": [
+              "Quechua / Inca (Huarochirí)",
+              "Aymara",
+              "Moche / Chimú",
+              "Muisca"
+            ]
+          },
+          {
+            "code": "CUL-08.2",
+            "name": "Amazonian & Orinoco Traditions",
+            "communities_languages": [
+              "Tupi-Guaraní",
+              "Yanomami",
+              "Tukano",
+              "Shipibo-Konibo",
+              "Asháninka"
+            ]
+          },
+          {
+            "code": "CUL-08.3",
+            "name": "Southern Cone",
+            "communities_languages": [
+              "Mapuche",
+              "Selk'nam / Yaghan",
+              "Tehuelche"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "REG-09",
+        "label_en": "North America",
+        "label_fa": "آمریکای شمالی",
+        "cultural_spheres": [
+          {
+            "code": "CUL-09.1",
+            "name": "Arctic & Subarctic",
+            "communities_languages": [
+              "Inuit / Yupik / Inupiat",
+              "Cree",
+              "Dene / Athabaskan"
+            ]
+          },
+          {
+            "code": "CUL-09.2",
+            "name": "Eastern Woodlands & Great Plains",
+            "communities_languages": [
+              "Haudenosaunee (Iroquois)",
+              "Anishinaabe / Ojibwe",
+              "Cherokee",
+              "Lakota / Dakota",
+              "Blackfoot"
+            ]
+          },
+          {
+            "code": "CUL-09.3",
+            "name": "Southwest & Pacific Northwest",
+            "communities_languages": [
+              "Diné (Navajo)",
+              "Hopi / Zuni / Pueblo",
+              "Haida",
+              "Tlingit",
+              "Coast Salish"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "REG-10",
+        "label_en": "Oceania",
+        "label_fa": "اقیانوسیه",
+        "cultural_spheres": [
+          {
+            "code": "CUL-10.1",
+            "name": "Aboriginal Australia & Torres Strait",
+            "communities_languages": [
+              "Yolŋu",
+              "Arrernte",
+              "Pitjantjatjara",
+              "Noongar",
+              "Torres Strait Islander (Dreaming/Tjukurpa)"
+            ]
+          },
+          {
+            "code": "CUL-10.2",
+            "name": "Polynesia",
+            "communities_languages": [
+              "Māori",
+              "Hawaiian",
+              "Samoan",
+              "Tongan",
+              "Tahitian",
+              "Rapa Nui"
+            ]
+          },
+          {
+            "code": "CUL-10.3",
+            "name": "Melanesia & Micronesia",
+            "communities_languages": [
+              "Papuan Highland & Sepik Traditions",
+              "Fijian",
+              "Vanuatu / Solomon Islands",
+              "Palauan / Chuukese / Marshallese"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "REG-11",
+        "label_en": "Sub-Saharan Africa",
+        "label_fa": "آفریقای جنوب صحرا",
+        "cultural_spheres": [
+          {
+            "code": "CUL-11.1",
+            "name": "West Africa",
+            "communities_languages": [
+              "Yoruba (Ifá)",
+              "Akan / Ashanti (Anansi)",
+              "Mandinka / Bambara (Sundiata)",
+              "Dogon",
+              "Fon / Ewe",
+              "Hausa",
+              "Igbo",
+              "Edo / Benin"
+            ]
+          },
+          {
+            "code": "CUL-11.2",
+            "name": "Central & East Africa (Bantu & Nilotic)",
+            "communities_languages": [
+              "Kongo / Luba",
+              "Mongo / Nyanga (Mwindo)",
+              "Baganda",
+              "Kikuyu",
+              "Maasai",
+              "Luo"
+            ]
+          },
+          {
+            "code": "CUL-11.3",
+            "name": "Southern Africa",
+            "communities_languages": [
+              "Zulu",
+              "Xhosa",
+              "Shona",
+              "San / Khoisan (|Xam / Ju|'hoansi)",
+              "Malagasy"
+            ]
+          }
+        ]
+      },
+      {
+        "code": "REG-12",
+        "label_en": "North Asia & Circumpolar Arctic",
+        "label_fa": "آسیای شمالی و مناطق قطبی",
+        "cultural_spheres": [
+          {
+            "code": "CUL-12.1",
+            "name": "Siberian Turkic & Tungusic",
+            "communities_languages": [
+              "Sakha / Yakut (Olonkho)",
+              "Altai / Tuvan / Khakas",
+              "Evenki / Even / Nanai"
+            ]
+          },
+          {
+            "code": "CUL-12.2",
+            "name": "Uralic, Sámi & Paleo-Siberian",
+            "communities_languages": [
+              "Sámi",
+              "Khanty / Mansi / Nenets",
+              "Chukchi / Koryak / Nivkh / Ket"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "religious_traditions": {
+    "policy": "Independent axis decoupled from geography; records each community's own belief status separately from comparative scholarship.",
+    "branches": [
+      {
+        "code": "REL-01",
+        "label_en": "Abrahamic Traditions",
+        "label_fa": "سنت‌های ابراهیمی",
+        "sub_branches": [
+          "Judaism (Biblical/Rabbinic/Midrash)",
+          "Christianity (Eastern/Western/Apocryphal)",
+          "Islam (Quranic/Qisas/Shia/Sunni/Sufi)",
+          "Mandaeism",
+          "Samaritanism",
+          "Druze",
+          "Bahá'í"
+        ]
+      },
+      {
+        "code": "REL-02",
+        "label_en": "Iranian Traditions",
+        "label_fa": "سنت‌های ایرانی",
+        "sub_branches": [
+          "Zoroastrianism / Mazdaism",
+          "Zurvanism",
+          "Manichaeism",
+          "Mazdakism",
+          "Yarsanism / Ahl-e Haqq",
+          "Yazidism",
+          "Mithraism"
+        ]
+      },
+      {
+        "code": "REL-03",
+        "label_en": "Indic Traditions",
+        "label_fa": "سنت‌های هندی",
+        "sub_branches": [
+          "Vedic & Hindu Traditions (Shaiva/Vaishnava/Shakta)",
+          "Buddhism (Theravada/Mahayana/Vajrayana)",
+          "Jainism",
+          "Sikhism",
+          "Regional Folk Devotional Traditions"
+        ]
+      },
+      {
+        "code": "REL-04",
+        "label_en": "East Asian Traditions",
+        "label_fa": "سنت‌های شرق آسیا",
+        "sub_branches": [
+          "Daoism",
+          "Confucianism",
+          "Chinese Folk Religion",
+          "Shinto",
+          "Korean Muism / Shamanism",
+          "Bön"
+        ]
+      },
+      {
+        "code": "REL-05",
+        "label_en": "Ancient Mediterranean & Near Eastern",
+        "label_fa": "ادیان باستانی مدیترانه و خاور نزدیک",
+        "sub_branches": [
+          "Mesopotamian",
+          "Ancient Egyptian",
+          "Ancient Greek",
+          "Ancient Roman",
+          "Phoenician / Canaanite",
+          "Hittite / Anatolian"
+        ]
+      },
+      {
+        "code": "REL-06",
+        "label_en": "African Traditional Religions",
+        "label_fa": "سنت‌های دینی آفریقا",
+        "sub_branches": [
+          "Yoruba / Orisha",
+          "Akan",
+          "Vodun",
+          "Bantu Ancestral Traditions",
+          "San Spiritual Traditions"
+        ]
+      },
+      {
+        "code": "REL-07",
+        "label_en": "Indigenous Traditions of the Americas",
+        "label_fa": "سنت‌های بومی قاره آمریکا",
+        "sub_branches": [
+          "Mesoamerican Sacred Traditions",
+          "Andean Cosmovision",
+          "Amazonian Perspectivism",
+          "North American Indigenous Ceremonial Traditions"
+        ]
+      },
+      {
+        "code": "REL-08",
+        "label_en": "Indigenous Traditions of Australia & Oceania",
+        "label_fa": "سنت‌های بومی استرالیا و اقیانوسیه",
+        "sub_branches": [
+          "Australian Aboriginal Dreaming",
+          "Polynesian Tapu/Mana Cosmologies",
+          "Melanesian & Micronesian Ancestral Traditions"
+        ]
+      },
+      {
+        "code": "REL-09",
+        "label_en": "Shamanic & Animistic Traditions",
+        "label_fa": "سنت‌های شمنی و انیمیستی",
+        "sub_branches": [
+          "Circumpolar / Siberian Shamanism",
+          "Sámi Noaidi",
+          "Southeast Asian Animism",
+          "Ainu Kamuy Traditions"
+        ]
+      },
+      {
+        "code": "REL-10",
+        "label_en": "Historical Spiritual & Syncretic Movements",
+        "label_fa": "جنبش‌های دینی تاریخی و سنت‌های تلفیقی",
+        "sub_branches": [
+          "Gnosticism",
+          "Hermeticism",
+          "Afro-Diasporic Traditions (Santería/Candomblé/Vodou)",
+          "Folk Syncretic Movements"
+        ]
+      }
+    ],
+    "community_belief_statuses": [
+      {
+        "code": "BEL-01",
+        "label_en": "Canonical Sacred Scripture / Revelation",
+        "label_fa": "متن مقدس و وحیانی رسمی"
+      },
+      {
+        "code": "BEL-02",
+        "label_en": "Living Sacred / Ritual Truth",
+        "label_fa": "حقیقت مقدس و آیینی زنده"
+      },
+      {
+        "code": "BEL-03",
+        "label_en": "Revered Traditional / Ancestral History",
+        "label_fa": "تاریخ سنتی و نیاکانی مورد احترام"
+      },
+      {
+        "code": "BEL-04",
+        "label_en": "Devotional / Edifying Religious Narrative",
+        "label_fa": "روایت دینی-اخلاقی و تعلیمی"
+      },
+      {
+        "code": "BEL-05",
+        "label_en": "Folk Belief / Popular Supernatural Lore",
+        "label_fa": "باور عامیانه"
+      },
+      {
+        "code": "BEL-06",
+        "label_en": "Literary / Entertaining / Secularized Heritage",
+        "label_fa": "میراث ادبی یا سرگرم‌کننده"
+      },
+      {
+        "code": "BEL-07",
+        "label_en": "Historical / Extinct Belief System",
+        "label_fa": "باور دینی تاریخی/منقرض‌شده"
+      },
+      {
+        "code": "BEL-08",
+        "label_en": "Unassessed / Contested Within Community",
+        "label_fa": "نامشخص یا دارای دیدگاه‌های متفاوت"
+      }
+    ]
+  },
+  "character_and_creature_taxonomy": {
+    "policy": "Preserve independent cultural identities; never collapse distinct cultural figures into a single merged entity.",
+    "categories": [
+      {
+        "code": "CHR-01",
+        "label_en": "Divine Beings",
+        "label_fa": "موجودات الهی",
+        "subtypes": [
+          "Creator Deity",
+          "Sky/Storm/Sun/Earth Deity",
+          "Underworld Deity",
+          "Goddess/Consort",
+          "Demigod / Avatar"
+        ]
+      },
+      {
+        "code": "CHR-02",
+        "label_en": "Supernatural Beings",
+        "label_fa": "موجودات فراطبیعی",
+        "subtypes": [
+          "Angel / Messenger",
+          "Demon / Div / Asura",
+          "Spirit / Jinn / Peri / Kami",
+          "Ghost / Revenant",
+          "Fairy / Nature Spirit"
+        ]
+      },
+      {
+        "code": "CHR-03",
+        "label_en": "Mythical Creatures",
+        "label_fa": "موجودات اسطوره‌ای",
+        "subtypes": [
+          "Dragon / Serpent / Simurgh",
+          "Phoenix / Giant Bird",
+          "Winged Horse / Hybrid Beast",
+          "Giant / Ogre / Sea Monster"
+        ]
+      },
+      {
+        "code": "CHR-04",
+        "label_en": "Human Characters",
+        "label_fa": "شخصیت‌های انسانی",
+        "subtypes": [
+          "Hero / Heroine",
+          "King / Queen / Ruler",
+          "Prophet / Saint / Sage",
+          "Warrior / Champion",
+          "Magician / Shaman / Witch",
+          "Trickster / Commoner"
+        ]
+      },
+      {
+        "code": "CHR-05",
+        "label_en": "Animal Characters",
+        "label_fa": "شخصیت‌های حیوانی",
+        "subtypes": [
+          "Sacred Animal",
+          "Talking Animal",
+          "Animal Helper / Guide",
+          "Animal Trickster",
+          "Earth-Diver Animal"
+        ]
+      },
+      {
+        "code": "CHR-06",
+        "label_en": "Ancestral Beings",
+        "label_fa": "نیاکان و انسان‌های نخستین",
+        "subtypes": [
+          "Primordial Human",
+          "Culture Hero / Founder",
+          "Clan Ancestor"
+        ]
+      },
+      {
+        "code": "CHR-07",
+        "label_en": "Abstract Entities",
+        "label_fa": "موجودیت‌های انتزاعی",
+        "subtypes": [
+          "Personified Death",
+          "Personified Fate / Time",
+          "Chaos / Order",
+          "Wisdom / Fortune / Justice"
+        ]
+      }
+    ]
+  },
+  "location_taxonomy": [
+    {
+      "code": "LOC-01",
+      "label_en": "Mythological Places",
+      "label_fa": "مکان‌های اسطوره‌ای",
+      "geometry_mode": "MYTHOLOGICAL_NON_SPATIAL"
+    },
+    {
+      "code": "LOC-02",
+      "label_en": "Sacred Places",
+      "label_fa": "مکان‌های مقدس",
+      "geometry_mode": "POINT_OR_POLYGON"
+    },
+    {
+      "code": "LOC-03",
+      "label_en": "Underworlds",
+      "label_fa": "جهان‌های زیرین",
+      "geometry_mode": "MYTHOLOGICAL_NON_SPATIAL"
+    },
+    {
+      "code": "LOC-04",
+      "label_en": "Heavens",
+      "label_fa": "آسمان‌ها و جهان‌های برتر",
+      "geometry_mode": "MYTHOLOGICAL_NON_SPATIAL"
+    },
+    {
+      "code": "LOC-05",
+      "label_en": "Real Historical Places",
+      "label_fa": "مکان‌های تاریخی واقعی",
+      "geometry_mode": "POINT_OR_POLYGON"
+    },
+    {
+      "code": "LOC-06",
+      "label_en": "Legendary Settlements",
+      "label_fa": "شهرهای افسانه‌ای",
+      "geometry_mode": "PROBABILISTIC_POLYGON"
+    },
+    {
+      "code": "LOC-07",
+      "label_en": "Natural Features",
+      "label_fa": "عوارض طبیعی (کوه، رود، دریا، جنگل)",
+      "geometry_mode": "POINT_OR_POLYGON"
+    },
+    {
+      "code": "LOC-08",
+      "label_en": "Cosmological Regions",
+      "label_fa": "مناطق کیهانی",
+      "geometry_mode": "MYTHOLOGICAL_NON_SPATIAL"
+    }
+  ],
+  "temporal_layers": {
+    "policy": "Never conflate narrative origin with earliest attestation; record uncertain chronology as ranges with confidence rather than fabricated exact years.",
+    "authority_standards": [
+      "PeriodO (http://n2t.net/ark:/99152/)",
+      "Wikidata QIDs",
+      "Native/Local Calendar Systems"
+    ],
+    "independent_fields": [
+      {
+        "code": "TMP-01",
+        "field": "historical_period",
+        "label_fa": "دوره تاریخی (PeriodO)"
+      },
+      {
+        "code": "TMP-02",
+        "field": "estimated_narrative_origin",
+        "label_fa": "زمان احتمالی پیدایش روایت"
+      },
+      {
+        "code": "TMP-07",
+        "field": "oral_composition_range",
+        "label_fa": "دوره سرایش شفاهی ساختاریافته کهن (متمایز از کتابت و ضبط مدرن)"
+      },
+      {
+        "code": "TMP-03",
+        "field": "earliest_written_attestation",
+        "label_fa": "نخستین ثبت مکتوب شناخته‌شده"
+      },
+      {
+        "code": "TMP-04",
+        "field": "earliest_oral_documentation",
+        "label_fa": "نخستین دوره ثبت شفاهی"
+      },
+      {
+        "code": "TMP-05",
+        "field": "manuscript_date",
+        "label_fa": "تاریخ نسخه خطی یا لوح"
+      },
+      {
+        "code": "TMP-06",
+        "field": "publication_date",
+        "label_fa": "تاریخ انتشار نسخه چاپی/دیجیتال"
+      }
+    ]
+  },
+  "external_classification_systems": [
+    {
+      "code": "ATU",
+      "name": "Aarne–Thompson–Uther Tale-Type Index",
+      "scope": "Folktales (note Eurocentric limits for myths/sacred/indigenous traditions)"
+    },
+    {
+      "code": "THOMPSON",
+      "name": "Stith Thompson Motif-Index of Folk-Literature",
+      "scope": "Granular motifs (A–Z)"
+    },
+    {
+      "code": "BEREZKIN",
+      "name": "Berezkin–Duvakin Analytical Catalogue",
+      "scope": "Global mythological & folklore motif distributions"
+    },
+    {
+      "code": "PROPP",
+      "name": "Vladimir Propp 31 Narrative Functions",
+      "scope": "Sequential morphological analysis"
+    },
+    {
+      "code": "REGIONAL",
+      "name": "Regional Tale-Type & Motif Indexes",
+      "examples": [
+        "El-Shamy (Arab)",
+        "Ikeda (Japanese)",
+        "Ting (Chinese)",
+        "Jason (Near East)",
+        "Clarke (West African)",
+        "Kirtley (Polynesian)"
+      ]
+    },
+    {
+      "code": "WIKIDATA",
+      "name": "Wikidata Entity Authority",
+      "scope": "Linked open data URIs (QIDs)"
+    },
+    {
+      "code": "PERIODO",
+      "name": "PeriodO Gazetteer of Historical Periods",
+      "scope": "Standardized temporal period URIs"
+    }
+  ],
+  "pilot_motif_seed_catalog": [
+    {
+      "code": "MOT-00001",
+      "label_en": "Great Deluge / Universal Flood",
+      "label_fa": "سیل بزرگ جهانی",
+      "external_ids": {
+        "THOMPSON": "A1010",
+        "BEREZKIN": "C5"
+      }
+    },
+    {
+      "code": "MOT-00002",
+      "label_en": "Warning to Survivor to Build Vessel / Shelter",
+      "label_fa": "هشدار برای ساخت کشتی یا پناهگاه",
+      "external_ids": {
+        "THOMPSON": "A1021",
+        "BEREZKIN": "C6A"
+      }
+    },
+    {
+      "code": "MOT-00003",
+      "label_en": "Birds Sent Out to Test Floodwaters",
+      "label_fa": "ارسال پرندگان برای بررسی فرونشستن آب",
+      "external_ids": {
+        "THOMPSON": "A1021.2",
+        "BEREZKIN": "C8"
+      }
+    },
+    {
+      "code": "MOT-00004",
+      "label_en": "Creation from Cosmic Egg",
+      "label_fa": "آفرینش از تخم کیهانی",
+      "external_ids": {
+        "THOMPSON": "A641",
+        "BEREZKIN": "B4"
+      }
+    },
+    {
+      "code": "MOT-00005",
+      "label_en": "Descent to Underworld and Return",
+      "label_fa": "فرود به جهان مردگان و بازگشت",
+      "external_ids": {
+        "THOMPSON": "F81",
+        "BEREZKIN": "I70"
+      }
+    },
+    {
+      "code": "MOT-00006",
+      "label_en": "Theft or Gift of Fire to Humanity",
+      "label_fa": "ربودن یا هدیه آتش به انسان",
+      "external_ids": {
+        "THOMPSON": "A1415",
+        "BEREZKIN": "D4"
+      }
+    },
+    {
+      "code": "MOT-00007",
+      "label_en": "Extraordinary Birth & Exposure of Hero Child",
+      "label_fa": "تولد غیرعادی و رهاکردن کودک قهرمان",
+      "external_ids": {
+        "THOMPSON": "L111.2",
+        "ATU": "930"
+      }
+    },
+    {
+      "code": "MOT-00008",
+      "label_en": "Chaoskampf — Order Deity/Hero Slays Primordial Dragon",
+      "label_fa": "نبرد نظم با اژدهای آشوب",
+      "external_ids": {
+        "THOMPSON": "A531",
+        "BEREZKIN": "B42"
+      }
+    },
+    {
+      "code": "MOT-00009",
+      "label_en": "Dragon Guarding Treasure Hoard",
+      "label_fa": "اژدهای نگهبان گنج",
+      "external_ids": {
+        "THOMPSON": "B11.6.2"
+      }
+    },
+    {
+      "code": "MOT-00010",
+      "label_en": "Sun Deity Sustaining or Restoring Cosmic Light",
+      "label_fa": "ایزد خورشید و پایداری نور کیهانی",
+      "external_ids": {
+        "THOMPSON": "A220",
+        "BEREZKIN": "A3"
+      }
+    },
+    {
+      "code": "MOT-00011",
+      "label_en": "Ancestral Migration / Emergence Across Worlds",
+      "label_fa": "مهاجرت نیاکانی یا سفر به جهان دیگر",
+      "external_ids": {
+        "THOMPSON": "F110",
+        "BEREZKIN": "B80"
+      }
+    },
+    {
+      "code": "MOT-00012",
+      "label_en": "Taboo / Prohibition Violated During Underworld Return",
+      "label_fa": "نقض ممنوعیت در بازگشت از جهان مردگان",
+      "external_ids": {
+        "THOMPSON": "C331",
+        "BEREZKIN": "I71"
+      }
+    },
+    {
+      "code": "MOT-00013",
+      "label_en": "Hero Nurtured by Mythical Bird or Animal",
+      "label_fa": "پرورش قهرمان توسط پرنده یا حیوان اسطوره‌ای",
+      "external_ids": {
+        "THOMPSON": "B535"
+      }
+    },
+    {
+      "code": "MOT-00014",
+      "label_en": "Dismemberment of Primordial Being Forms the Cosmos",
+      "label_fa": "پدیدآمدن جهان از پیکر موجود نخستین",
+      "external_ids": {
+        "THOMPSON": "A642",
+        "BEREZKIN": "B3"
+      }
+    }
+  ],
+  "governance_and_quality_enums": {
+    "evidence_grades": [
+      {
+        "code": "A",
+        "label_en": "Strong Primary Documentation",
+        "label_fa": "مستند قوی (منبع اولیه یا ثبت معتبر)"
+      },
+      {
+        "code": "B",
+        "label_en": "Good Secondary Documentation",
+        "label_fa": "مستند خوب (چند منبع معتبر ثانویه)"
+      },
+      {
+        "code": "C",
+        "label_en": "Limited Documentation",
+        "label_fa": "مستند محدود (یک منبع یا اطلاعات ناقص)"
+      },
+      {
+        "code": "D",
+        "label_en": "Reported Only",
+        "label_fa": "گزارش‌شده (سند کافی موجود نیست)"
+      },
+      {
+        "code": "U",
+        "label_en": "Unknown / Unassessed",
+        "label_fa": "نامشخص"
+      }
+    ],
+    "confidence_dimensions": [
+      "source_confidence",
+      "cultural_attribution_confidence",
+      "chronological_confidence",
+      "relationship_confidence"
+    ],
+    "confidence_levels": [
+      "HIGH",
+      "MEDIUM",
+      "LOW",
+      "UNCERTAIN",
+      "DISPUTED"
+    ],
+    "text_completeness_statuses": [
+      {
+        "code": "COMPLETE_TEXT",
+        "label_fa": "متن کامل موجود است"
+      },
+      {
+        "code": "PARTIAL_TEXT",
+        "label_fa": "بخشی از متن موجود است"
+      },
+      {
+        "code": "SUMMARY_ONLY",
+        "label_fa": "فقط خلاصه مستند موجود است"
+      },
+      {
+        "code": "REFERENCED",
+        "label_fa": "فقط در منبع دیگری اشاره شده است"
+      },
+      {
+        "code": "LOST_NARRATIVE",
+        "label_fa": "وجود روایت مستند است اما متن از دست رفته است"
+      },
+      {
+        "code": "RECONSTRUCTED",
+        "label_fa": "بازسازی پژوهشی از چند منبع (جدا از متن اصلی)"
+      }
+    ],
+    "record_workflow_statuses": [
+      "DRAFT",
+      "EXTRACTED",
+      "SOURCE_VERIFIED",
+      "METADATA_REVIEWED",
+      "SCHOLARLY_REVIEWED",
+      "PUBLISHED",
+      "DISPUTED",
+      "SUPERSEDED",
+      "WITHDRAWN"
+    ],
+    "relationship_types": [
+      "SAME_NARRATIVE_FAMILY",
+      "SHARED_MOTIF",
+      "POSSIBLE_COMMON_ANCESTRY",
+      "CULTURAL_BORROWING",
+      "HISTORICAL_ADAPTATION",
+      "TRANSLATION_RELATIONSHIP",
+      "SIMILAR_STRUCTURE",
+      "INDEPENDENT_PARALLEL",
+      "DISPUTED_RELATIONSHIP"
+    ],
+    "origin_explanation_models": [
+      "SHARED_ANCESTRY",
+      "CULTURAL_TRANSMISSION",
+      "ADAPTATION",
+      "INDEPENDENT_EMERGENCE"
+    ],
+    "variant_divergence_axes": [
+      {
+        "code": "DIV-01",
+        "label_en": "Character Differences",
+        "label_fa": "تفاوت شخصیت‌ها"
+      },
+      {
+        "code": "DIV-02",
+        "label_en": "Event Sequence Differences",
+        "label_fa": "تفاوت ترتیب رویدادها"
+      },
+      {
+        "code": "DIV-03",
+        "label_en": "Ending Differences",
+        "label_fa": "تفاوت پایان"
+      },
+      {
+        "code": "DIV-04",
+        "label_en": "Moral / Philosophical Message Differences",
+        "label_fa": "تفاوت پیام اخلاقی"
+      },
+      {
+        "code": "DIV-05",
+        "label_en": "Gender & Power Role Differences",
+        "label_fa": "تفاوت نقش جنسیت و قدرت"
+      },
+      {
+        "code": "DIV-06",
+        "label_en": "Religious & Cultural Element Differences",
+        "label_fa": "تفاوت عناصر دینی و فرهنگی"
+      },
+      {
+        "code": "DIV-07",
+        "label_en": "Performance & Ritual Context Differences",
+        "label_fa": "تفاوت زمینه اجرایی، فصلی و آیینی روایت"
+      }
+    ],
+    "source_priority_tiers": [
+      {
+        "tier": 1,
+        "code": "PRIMARY_TEXT_MANUSCRIPT",
+        "label_fa": "منابع اولیه (الواح، پاپیروس، نسخ خطی)"
+      },
+      {
+        "tier": 2,
+        "code": "ARCHAEOLOGICAL_EPIGRAPHIC",
+        "label_fa": "اسناد باستان‌شناسی و کتیبه‌ها"
+      },
+      {
+        "tier": 3,
+        "code": "ORAL_ETHNOGRAPHIC_ARCHIVE",
+        "label_fa": "آرشیوهای شفاهی، صوتی و مردم‌نگارانه"
+      },
+      {
+        "tier": 4,
+        "code": "HISTORICAL_FOLKLORE_COLLECTION",
+        "label_fa": "مجموعه‌های تاریخی فولکلور"
+      },
+      {
+        "tier": 5,
+        "code": "ACADEMIC_PEER_REVIEWED",
+        "label_fa": "پژوهش‌های دانشگاهی و مقالات داوری‌شده"
+      },
+      {
+        "tier": 6,
+        "code": "REPUTABLE_SECONDARY_REFERENCE",
+        "label_fa": "دانشنامه‌ها و منابع مرجع معتبر"
+      }
+    ],
+    "access_levels": [
+      "PUBLIC",
+      "RESTRICTED_METADATA_ONLY",
+      "REGISTERED_SCHOLARS",
+      "COMMUNITY_ONLY",
+      "EMBARGOED"
+    ],
+    "community_consent_statuses": [
+      "NOT_APPLICABLE",
+      "OBTAINED",
+      "PENDING",
+      "DECLINED",
+      "CONDITIONAL"
+    ]
+  }
+}

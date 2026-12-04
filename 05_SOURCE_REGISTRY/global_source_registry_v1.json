@@ -1,0 +1,345 @@
+{
+  "registry_metadata": {
+    "name": "Global Source Registry v1.0",
+    "version": "1.0.0",
+    "document_id": "DOC-REG-01",
+    "phase": "Phase 3 Complete — 12 Regions × 6 Priority Tiers",
+    "total_regions_covered": 12,
+    "copyright_audit_rule": "Original text, modern translation, manuscript imaging, and oral audio are audited independently."
+  },
+  "sources": [
+    {
+      "source_code": "SRC-000001", "region_code": "GLOBAL", "priority_tier": "ORAL_ETHNOGRAPHIC_ARCHIVE",
+      "source_type": "International Oral Heritage Registry", "title_en": "UNESCO Intangible Cultural Heritage (ICH) Lists",
+      "repository_name": "UNESCO", "digital_url": "https://ich.unesco.org/",
+      "original_text_copyright": "COMMUNITY_HERITAGE", "translation_copyright": "OPEN_METADATA", "scan_media_copyright": "MIXED_BY_ELEMENT",
+      "access_level": "PUBLIC", "community_consent": "OBTAINED", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000002", "region_code": "GLOBAL", "priority_tier": "PRIMARY_TEXT_MANUSCRIPT",
+      "source_type": "Documentary Heritage Register", "title_en": "UNESCO Memory of the World Register",
+      "repository_name": "UNESCO", "digital_url": "https://www.unesco.org/en/memory-world",
+      "original_text_copyright": "VARIES_BY_ARCHIVE", "translation_copyright": "NOT_APPLICABLE", "scan_media_copyright": "VARIES_BY_ARCHIVE",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000003", "region_code": "GLOBAL", "priority_tier": "ORAL_ETHNOGRAPHIC_ARCHIVE",
+      "source_type": "Endangered Oral Fieldwork Archive", "title_en": "World Oral Literature Project (WOLP)",
+      "repository_name": "University of Cambridge / Yale University", "digital_url": "https://www.oralliterature.org/",
+      "original_text_copyright": "COMMUNITY_CUSTODIANSHIP", "translation_copyright": "ACADEMIC_OPEN", "scan_media_copyright": "COMMUNITY_CONSENT_REQUIRED",
+      "access_level": "PUBLIC", "community_consent": "OBTAINED", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000004", "region_code": "GLOBAL", "priority_tier": "HISTORICAL_FOLKLORE_COLLECTION",
+      "source_type": "Digital Library", "title_en": "Internet Archive — Historical Folklore & Mythology Collections",
+      "repository_name": "Internet Archive", "digital_url": "https://archive.org/",
+      "original_text_copyright": "PUBLIC_DOMAIN_VERIFY_EDITION", "translation_copyright": "PUBLIC_DOMAIN_VERIFY_EDITION", "scan_media_copyright": "OPEN_BORROW",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "B"
+    },
+    {
+      "source_code": "SRC-000005", "region_code": "GLOBAL", "priority_tier": "ACADEMIC_PEER_REVIEWED",
+      "source_type": "Academic Digital Library", "title_en": "HathiTrust Digital Library",
+      "repository_name": "HathiTrust Partnership", "digital_url": "https://www.hathitrust.org/",
+      "original_text_copyright": "MIXED_EDITION_AUDIT", "translation_copyright": "MIXED_EDITION_AUDIT", "scan_media_copyright": "LIBRARY_RIGHTS",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "B"
+    },
+    {
+      "source_code": "SRC-000006", "region_code": "GLOBAL", "priority_tier": "REPUTABLE_SECONDARY_REFERENCE",
+      "source_type": "Analytical Motif Catalogue", "title_en": "Berezkin–Duvakin Analytical Catalogue of Folklore and Mythological Motifs",
+      "repository_name": "Kunstkamera / EUSP", "digital_url": "https://ruthenia.ru/folklore/berezkin/",
+      "original_text_copyright": "ACADEMIC_INDEX", "translation_copyright": "NOT_APPLICABLE", "scan_media_copyright": "NOT_APPLICABLE",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "B"
+    },
+    {
+      "source_code": "SRC-000007", "region_code": "REG-01", "priority_tier": "PRIMARY_TEXT_MANUSCRIPT",
+      "source_type": "Clay Tablet Corpus", "title_en": "Standard Babylonian Epic of Gilgamesh (Tablet XI — Flood)",
+      "original_title": "Ša naqba īmuru", "composition_date_range": [-1300, -1000], "manuscript_date_range": [-668, -627],
+      "repository_name": "British Museum", "shelfmark_archive_id": "K.3375 (Library of Ashurbanipal)",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "IN_COPYRIGHT_SUMMARY_ONLY", "scan_media_copyright": "CC_BY_NC_SA_BM",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000008", "region_code": "REG-01", "priority_tier": "PRIMARY_TEXT_MANUSCRIPT",
+      "source_type": "Clay Tablet Corpus", "title_en": "Enuma Elish (Babylonian Creation Epic)",
+      "original_title": "Enūma Eliš", "composition_date_range": [-1200, -1100], "manuscript_date_range": [-700, -500],
+      "repository_name": "British Museum / Iraq Museum", "shelfmark_archive_id": "K.5419c / Ashurbanipal Tablets I–VII",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "IN_COPYRIGHT_SUMMARY_ONLY", "scan_media_copyright": "CC_BY_NC_SA_BM",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000009", "region_code": "REG-01", "priority_tier": "PRIMARY_TEXT_MANUSCRIPT",
+      "source_type": "Sumerian Clay Tablets", "title_en": "Inanna's Descent to the Netherworld (ETCSL 1.4.1)",
+      "original_title": "An-gal-ta ki-gal-šè", "composition_date_range": [-2000, -1700], "manuscript_date_range": [-1900, -1600],
+      "repository_name": "University of Pennsylvania Museum / ETCSL Oxford", "shelfmark_archive_id": "ETCSL c.1.4.1 (Nippur Tablets)",
+      "digital_url": "https://etcsl.orinst.ox.ac.uk/",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "OPEN_ACADEMIC_ETCSL", "scan_media_copyright": "MUSEUM_OPEN",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000010", "region_code": "REG-01", "priority_tier": "PRIMARY_TEXT_MANUSCRIPT",
+      "source_type": "Neo-Assyrian Clay Tablets", "title_en": "The Birth Legend of Sargon of Akkad",
+      "original_title": "Šarru-kīn šarru dannu", "composition_date_range": [-1000, -700], "manuscript_date_range": [-720, -612],
+      "repository_name": "British Museum", "shelfmark_archive_id": "K.3401 / K.4470",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "IN_COPYRIGHT_SUMMARY_ONLY", "scan_media_copyright": "CC_BY_NC_SA_BM",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000011", "region_code": "REG-01", "priority_tier": "PRIMARY_TEXT_MANUSCRIPT",
+      "source_type": "Sacred Scripture", "title_en": "Book of Genesis (Chapters 6–9 — Flood Narrative)",
+      "original_title": "בְּרֵאשִׁית", "composition_date_range": [-900, -400], "manuscript_date_range": [-200, 100],
+      "repository_name": "Dead Sea Scrolls / Masoretic Codices", "shelfmark_archive_id": "4QGen / Leningrad Codex",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "PUBLIC_DOMAIN_OR_SUMMARY", "scan_media_copyright": "ARCHIVE_TERMS",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000012", "region_code": "REG-01", "priority_tier": "PRIMARY_TEXT_MANUSCRIPT",
+      "source_type": "Avestan Sacred Text", "title_en": "Avesta: Vendidad (Fargard 2 — Jamshid's Var) & Yasht 19 (Thraetaona)",
+      "original_title": "𐬬𐬍𐬛𐬀𐬉𐬬𐬋𐬛𐬁𐬙𐬀 / 𐬫𐬀𐬱𐬙", "composition_date_range": [-1000, -300], "manuscript_date_range": [1323, 1650],
+      "repository_name": "Royal Danish Library / Avestan Digital Archive", "shelfmark_archive_id": "MS K1 / L4",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "PUBLIC_DOMAIN_DARMESTETER", "scan_media_copyright": "OPEN_ADA",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000013", "region_code": "REG-01", "priority_tier": "PRIMARY_TEXT_MANUSCRIPT",
+      "source_type": "Middle Persian Pahlavi Manuscript", "title_en": "Ardā Wīrāz Nāmag (Book of the Righteous Wiraz)",
+      "original_title": "ارداویراف‌نامه", "composition_date_range": [500, 900], "manuscript_date_range": [1397, 1550],
+      "repository_name": "Royal Danish Library (Copenhagen)", "shelfmark_archive_id": "MS K20 / H6",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "IN_COPYRIGHT_SUMMARY_ONLY", "scan_media_copyright": "LIBRARY_OPEN",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000014", "region_code": "REG-01", "priority_tier": "PRIMARY_TEXT_MANUSCRIPT",
+      "source_type": "Classical Persian National Epic", "title_en": "Shahnameh of Ferdowsi (Hushang, Zahhak/Fereydun, Zal & Simurgh)",
+      "original_title": "شاهنامه فردوسی", "composition_date_range": [977, 1010], "manuscript_date_range": [1217, 1341],
+      "repository_name": "Biblioteca Nazionale Centrale di Firenze / British Library", "shelfmark_archive_id": "Florence MS Cl. III.24 (1217 CE)",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "IN_COPYRIGHT_SUMMARY_ONLY", "scan_media_copyright": "LIBRARY_TERMS",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000015", "region_code": "REG-01", "priority_tier": "ACADEMIC_PEER_REVIEWED",
+      "source_type": "Fragmentary Ancient History (Indirectly Attested)", "title_en": "Berossus — Babyloniaca (Surviving Fragments via Eusebius & Syncellus)",
+      "original_title": "Βαβυλωνιακά", "composition_date_range": [-290, -278], "manuscript_date_range": [800, 1200],
+      "repository_name": "Indirect Classical Manuscript Tradition (FGrHist 680)", "shelfmark_archive_id": "FGrHist 680 F4b",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "IN_COPYRIGHT_SUMMARY_ONLY", "scan_media_copyright": "NOT_APPLICABLE",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "C"
+    },
+    {
+      "source_code": "SRC-000016", "region_code": "REG-02", "priority_tier": "PRIMARY_TEXT_MANUSCRIPT",
+      "source_type": "Hieroglyphic Papyrus & Tomb Text", "title_en": "Amduat & Book of Overthrowing Apophis (Bremner-Rhind Papyrus)",
+      "original_title": "mdꜣt jmj-dwꜣt", "composition_date_range": [-1500, -1100], "manuscript_date_range": [-312, -305],
+      "repository_name": "British Museum / Valley of the Kings (KV34)", "shelfmark_archive_id": "Papyrus BM EA10188",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "PUBLIC_DOMAIN_FAULKNER_OR_SUMMARY", "scan_media_copyright": "CC_BY_NC_SA_BM",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000017", "region_code": "REG-02", "priority_tier": "PRIMARY_TEXT_MANUSCRIPT",
+      "source_type": "Ge'ez Sacred Chronicle", "title_en": "Kebra Nagast (Glory of the Kings — Ethiopian Narrative Tradition)",
+      "original_title": "ክብረ ነገሥት", "composition_date_range": [1270, 1322], "manuscript_date_range": [1400, 1700],
+      "repository_name": "BnF Paris / British Library (HMML)", "shelfmark_archive_id": "BnF Éthiopien 146",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "PUBLIC_DOMAIN_BUDGE_1922", "scan_media_copyright": "LIBRARY_OPEN",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000018", "region_code": "REG-03", "priority_tier": "PRIMARY_TEXT_MANUSCRIPT",
+      "source_type": "Classical Greek Hexameron / Mythography", "title_en": "Hesiod — Theogony & Works and Days (Prometheus, Typhon)",
+      "original_title": "Θεογονία", "composition_date_range": [-730, -680], "manuscript_date_range": [100, 1200],
+      "repository_name": "Perseus Digital Library / Medieval Greek MSS", "shelfmark_archive_id": "Theog. 507–616, 820–880",
+      "digital_url": "https://www.perseus.tufts.edu/",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "PUBLIC_DOMAIN_EVELYN_WHITE", "scan_media_copyright": "OPEN_PERSEUS",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000019", "region_code": "REG-03", "priority_tier": "PRIMARY_TEXT_MANUSCRIPT",
+      "source_type": "Classical Greek Mythography", "title_en": "Pseudo-Apollodorus — Bibliotheca (Deucalion, Perseus, Orpheus)",
+      "original_title": "Βιβλιοθήκη", "composition_date_range": [50, 200], "manuscript_date_range": [1300, 1500],
+      "repository_name": "Bibliothèque nationale de France / Perseus", "shelfmark_archive_id": "Bib. 1.7.2, 2.4.1–4, 1.3.2",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "PUBLIC_DOMAIN_FRAZER_1921", "scan_media_copyright": "OPEN_PERSEUS",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "B"
+    },
+    {
+      "source_code": "SRC-000020", "region_code": "REG-03", "priority_tier": "PRIMARY_TEXT_MANUSCRIPT",
+      "source_type": "Old Norse Manuscript", "title_en": "Poetic Edda (Fáfnismál) & Völsunga Saga (Sigurd and Fafnir)",
+      "original_title": "Codex Regius / Vǫlsunga saga", "composition_date_range": [900, 1270], "manuscript_date_range": [1270, 1400],
+      "repository_name": "Árni Magnússon Institute (Reykjavík)", "shelfmark_archive_id": "GKS 2365 4to / NKS 1824 b 4to",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "PUBLIC_DOMAIN_BELLOWS_1923", "scan_media_copyright": "INSTITUTE_OPEN",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000021", "region_code": "REG-03", "priority_tier": "PRIMARY_TEXT_MANUSCRIPT",
+      "source_type": "Old English Manuscript", "title_en": "Beowulf (Nowell Codex — Dragon Guarding Hoard)",
+      "original_title": "Beowulf", "composition_date_range": [700, 1000], "manuscript_date_range": [975, 1025],
+      "repository_name": "British Library", "shelfmark_archive_id": "Cotton MS Vitellius A XV",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "IN_COPYRIGHT_SUMMARY_ONLY", "scan_media_copyright": "BL_OPEN_COLLECTION",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000022", "region_code": "REG-03", "priority_tier": "HISTORICAL_FOLKLORE_COLLECTION",
+      "source_type": "Finnic Oral Poetry Compilation", "title_en": "Kalevala & SKVR (Finnish-Karelian Cosmic Egg Creation Runes)",
+      "original_title": "Kalevala / Suomen Kansan Vanhat Runot", "composition_date_range": [1835, 1849], "manuscript_date_range": [1828, 1849],
+      "repository_name": "Finnish Literature Society (SKS)", "shelfmark_archive_id": "Kalevala Runo 1 / SKVR Archival Variants",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "PUBLIC_DOMAIN_KIRBY_1907", "scan_media_copyright": "SKS_OPEN",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000023", "region_code": "REG-03", "priority_tier": "PRIMARY_TEXT_MANUSCRIPT",
+      "source_type": "Old Irish Manuscript", "title_en": "Immram Brain (The Voyage of Bran to the Otherworld)",
+      "original_title": "Immram Brain maic Febail", "composition_date_range": [650, 800], "manuscript_date_range": [1100, 1400],
+      "repository_name": "Royal Irish Academy (Lebor na hUidre)", "shelfmark_archive_id": "RIA MS 23 E 25",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "PUBLIC_DOMAIN_MEYER_1895", "scan_media_copyright": "ISOS_OPEN",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000024", "region_code": "REG-04", "priority_tier": "PRIMARY_TEXT_MANUSCRIPT",
+      "source_type": "Vedic Sanskrit Corpus", "title_en": "Rigveda (1.32 Indra–Vritra; 3.9 Matarisvan–Agni; 10.121 Hiranyagarbha)",
+      "original_title": "ऋग्वेद", "composition_date_range": [-1500, -1000], "manuscript_date_range": [1400, 1800],
+      "repository_name": "Bhandarkar Oriental Research Institute (UNESCO MoW) / GRETIL", "shelfmark_archive_id": "RV 1.32, 3.9, 10.121",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "IN_COPYRIGHT_SUMMARY_ONLY", "scan_media_copyright": "ARCHIVE_TERMS",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000025", "region_code": "REG-04", "priority_tier": "PRIMARY_TEXT_MANUSCRIPT",
+      "source_type": "Vedic Prose Text", "title_en": "Shatapatha Brahmana (1.8.1 — Manu and Matsya Flood)",
+      "original_title": "शतपथब्राह्मण", "composition_date_range": [-800, -600], "manuscript_date_range": [1200, 1800],
+      "repository_name": "GRETIL / Classical Sanskrit MSS", "shelfmark_archive_id": "SB 1.8.1.1–10",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "PUBLIC_DOMAIN_EGGLING_1882", "scan_media_copyright": "NOT_APPLICABLE",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000026", "region_code": "REG-04", "priority_tier": "PRIMARY_TEXT_MANUSCRIPT",
+      "source_type": "Sanskrit Epic", "title_en": "Mahabharata (Adi Parva & Vana Parva — Extraordinary Birth of Karna)",
+      "original_title": "महाभारतम्", "composition_date_range": [-400, 400], "manuscript_date_range": [1400, 1800],
+      "repository_name": "Bhandarkar Oriental Research Institute Critical Edition", "shelfmark_archive_id": "Mbh 1.104 / 3.290–294",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "PUBLIC_DOMAIN_GANGULI_OR_SUMMARY", "scan_media_copyright": "NOT_APPLICABLE",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000027", "region_code": "REG-05", "priority_tier": "PRIMARY_TEXT_MANUSCRIPT",
+      "source_type": "Classical Chinese Text", "title_en": "Sanwu Liji (Xu Zheng) — Pangu and the Cosmic Egg",
+      "original_title": "三五歷紀", "composition_date_range": [220, 280], "manuscript_date_range": [600, 1000],
+      "repository_name": "Preserved in Yiwen Leiju (Chinese Text Project)", "shelfmark_archive_id": "Yiwen Leiju juan 1",
+      "digital_url": "https://ctext.org/",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "IN_COPYRIGHT_SUMMARY_ONLY", "scan_media_copyright": "OPEN_CTEXT",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000028", "region_code": "REG-05", "priority_tier": "PRIMARY_TEXT_MANUSCRIPT",
+      "source_type": "Classical Japanese Chronicle", "title_en": "Kojiki (Records of Ancient Matters — Izanagi, Amaterasu, Susanoo & Orochi)",
+      "original_title": "古事記", "composition_date_range": [711, 712], "manuscript_date_range": [1371, 1372],
+      "repository_name": "Shinpuku-ji Temple (Nagoya)", "shelfmark_archive_id": "Shinpuku-ji MS Book 1",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "PUBLIC_DOMAIN_CHAMBERLAIN_1882", "scan_media_copyright": "NATIONAL_TREASURE_TERMS",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000029", "region_code": "REG-06", "priority_tier": "ORAL_ETHNOGRAPHIC_ARCHIVE",
+      "source_type": "Ethnographic Oral Documentation", "title_en": "Ifugao Flood Tradition & Hudhud Chants (Cordillera, Philippines)",
+      "original_title": "Ifugao Alim / Hudhud", "composition_date_range": [1900, 1920], "manuscript_date_range": [1913, 1955],
+      "repository_name": "Beyer Ethnographic Collection / UNESCO ICH", "shelfmark_archive_id": "Beyer 1913 Philippine Journal of Science 8(2)",
+      "original_text_copyright": "COMMUNITY_HERITAGE", "translation_copyright": "PUBLIC_DOMAIN_1913", "scan_media_copyright": "ARCHIVE_OPEN",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "B"
+    },
+    {
+      "source_code": "SRC-000030", "region_code": "REG-07", "priority_tier": "PRIMARY_TEXT_MANUSCRIPT",
+      "source_type": "K'iche' Maya Manuscript", "title_en": "Popol Vuh (Creation & Hero Twins' Descent to Xibalba)",
+      "original_title": "Popol Wuj", "composition_date_range": [1554, 1558], "manuscript_date_range": [1701, 1703],
+      "repository_name": "Newberry Library (Chicago — Ximénez Manuscript)", "shelfmark_archive_id": "Ayer MS 1515",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "IN_COPYRIGHT_SUMMARY_ONLY", "scan_media_copyright": "NEWBERRY_OPEN",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000031", "region_code": "REG-07", "priority_tier": "PRIMARY_TEXT_MANUSCRIPT",
+      "source_type": "Nahuatl Illustrated Codex", "title_en": "Florentine Codex & Leyenda de los Soles (Legend of the Five Suns)",
+      "original_title": "Historia General / Leyenda de los Soles", "composition_date_range": [1558, 1577], "manuscript_date_range": [1575, 1577],
+      "repository_name": "Biblioteca Medicea Laurenziana / Getty Research Institute", "shelfmark_archive_id": "Med. Palat. 218–220 (Book 7)",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "IN_COPYRIGHT_SUMMARY_ONLY", "scan_media_copyright": "GETTY_OPEN_DIGITAL",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000032", "region_code": "REG-08", "priority_tier": "PRIMARY_TEXT_MANUSCRIPT",
+      "source_type": "Quechua Primary Manuscript", "title_en": "Huarochirí Manuscript (Chapter 3 — Andean Great Flood & Villca Coto)",
+      "original_title": "Runa Yndio ñiscap machoncuna", "composition_date_range": [1598, 1608], "manuscript_date_range": [1598, 1608],
+      "repository_name": "Biblioteca Nacional de España (Madrid)", "shelfmark_archive_id": "MS 3169, fols. 64r–114r",
+      "original_text_copyright": "PUBLIC_DOMAIN", "translation_copyright": "IN_COPYRIGHT_SUMMARY_ONLY", "scan_media_copyright": "BNE_DIGITAL",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000033", "region_code": "REG-09", "priority_tier": "ORAL_ETHNOGRAPHIC_ARCHIVE",
+      "source_type": "Ethnographic Fieldwork Archive", "title_en": "Tlingit & Haida Raven Cycles (Swanton 1909 — Raven Steals Light & Fire)",
+      "original_title": "Yéil (Tlingit) / Nankil'slas (Haida)", "composition_date_range": [1900, 1909], "manuscript_date_range": [1904, 1909],
+      "repository_name": "Smithsonian Bureau of American Ethnology", "shelfmark_archive_id": "BAE Bulletin 39 (1909)",
+      "original_text_copyright": "COMMUNITY_HERITAGE", "translation_copyright": "PUBLIC_DOMAIN_1909", "scan_media_copyright": "SMITHSONIAN_OPEN",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000034", "region_code": "REG-09", "priority_tier": "ORAL_ETHNOGRAPHIC_ARCHIVE",
+      "source_type": "Ethnographic Documentation", "title_en": "Diné (Navajo) Emergence & Migration Narratives (Matthews / Diné Bahane')",
+      "original_title": "Diné Bahaneʼ", "composition_date_range": [1880, 1984], "manuscript_date_range": [1897, 1984],
+      "repository_name": "Smithsonian NAA / Diné Cultural Archives", "shelfmark_archive_id": "Matthews 1897 Navaho Legends",
+      "original_text_copyright": "COMMUNITY_HERITAGE", "translation_copyright": "IN_COPYRIGHT_SUMMARY_ONLY", "scan_media_copyright": "RESTRICTED",
+      "access_level": "PUBLIC", "community_consent": "CONDITIONAL", "evidence_grade": "B"
+    },
+    {
+      "source_code": "SRC-000035", "region_code": "REG-10", "priority_tier": "HISTORICAL_FOLKLORE_COLLECTION",
+      "source_type": "Polynesian Oral Tradition Collection", "title_en": "Tahitian Creation of Ta'aroa from the Cosmic Shell/Egg (Teuira Henry — Ancient Tahiti)",
+      "original_title": "Ta'aroa i roto i te pa'a (Rumia)", "composition_date_range": [1817, 1840], "manuscript_date_range": [1840, 1928],
+      "repository_name": "Bernice P. Bishop Museum (Honolulu)", "shelfmark_archive_id": "Bishop Museum Bulletin 48 (1928), pp. 336–340",
+      "original_text_copyright": "COMMUNITY_HERITAGE", "translation_copyright": "PUBLIC_DOMAIN_OR_SUMMARY", "scan_media_copyright": "MUSEUM_TERMS",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000036", "region_code": "REG-10", "priority_tier": "ORAL_ETHNOGRAPHIC_ARCHIVE",
+      "source_type": "Māori Oral Tradition Archive", "title_en": "Māori Māui Cycles (Fire from Mahuika & Hine-nui-te-pō — Wiremu Maihi Te Rangikāheke)",
+      "original_title": "Ko ngā mahi a Māui", "composition_date_range": [1849, 1854], "manuscript_date_range": [1849, 1854],
+      "repository_name": "Auckland Libraries (Grey Māori Manuscripts)", "shelfmark_archive_id": "GNZMMSS 43 / 81",
+      "original_text_copyright": "COMMUNITY_HERITAGE", "translation_copyright": "PUBLIC_DOMAIN_OR_SUMMARY", "scan_media_copyright": "AUCKLAND_OPEN",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000037", "region_code": "REG-10", "priority_tier": "ORAL_ETHNOGRAPHIC_ARCHIVE",
+      "source_type": "Indigenous Australian Restricted Archive", "title_en": "Aboriginal Australian Dreaming Creation Traditions (AIATSIS Consent-Governed Reference)",
+      "original_title": "Tjukurpa / Wangarr (Community-Restricted)", "composition_date_range": [1930, 2000], "manuscript_date_range": [1960, 2000],
+      "repository_name": "AIATSIS (Canberra)", "shelfmark_archive_id": "AIATSIS Consent-Governed Catalog Entry",
+      "original_text_copyright": "INDIGENOUS_CULTURAL_SOVEREIGNTY", "translation_copyright": "RESTRICTED", "scan_media_copyright": "RESTRICTED",
+      "access_level": "RESTRICTED_METADATA_ONLY", "community_consent": "PENDING", "evidence_grade": "B"
+    },
+    {
+      "source_code": "SRC-000038", "region_code": "REG-11", "priority_tier": "ORAL_ETHNOGRAPHIC_ARCHIVE",
+      "source_type": "Ethnographic Oral Archive", "title_en": "Digital Bleek and Lloyd Collection (|Xam San — How the Ostrich Lost Fire)",
+      "original_title": "|Xam San Oral Narratives (Narrator: ||Kabbo / !Kweiten-ta-||ken)", "composition_date_range": [1870, 1884], "manuscript_date_range": [1873, 1875],
+      "repository_name": "University of Cape Town (UNESCO Memory of the World)", "shelfmark_archive_id": "BC151_A2_1_046 (Lloyd Notebook)",
+      "digital_url": "http://lloydbleekcollection.cs.uct.ac.za/",
+      "original_text_copyright": "COMMUNITY_HERITAGE", "translation_copyright": "PUBLIC_DOMAIN_1911", "scan_media_copyright": "UCT_OPEN_UNESCO",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000039", "region_code": "REG-11", "priority_tier": "ORAL_ETHNOGRAPHIC_ARCHIVE",
+      "source_type": "West African Oral Epic Archive", "title_en": "Epic of Sundiata (Mandinka Griot Tradition — Extraordinary Birth & Destiny)",
+      "original_title": "Sunjata Fasa", "composition_date_range": [1235, 1960], "manuscript_date_range": [1960, 1995],
+      "repository_name": "UNESCO ICH / Oral Griot Performance Recordings (Djeli Mamadou Kouyaté & Bamba Suso)", "shelfmark_archive_id": "Innes 1974 / Niane 1960",
+      "original_text_copyright": "COMMUNITY_HERITAGE", "translation_copyright": "IN_COPYRIGHT_SUMMARY_ONLY", "scan_media_copyright": "ARCHIVE_RESTRICTED",
+      "access_level": "PUBLIC", "community_consent": "CONDITIONAL", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000040", "region_code": "REG-11", "priority_tier": "ACADEMIC_PEER_REVIEWED",
+      "source_type": "Ethnographic Cosmology Study", "title_en": "Dogon Cosmogony of Amma and the World Egg (Griaule & Dieterlen / Critical Re-assessments)",
+      "original_title": "Amma / Po (Dogon Cosmology)", "composition_date_range": [1946, 1965], "manuscript_date_range": [1948, 1965],
+      "repository_name": "CNRS / Critical Anthropological Literature (van Beek 1991 Counter-Study)", "shelfmark_archive_id": "Griaule 1948; van Beek 1991 CA 32(2)",
+      "original_text_copyright": "COMMUNITY_HERITAGE", "translation_copyright": "IN_COPYRIGHT_SUMMARY_ONLY", "scan_media_copyright": "NOT_APPLICABLE",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "C"
+    },
+    {
+      "source_code": "SRC-000041", "region_code": "REG-12", "priority_tier": "ORAL_ETHNOGRAPHIC_ARCHIVE",
+      "source_type": "Circumpolar Heroic Epic Archive", "title_en": "Yakut (Sakha) Olonkho: Nyurgun Bootur the Swift (Extraordinary Birth & Upper/Lower Worlds)",
+      "original_title": "Дьулуруйар Ньургун Боотур", "composition_date_range": [1800, 1947], "manuscript_date_range": [1929, 1947],
+      "repository_name": "UNESCO ICH / Institute for Humanities Research (Yakutsk)", "shelfmark_archive_id": "Oyunsky Canonical Recording (1930s)",
+      "original_text_copyright": "COMMUNITY_HERITAGE", "translation_copyright": "IN_COPYRIGHT_SUMMARY_ONLY", "scan_media_copyright": "ARCHIVE_TERMS",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "A"
+    },
+    {
+      "source_code": "SRC-000042", "region_code": "GLOBAL", "priority_tier": "ACADEMIC_PEER_REVIEWED",
+      "source_type": "Comparative Philology Reconstruction", "title_en": "Watkins (1995) — How to Kill a Dragon: Proto-Indo-European *Trito Serpent-Slaying Reconstruction",
+      "repository_name": "Oxford University Press (Scholarly Reconstruction)", "shelfmark_archive_id": "ISBN 978-0195144130",
+      "original_text_copyright": "NOT_APPLICABLE_RECONSTRUCTED", "translation_copyright": "IN_COPYRIGHT_SUMMARY_ONLY", "scan_media_copyright": "NOT_APPLICABLE",
+      "access_level": "PUBLIC", "community_consent": "NOT_APPLICABLE", "evidence_grade": "B"
+    }
+  ]
+}

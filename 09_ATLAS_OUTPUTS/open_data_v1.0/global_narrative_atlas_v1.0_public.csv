@@ -1,0 +1,77 @@
+code,family_code,title_en,local_title,community_name,region_code,religion_code,belief_code,text_completeness,evidence_grade,source_confidence,access_level,research_status
+VAR-000001,NAR-000001,Chinese Cosmic Egg Creation of Pangu,盤古開天闢地 (Pángǔ),Classical Chinese,REG-05,REL-04,BEL-03,PARTIAL_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000002,NAR-000001,Vedic Golden Embryo / Cosmic Egg (Hiranyagarbha),हिरण्यगर्भ सूक्त (Rigveda 10.121),Vedic / Hindu Sanskritic,REG-04,REL-03,BEL-01,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000003,NAR-000001,Finnish-Karelian Waterfowl Cosmic Egg Creation,Ilmatar ja sotkan munat (Kalevala Runo 1),Finnish & Karelian,REG-03,REL-09,BEL-06,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000004,NAR-000001,Tahitian Creation of Ta'aroa from the Cosmic Shell (Rumia),Ta'aroa i roto i te pa'a,Tahitian (Society Islands),REG-10,REL-08,BEL-03,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000005,NAR-000001,Dogon Cosmogony of Amma and the World Egg (Contested Ethnography),Amma / Po,Dogon,REG-11,REL-06,BEL-08,SUMMARY_ONLY,C,DISPUTED,PUBLIC,PUBLISHED
+VAR-000006,NAR-000001,K'iche' Maya Creation of Humanity from Maize (Popol Vuh),Popol Wuj — Creation Cycle,K'iche' Maya,REG-07,REL-07,BEL-02,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000007,NAR-000001,Aztec Creation of the Fifth Sun at Teotihuacan (Tonatiuh),Leyenda de los Soles / Teotihuacan,Nahua / Mexica (Aztec),REG-07,REL-07,BEL-07,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000008,NAR-000001,Diné (Navajo) Emergence Through Four Worlds & Migration,Diné Bahaneʼ,Diné (Navajo),REG-09,REL-07,BEL-02,SUMMARY_ONLY,B,HIGH,PUBLIC,PUBLISHED
+VAR-000009,NAR-000001,Aboriginal Australian Dreaming Creation (Consent-Governed Entry),Tjukurpa / Wangarr (Metadata-Only Reference),Aboriginal Australian (Consent-Governed),REG-10,REL-08,BEL-02,SUMMARY_ONLY,B,HIGH,RESTRICTED_METADATA_ONLY,PUBLISHED
+VAR-000010,NAR-000002,Mesopotamian Flood of Utnapishtim (Gilgamesh XI),Ša naqba īmuru — Tablet XI,Babylonian / Akkadian,REG-01,REL-05,BEL-07,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000011,NAR-000002,Biblical Flood Narrative of Noah (Genesis 6–9),מַבּוּל / תֵּבַת נֹחַ,Ancient Israelite / Jewish,REG-01,REL-01,BEL-01,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000012,NAR-000002,Iranian Cataclysm & Jamshid's Underground Enclosure (Var-e Jamkard),ور جمکرد (وندیداد فرگرد ۲),Ancient & Classical Iranian (Avestan/Persian),REG-01,REL-02,BEL-01,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000013,NAR-000002,Vedic Flood of Manu and Matsya (Shatapatha Brahmana),मनु और मत्स्य (शतपथब्राह्मण १.८.१),Vedic / Hindu Sanskritic,REG-04,REL-03,BEL-02,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000014,NAR-000002,Greek Flood of Deucalion and Pyrrha,Δευκαλίων καὶ Πύρρα,Ancient Greek,REG-03,REL-05,BEL-07,COMPLETE_TEXT,B,HIGH,PUBLIC,PUBLISHED
+VAR-000015,NAR-000002,Andean Great Flood of Villca Coto (Huarochirí Manuscript),Huarochirí — Capítulo 3,Andean Quechua (Huarochirí / Inca),REG-08,REL-07,BEL-03,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000016,NAR-000002,Ifugao Great Flood of Mount Amuyao (Philippines),Ifugao Flood (Wigan & Bugan),Ifugao (Cordillera),REG-06,REL-09,BEL-03,COMPLETE_TEXT,B,HIGH,PUBLIC,PUBLISHED
+VAR-000017,NAR-000002,Lost Full Text of Berossus's Babyloniaca Flood (Xisuthrus),Βαβυλωνιακά (Ξίσουθρος — Lost Original),Babylonian / Akkadian,REG-01,REL-05,BEL-07,LOST_NARRATIVE,C,MEDIUM,PUBLIC,PUBLISHED
+VAR-000018,NAR-000003,Sumerian Inanna's Descent to the Netherworld,An-gal-ta ki-gal-šè (Inanna in Kur),Sumerian,REG-01,REL-05,BEL-07,PARTIAL_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000019,NAR-000003,Iranian Visionary Journey of Ardā Wīrāz to Heaven and Hell,ارداویراف‌نامه (Ardā Wīrāz Nāmag),Ancient & Classical Iranian (Avestan/Persian),REG-01,REL-02,BEL-04,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000020,NAR-000003,Greek Descent of Orpheus for Eurydice,Ὀρφεὺς καὶ Εὐρυδίκη,Ancient Greek,REG-03,REL-05,BEL-07,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000021,NAR-000003,Japanese Descent of Izanagi to Yomi & Birth of Sun Goddess Amaterasu,黄泉国訪問 (古事記),Classical Japanese,REG-05,REL-04,BEL-02,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000022,NAR-000003,Maya Hero Twins' Descent to Xibalba (Popol Vuh),Junajpu & Xbʼalanke in Xibalba,K'iche' Maya,REG-07,REL-07,BEL-02,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000023,NAR-000003,Early Irish Voyage of Bran to the Otherworld (Immram Brain),Immram Brain maic Febail,Early Irish Gaelic,REG-03,REL-10,BEL-06,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000024,NAR-000004,Greek Theft of Fire by Prometheus,Προμηθεύς (Θεογονία 507–616),Ancient Greek,REG-03,REL-05,BEL-07,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000025,NAR-000004,Iranian Discovery of Fire & Sadeh Festival by King Hushang,پیدایش آتش و جشن سده (شاهنامه فردوسی),Ancient & Classical Iranian (Avestan/Persian),REG-01,REL-02,BEL-03,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000026,NAR-000004,Vedic Bringing of Hidden Fire (Agni) by Matarisvan,मातरिश्वन् और अग्नि (Rigveda 3.9),Vedic / Hindu Sanskritic,REG-04,REL-03,BEL-01,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000027,NAR-000004,Māori Acquisition of Fire from Mahuika by Māui,Ko Māui rāua ko Mahuika,Māori (Aotearoa),REG-10,REL-08,BEL-03,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000028,NAR-000004,Tlingit & Haida Raven Steals Daylight and Fire,Yéil (Raven Cycle),Tlingit & Haida,REG-09,REL-07,BEL-03,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000029,NAR-000004,|Xam San Story of How the Mantis Took Fire from the Ostrich,|Xam Fire Narrative (Lloyd Notebook),|Xam San,REG-11,REL-06,BEL-03,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000030,NAR-000005,Mesopotamian Birth Legend of Sargon of Akkad,Šarru-kīn šarru dannu,Babylonian / Akkadian,REG-01,REL-05,BEL-07,PARTIAL_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000031,NAR-000005,Iranian Exposure of Albino Infant Zal and Rescue by Simurgh,داستان زال و سیمرغ (شاهنامه فردوسی),Ancient & Classical Iranian (Avestan/Persian),REG-01,REL-02,BEL-03,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000032,NAR-000005,South Asian Birth & River Exposure of Karna (Son of Sun Deity Surya),कर्ण जन्म (महाभारतम्),Vedic / Hindu Sanskritic,REG-04,REL-03,BEL-02,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000033,NAR-000005,"West African Epic of Sundiata Keita (Prophecy, Exile & Return)",Sunjata Fasa (Mandinka Griot Oral Epic),Mandinka (Mande Griot Tradition),REG-11,REL-06,BEL-03,SUMMARY_ONLY,A,HIGH,PUBLIC,PUBLISHED
+VAR-000034,NAR-000005,Sakha (Yakut) Olonkho Epic of Nyurgun Bootur Across Three Worlds,Дьулуруйар Ньургун Боотур,Sakha (Yakut),REG-12,REL-09,BEL-03,SUMMARY_ONLY,A,HIGH,PUBLIC,PUBLISHED
+VAR-000035,NAR-000006,Egyptian Nightly Battle of Sun God Ra Against Chaos Serpent Apophis,mdꜣt jmj-dwꜣt (Amduat / Overthrowing Apep),Ancient Egyptian,REG-02,REL-05,BEL-07,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000036,NAR-000006,Mesopotamian Enuma Elish: Marduk Slays Tiamat and Shapes the Cosmos,Enūma Eliš (Tablets IV–V),Babylonian / Akkadian,REG-01,REL-05,BEL-07,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000037,NAR-000006,Iranian Thraetaona / Fereydun Defeats Azhi Dahaka (Zahhak),فریدون و ضحاک / Θraētaona & Aži Dahāka,Ancient & Classical Iranian (Avestan/Persian),REG-01,REL-02,BEL-03,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000038,NAR-000006,Vedic Storm God Indra Slays Dragon Vritra to Free the Waters,इन्द्र और वृत्र (Rigveda 1.32),Vedic / Hindu Sanskritic,REG-04,REL-03,BEL-01,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000039,NAR-000006,Norse Sigurd Slays Treasure-Guarding Dragon Fafnir,Fáfnismál / Vǫlsunga saga,Old Norse / Icelandic,REG-03,REL-05,BEL-07,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000040,NAR-000006,Old English Beowulf Confronts the Hoard-Guarding Dragon,Beowulf (lines 2200–3182),Anglo-Saxon / Old English,REG-03,REL-10,BEL-06,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000041,NAR-000006,Reconstructed Proto-Indo-European *Trito Serpent-Slaying Myth (Scholarly Reconstruction),*h₁egʷʰim gʷʰen- (Watkins Reconstruction),Proto-Indo-European (Scholarly Reconstruction),REG-03,REL-05,BEL-07,RECONSTRUCTED,B,MEDIUM,PUBLIC,PUBLISHED
+VAR-000042,NAR-000006,Old English Allusion to Sigemund Slaying the Hoard-Dragon (Referenced inside Beowulf),Sigemund (Beowulf lines 875–897),Anglo-Saxon / Old English,REG-03,REL-10,BEL-06,REFERENCED,B,HIGH,PUBLIC,PUBLISHED
+VAR-000043,NAR-000003,"Egyptian Death, Underworld & Resurrection of Osiris by Isis",Wsjr & ꜣst (Pyramid Texts),Ancient Egyptian,REG-02,REL-05,BEL-07,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000044,NAR-000005,Ethiopian Kebra Nagast: Queen Makeda and Extraordinary Lineage of Menelik I,ክብረ ነገሥት (Kebra Nagast),Ethiopian / Ge'ez Tradition,REG-02,REL-01,BEL-03,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000045,NAR-000006,Amazigh Rain Myth of Anzar and the Bride of Rain (Tislit n Unzar),Tislit n Unzar (ⵜⵉⵙⵍⵉⵜ ⵏ ⵓⵏⵥⴰⵔ),Amazigh (Berber / Kabyle),REG-02,REL-06,BEL-05,SUMMARY_ONLY,B,HIGH,PUBLIC,PUBLISHED
+VAR-000046,NAR-000006,Kushite / Meroitic Protective Order Hymns of Lion-God Apedemek,Apedemek (Lion Temple of Naqa),Kushite / Meroitic Nubian,REG-02,REL-06,BEL-07,PARTIAL_TEXT,B,MEDIUM,PUBLIC,PUBLISHED
+VAR-000047,NAR-000004,"Gondi Adivasi Epic of Lingo Bringing Fire, Music & Clan Order",Pahandi Kupar Lingo (गोंडी),Gond (Adivasi),REG-04,REL-09,BEL-02,COMPLETE_TEXT,B,HIGH,PUBLIC,PUBLISHED
+VAR-000048,NAR-000005,Korean Founding Myth of Dangun Wanggeom (Bear-Woman Transformation),단군신화 (삼국유사),Korean & Jeju Shamanic,REG-05,REL-04,BEL-03,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000049,NAR-000003,Korean Shamanic Ballad of Princess Bari's Journey to the Underworld,바리공주 (Baridegi),Korean & Jeju Shamanic,REG-05,REL-04,BEL-02,SUMMARY_ONLY,A,HIGH,PUBLIC,PUBLISHED
+VAR-000050,NAR-000006,Tibetan Oral Epic of King Gesar of Ling Subduing Demons,གླིང་གེ་སར་ (Gesar of Ling),Tibetan (Ling Gesar Tradition),REG-05,REL-03,BEL-03,SUMMARY_ONLY,A,HIGH,PUBLIC,PUBLISHED
+VAR-000051,NAR-000004,Ainu Kamuy Yukar: Fire Goddess Kamuy Fuchi & Silver-Droplet Owl,Kamuy Yukar (アイヌ神謡集),Ainu (Hokkaido / Sakhalin),REG-05,REL-09,BEL-02,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000052,NAR-000001,Bugis La Galigo: Descent of Batara Guru to Populate the Middle World,ᨔᨘᨑᨛ ᨁᨒᨗᨁᨚ (Sureq Galigo),Bugis (South Sulawesi),REG-06,REL-09,BEL-03,SUMMARY_ONLY,A,HIGH,PUBLIC,PUBLISHED
+VAR-000053,NAR-000001,Vietnamese Origin of Hundred-Egg Ancestors (Lạc Long Quân & Âu Cơ),Con Rồng Cháu Tiên (Lĩnh Nam Chích Quái),Vietnamese,REG-06,REL-04,BEL-03,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000054,NAR-000004,Javanese & Sundanese Origin of Rice from Dewi Sri (Nyi Pohaci),Dewi Sri / Wawacan Sulanjana,Javanese & Sundanese,REG-06,REL-10,BEL-03,SUMMARY_ONLY,A,HIGH,PUBLIC,PUBLISHED
+VAR-000055,NAR-000001,Ngaju Dayak Creation from the Cosmic Tree (Batang Garing),Batang Garing (Borneo Kaharingan),Ngaju Dayak (Borneo),REG-06,REL-09,BEL-02,SUMMARY_ONLY,B,HIGH,PUBLIC,PUBLISHED
+VAR-000056,NAR-000003,Aztec Quetzalcoatl Descends to Mictlan to Retrieve Ancestral Bones,Quetzalcōātl in Mictlān (Leyenda de los Soles),Nahua / Mexica (Aztec),REG-07,REL-07,BEL-07,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000057,NAR-000001,Mixtec Birth of Ancestors from the Sacred Tree of Apoala,Codex Vindobonensis (Yuta Tnoho),Mixtec (Ñuu Savi),REG-07,REL-07,BEL-07,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000058,NAR-000001,Inca Founding & Migration of Manco Cápac and Mama Ocllo from Lake Titicaca,Manqu Qhapaq & Mama Uqllu,Andean Quechua (Huarochirí / Inca),REG-08,REL-07,BEL-03,COMPLETE_TEXT,B,HIGH,PUBLIC,PUBLISHED
+VAR-000059,NAR-000006,Mapuche Flood & Cosmic Serpent Duel: Trentren Vilu vs. Caicai Vilu,Trengtreng Filu & Kaykay Filu,Mapuche,REG-08,REL-07,BEL-02,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000060,NAR-000001,Mbyá Guaraní Creation by First Word (Ayvu Rapyta) & Great Flood,Ayvu Rapyta (Ñande Ru),Mbyá Guaraní,REG-08,REL-07,BEL-02,SUMMARY_ONLY,A,HIGH,PUBLIC,PUBLISHED
+VAR-000061,NAR-000004,Yanomami Fire-Acquisition Oral Tradition (Consent-Respectful Summary),Yanomami Fire Origin (Metadata Summary),Yanomami (Consent-Respectful),REG-08,REL-07,BEL-02,SUMMARY_ONLY,B,MEDIUM,PUBLIC,PUBLISHED
+VAR-000062,NAR-000001,Haudenosaunee (Iroquois) Sky Woman & Earth-Diver Turtle Island Creation,Aataentsic / Turtle Island,Haudenosaunee (Iroquois),REG-09,REL-07,BEL-02,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000063,NAR-000002,"Anishinaabe (Ojibwe) Nanabozho, the Great Flood & Muskrat Earth-Diver",Wenabozho / Anishinaabe Deluge,Anishinaabe (Ojibwe),REG-09,REL-07,BEL-02,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000064,NAR-000003,Inuit Myth of Sedna (Sea Goddess) and the Angakkuq's Undersea Journey,ᓴᓐᓇ / Nuliajuk (Baffin Island),Inuit (Central Arctic),REG-09,REL-09,BEL-02,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000065,NAR-000004,Cherokee Origin of Fire Brought by Grandmother Water Spider,ᏣᎳᎩ — First Fire (Kanane'ski Amai'yehi),Cherokee,REG-09,REL-07,BEL-03,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000066,NAR-000001,Māori Separation of Sky Father Ranginui and Earth Mother Papatūānuku,Ranginui rāua ko Papatūānuku,Māori (Aotearoa),REG-10,REL-08,BEL-02,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000067,NAR-000003,Māori Trickster Māui's Fatal Encounter with Hine-nui-te-pō (Origin of Death),Ko Māui rāua ko Hine-nui-te-pō,Māori (Aotearoa),REG-10,REL-08,BEL-03,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000068,NAR-000004,Hawaiian Fire & Volcano Cycle of Pele and Hi'iakaikapoliopele,Ka Mo'olelo o Hi'iakaikapoliopele,Native Hawaiian,REG-10,REL-08,BEL-02,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000069,NAR-000001,Yoruba Creation of the Earth at Ile-Ife (Obatala & Oduduwa),Ìtàn Ìṣẹ̀dálẹ̀ Ilé-Ifẹ̀ (Ifá Corpus),Yoruba,REG-11,REL-06,BEL-02,SUMMARY_ONLY,A,HIGH,PUBLIC,PUBLISHED
+VAR-000070,NAR-000004,Akan / Ashanti Trickster Anansi Wins the Sky-God's Box of Stories,Anansesem (Kwaku Ananse & Nyame),Akan / Ashanti,REG-11,REL-06,BEL-06,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000071,NAR-000005,Nyanga Epic of Mwindo: Miraculous Birth & Journey to the Underworld,Karisi — The Mwindo Epic (Congo Basin),Nyanga (Congo Basin),REG-11,REL-06,BEL-03,SUMMARY_ONLY,A,HIGH,PUBLIC,PUBLISHED
+VAR-000072,NAR-000001,Zulu Creation of Humanity from the Primordial Bed of Reeds (uNkulunkulu),uNkulunkulu / uHlanga (Izinyanga Zokubula),Zulu,REG-11,REL-06,BEL-02,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000073,NAR-000003,Sámi Sun Goddess Beaivi & Noaidi Spirit Journey to Jabmeaimo,Beaivi & Jábmiidáibmu (Sámi Oral Tradition),Sámi (Sápmi),REG-12,REL-09,BEL-02,SUMMARY_ONLY,B,HIGH,PUBLIC,PUBLISHED
+VAR-000074,NAR-000004,"Chukchi Raven Kurkyl Liberates the Sun, Moon & Light Balls",Куркыль (Chukchi Raven Cycle),Chukchi,REG-12,REL-09,BEL-03,COMPLETE_TEXT,A,HIGH,PUBLIC,PUBLISHED
+VAR-000075,NAR-000001,Buryat Mongolic Waterfowl Earth-Diver Creation of Earth,Буряад Эхэ Газар (Buryat Cosmogony),Buryat Mongolic,REG-12,REL-09,BEL-03,SUMMARY_ONLY,B,HIGH,PUBLIC,PUBLISHED
+VAR-000076,NAR-000001,Evenki Mammoth (Seli) and Great Serpent (Dyabdar) Shaping the Siberian Rivers,Сэли и Дябдар (Evenki Cosmogony),Evenki,REG-12,REL-09,BEL-03,SUMMARY_ONLY,B,HIGH,PUBLIC,PUBLISHED

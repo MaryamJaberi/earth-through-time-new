@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Narrative Atlas — Release v1.0.0 (76 Balanced Global Variants &amp; All 8 Subsystems)</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div>
+        <h1 class="brand-title">
+          اطلس جهانی اسطوره‌ها، افسانه‌ها و روایت‌های سنتی
+          <span class="brand-pill">Release v1.0.0 • تمام ۸ زیرسیستم + توازن ۱۲ منطقه</span>
+        </h1>
+        <div class="brand-sub">
+          Global Atlas of Myths, Legends &amp; Traditional Narratives • 76 Balanced Global Variants • 61 Sources • 12 Regions • 10 Religious Branches
+        </div>
+      </div>
+      <div class="row">
+        <label for="role-select" class="muted" style="font-size:11.5px;">نقش RBAC:</label>
+        <select id="role-select" onchange="onRoleChange()">
+          <option value="PUBLIC_READER">PUBLIC_READER (کاربر عمومی — تست Restricted)</option>
+          <option value="REGISTERED_RESEARCHER">REGISTERED_RESEARCHER (پژوهشگر عضو)</option>
+          <option value="CURATOR">CURATOR (ثبت پیش‌نویس و استخراج)</option>
+          <option value="METADATA_EDITOR">METADATA_EDITOR (ویراستار متادیتا)</option>
+          <option value="SCHOLARLY_REVIEWER">SCHOLARLY_REVIEWER (داور علمی و انتشار)</option>
+          <option value="GOVERNANCE_ADMIN">GOVERNANCE_ADMIN (مدیر حاکمیت کامل)</option>
+        </select>
+        <button class="btn-sec" id="theme-toggle" onclick="toggleTheme()">تم کاغذ کهن</button>
+        <a class="btn-sec" href="/api/v1/export/jsonld" target="_blank">JSON-LD</a>
+        <a class="btn-sec" href="/api/v1/export/csv" target="_blank">CSV</a>
+      </div>
+    </header>
+
+    <!-- Primary 7-Tab Suite Covering ALL 8 Subsystems -->
+    <nav class="nav-tabs" aria-label="زیرسیستم‌های اطلس">
+      <button class="nav-btn active" data-tab="archive" onclick="showTab('archive', this)">۰۱. آرشیو و جستجوی ۸سناریویی / معنایی</button>
+      <button class="nav-btn" data-tab="map" onclick="showTab('map', this)">۰۲ &amp; ۰۸.۱ نقشه تعاملی جهان</button>
+      <button class="nav-btn" data-tab="graph" onclick="showTab('graph', this)">۰۸.۲ شبکه گراف اسطوره و موتیف</button>
+      <button class="nav-btn" data-tab="timeline" onclick="showTab('timeline', this)">۰۸.۳ خط زمانی دوگانه (پیدایش / ثبت)</button>
+      <button class="nav-btn" data-tab="compare" onclick="showTab('compare', this)">۰۷. کاوشگر تطبیقی (شواهد مخالف)</button>
+      <button class="nav-btn" data-tab="encyclopedias" onclick="showTab('encyclopedias', this)">۰۳–۰۶. دانشنامه‌های چهارگانه</button>
+      <button class="nav-btn" data-tab="governance" onclick="showTab('governance', this)">پوشش جهانی (۹ KPI) و پنل پژوهش CMS</button>
+    </nav>
+
+    <!-- ====================================================================== -->
+    <!-- TAB 1: SUBSYSTEM 01 — NARRATIVE ARCHIVE & 8-SCENARIO / SEMANTIC SEARCH -->
+    <!-- ====================================================================== -->
+    <section id="tab-archive">
+      <div class="card" style="margin-bottom:12px;">
+        <div class="row" style="margin-bottom:10px;">
+          <input id="q-input" style="flex:1; min-width:230px;" placeholder="جستجوی متنی یا معنایی (مثلاً: underworld taboo look back, cosmic egg shell, flood bird, sun serpent)..." />
+          <select id="f-family"><option value="">همه ۶ خانواده روایی</option></select>
+          <select id="f-region"><option value="">همه ۱۲ منطقه</option></select>
+          <select id="f-motif"><option value="">همه ۱۸ موتیف</option></select>
+          <select id="f-completeness">
+            <option value="">همه ۶ وضعیت متن</option>
+            <option value="COMPLETE_TEXT">COMPLETE_TEXT</option>
+            <option value="PARTIAL_TEXT">PARTIAL_TEXT</option>
+            <option value="SUMMARY_ONLY">SUMMARY_ONLY</option>
+            <option value="REFERENCED">REFERENCED</option>
+            <option value="LOST_NARRATIVE">LOST_NARRATIVE</option>
+            <option value="RECONSTRUCTED">RECONSTRUCTED</option>
+          </select>
+          <button class="btn" onclick="runFacetedSearch()">جستجوی چندبعدی</button>
+          <button class="btn-sec" onclick="runSemanticSearch()">جستجوی معنایی (Vector)</button>
+        </div>
+        <div class="row">
+          <span class="muted" style="font-size:11.5px;">۸ سناریوی پژوهشی صفحه ۱۷:</span>
+          <button class="btn-sec" onclick="presetQuery({motif:'MOT-00001'})">Q1: سیل بزرگ</button>
+          <button class="btn-sec" onclick="presetQuery({motif:'MOT-00004'})">Q2: تخم کیهانی</button>
+          <button class="btn-sec" onclick="presetQuery({motif:'MOT-00005'})">Q3: بازگشت از جهان مردگان</button>
+          <button class="btn-sec" onclick="presetQuery({motif:'MOT-00009'})">Q4: اژدهای نگهبان گنج</button>
+          <button class="btn-sec" onclick="presetQuery({motif:'MOT-00010'})">Q5: خدایان خورشید</button>
+          <button class="btn-sec" onclick="presetQuery({motif:'MOT-00011'})">Q6: مهاجرت / جهان دیگر</button>
+          <button class="btn-sec" onclick="presetQuery({community:'COM-IRN-AVS,COM-IND-VED,COM-GRK-CLS,COM-MESO-AKK,COM-MESO-SUM'})">Q7: ایران/هند/یونان/بین‌النهرین</button>
+          <button class="btn-sec" onclick="presetQuery({written_from:-2000,written_to:-1000})">Q8: مکتوب هزاره دوم پ.م</button>
+          <button class="btn-sec" onclick="presetQuery({})">نمایش همه</button>
+        </div>
+      </div>
+      <div id="search-meta" class="muted" style="margin-bottom:8px; font-size:12px;"></div>
+      <div id="variant-list" class="grid-2"></div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- TAB 2: SUBSYSTEM 02 & 08.1 — INTERACTIVE WORLD NARRATIVE MAP           -->
+    <!-- ====================================================================== -->
+    <section id="tab-map" class="hidden">
+      <div class="card" style="margin-bottom:12px;">
+        <div class="row-between">
+          <div class="row">
+            <select id="map-family" onchange="renderWorldMap()"><option value="">همه خانواده‌ها</option></select>
+            <select id="map-region" onchange="renderWorldMap()"><option value="">همه ۱۲ منطقه</option></select>
+            <select id="map-color-by" onchange="renderWorldMap()">
+              <option value="family">رنگ‌بندی بر اساس خانواده روایی</option>
+              <option value="grade">رنگ‌بندی بر اساس گرید اعتبار (A–U)</option>
+              <option value="precision">رنگ‌بندی بر اساس دقت مکانی (دقیق / منطقه‌ای)</option>
+            </select>
+          </div>
+          <div class="row" style="font-size:12px;">
+            <span class="muted">مرزهای فرهنگی مستقل از کشورهای مدرن • روی هر نقطه برای پرونده کامل کلیک کنید</span>
+          </div>
+        </div>
+      </div>
+      <div class="grid-2" style="grid-template-columns: 2fr 1fr;">
+        <div class="card">
+          <div class="viz-stage">
+            <svg id="world-map-svg" class="world-svg" viewBox="-180 -85 360 170"></svg>
+          </div>
+          <div id="map-legend" class="row" style="margin-top:10px; font-size:11.5px;"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">فهرست روایت‌های روی نقشه</h3>
+          <div id="map-sidebar-list" style="max-height:430px; overflow-y:auto; display:grid; gap:6px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- TAB 3: SUBSYSTEM 08.2 — FORCE-DIRECTED MYTH & MOTIF NETWORK            -->
+    <!-- ====================================================================== -->
+    <section id="tab-graph" class="hidden">
+      <div class="card" style="margin-bottom:12px;">
+        <div class="row-between">
+          <div class="row">
+            <input id="graph-center" value="VAR-000037" style="width:130px;" class="mono" />
+            <button class="btn" onclick="loadForceGraph()">کاوش شبکه ۲گامی</button>
+            <label class="row" style="font-size:12px;"><input type="checkbox" id="graph-chars" checked onchange="loadForceGraph()" /> نمایش شخصیت‌ها</label>
+            <button class="btn-sec" onclick="jumpGraph('VAR-000037')">ایران: فریدون و ضحاک</button>
+            <button class="btn-sec" onclick="jumpGraph('VAR-000012')">ایران: ور جمکرد (سیل)</button>
+            <button class="btn-sec" onclick="jumpGraph('VAR-000001')">تخم کیهانی (چین/هند/اقیانوسیه)</button>
+            <button class="btn-sec" onclick="jumpGraph('VAR-000020')">جهان مردگان (اورفئوس/ایزاناگی)</button>
+            <button class="btn-sec" onclick="jumpGraph('')">کل شبکه</button>
+          </div>
+          <div class="row" style="font-size:11.5px;">
+            <span class="badge badge-primary">● روایت</span>
+            <span class="badge badge-gold">◆ موتیف</span>
+            <span class="badge badge-lapis">▲ شخصیت</span>
+            <span class="badge badge-ruby">┈ فرضیه تطبیقی</span>
+          </div>
+        </div>
+      </div>
+      <div class="grid-2" style="grid-template-columns: 2fr 1fr;">
+        <div class="card">
+          <div class="viz-stage">
+            <canvas id="graph-canvas" class="graph-canvas"></canvas>
+          </div>
+          <div class="muted" style="font-size:11.5px; margin-top:6px;">
+            گره‌ها را بکشید (Drag)؛ روی هر گره برای پرونده/تمرکز یا روی هر خط‌چین فرضیه برای دیدن شواهد مؤید و مخالف کلیک کنید.
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">بازرس گره و فرضیه (Graph Inspector)</h3>
+          <div id="graph-inspector" class="muted">روی یکی از گره‌ها یا یال‌های رنگی کلیک کنید تا شواهد مؤید و مخالف نمایش داده شوند.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- TAB 4: SUBSYSTEM 08.3 — DUAL HISTORICAL TIMELINE                       -->
+    <!-- ====================================================================== -->
+    <section id="tab-timeline" class="hidden">
+      <div class="card" style="margin-bottom:12px;">
+        <div class="row-between">
+          <div class="row">
+            <select id="tl-family" onchange="loadDualTimeline()"><option value="">همه خانواده‌ها</option></select>
+            <select id="tl-region" onchange="loadDualTimeline()"><option value="">همه ۱۲ منطقه</option></select>
+          </div>
+          <div class="row" style="font-size:11.5px;">
+            <span class="badge badge-gold">┄ پیدایش احتمالی / سرایش شفاهی کهن</span>
+            <span class="badge badge-primary">▬ نخستین ثبت مکتوب</span>
+            <span class="badge" style="border-color:var(--violet); color:var(--violet);">▬ ثبت میدانی شفاهی</span>
+            <span class="badge badge-lapis">◆ تاریخ نسخه خطی/لوح موجود</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div id="timeline-container" class="timeline-wrap"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- TAB 5: SUBSYSTEM 07 & 08.4 — COMPARATIVE STORY EXPLORER                -->
+    <!-- ====================================================================== -->
+    <section id="tab-compare" class="hidden">
+      <div class="card" style="margin-bottom:12px;">
+        <div class="row">
+          <input id="cmp-codes" style="flex:1; min-width:250px;" class="mono" value="VAR-000010,VAR-000011,VAR-000012,VAR-000013" />
+          <button class="btn" onclick="runCompare()">مقایسه کنارهم</button>
+          <button class="btn-sec" onclick="setCompare('VAR-000010,VAR-000011,VAR-000012,VAR-000013')">سیل (بین‌النهرین/تورات/ایران/هند)</button>
+          <button class="btn-sec" onclick="setCompare('VAR-000020,VAR-000021')">جهان مردگان (اورفئوس / ایزاناگی)</button>
+          <button class="btn-sec" onclick="setCompare('VAR-000037,VAR-000038,VAR-000036')">نبرد نظم و اژدها (ایران/هند/بابل)</button>
+          <button class="btn-sec" onclick="setCompare('VAR-000024,VAR-000025,VAR-000027')">آتش (پرومتئوس/هوشنگ/مائویی)</button>
+          <button class="btn-sec" onclick="setCompare('VAR-000039,VAR-000040,VAR-000042')">اژدهای گنج (نورس/بیوولف/زیگموند)</button>
+        </div>
+      </div>
+      <div id="compare-output" class="space-y"></div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- TAB 6: SUBSYSTEMS 03, 04, 05 & 06 — FOUR SPECIALIZED ENCYCLOPEDIAS     -->
+    <!-- ====================================================================== -->
+    <section id="tab-encyclopedias" class="hidden">
+      <div class="card">
+        <div class="sub-tabs">
+          <button class="sub-btn active" onclick="showEncSub('religions', this)">۰۳. دانشنامه اسطوره و ادیان (۱۰ شاخه)</button>
+          <button class="sub-btn" onclick="showEncSub('characters', this)">۰۴. دانشنامه شخصیت‌ها و موجودات (۷ رده)</button>
+          <button class="sub-btn" onclick="showEncSub('motifs', this)">۰۵. شاخص موتیف و ساختار (ATU/Thompson/Propp)</button>
+          <button class="sub-btn" onclick="showEncSub('sources', this)">۰۶. کتابخانه منابع و اسناد (۶ سطح اولویت)</button>
+        </div>
+        <div id="enc-content"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- TAB 7: COVERAGE DASHBOARD (9 KPIs) & RESEARCH CMS (9-STATE QUEUE)      -->
+    <!-- ====================================================================== -->
+    <section id="tab-governance" class="hidden">
+      <div class="card">
+        <div class="sub-tabs">
+          <button class="sub-btn active" onclick="showGovSub('coverage', this)">داشبورد پوشش جهانی (۹ شاخص KPI و ۱۲ منطقه)</button>
+          <button class="sub-btn" onclick="showGovSub('queue', this)">صف داوری ۹وضعیتی و گاردریل ضدتوهم AI</button>
+          <button class="sub-btn" onclick="showGovSub('intake', this)">ثبت پیش‌نویس، فرضیه و درخواست جوامع بومی</button>
+        </div>
+
+        <!-- Sub 1: Coverage -->
+        <div id="gov-coverage">
+          <div id="kpi-box" class="kpi-grid"></div>
+          <div class="grid-2">
+            <div class="card-subtle">
+              <h3 style="margin-top:0;">ماتریس پوشش ۱۲ منطقه (رصد ضدسوگیری)</h3>
+              <table id="region-table"></table>
+            </div>
+            <div class="card-subtle">
+              <h3 style="margin-top:0;">شکاف‌های پژوهشی باز (Open Research Gaps)</h3>
+              <div id="gaps-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub 2: 9-State Editorial Workflow Queue -->
+        <div id="gov-queue" class="hidden">
+          <div class="row-between" style="margin-bottom:10px;">
+            <div class="muted">برای مدیریت صف داوری، نقش بالای صفحه را روی <strong>CURATOR</strong>، <strong>SCHOLARLY_REVIEWER</strong> یا <strong>GOVERNANCE_ADMIN</strong> بگذارید.</div>
+            <button class="btn-sec" onclick="loadWorkflowQueue()">بروزرسانی صف</button>
+          </div>
+          <div id="queue-feedback" style="margin-bottom:8px;"></div>
+          <div style="overflow-x:auto;"><table id="queue-table"></table></div>
+        </div>
+
+        <!-- Sub 3: Intake Forms & Community Desk -->
+        <div id="gov-intake" class="hidden">
+          <div class="grid-2">
+            <div class="card-subtle">
+              <h3 style="margin-top:0;">ثبت پیش‌نویس جدید روایت (قرنطینه AI در DRAFT)</h3>
+              <div style="display:grid; gap:8px;">
+                <select id="cms-family">
+                  <option value="NAR-000001">NAR-000001: Creation Narratives</option>
+                  <option value="NAR-000002">NAR-000002: Flood Narratives</option>
+                  <option value="NAR-000003">NAR-000003: Underworld Journeys</option>
+                  <option value="NAR-000004">NAR-000004: Theft or Gift of Fire</option>
+                  <option value="NAR-000005">NAR-000005: Extraordinary Birth</option>
+                  <option value="NAR-000006">NAR-000006: Cosmic Order vs. Chaos</option>
+                </select>
+                <input id="cms-title" placeholder="عنوان انگلیسی استاندارد (Canonical Title EN)" />
+                <input id="cms-local" placeholder="عنوان بومی (زبان و خط اصلی)" />
+                <select id="cms-completeness">
+                  <option value="SUMMARY_ONLY">SUMMARY_ONLY</option>
+                  <option value="COMPLETE_TEXT">COMPLETE_TEXT</option>
+                  <option value="PARTIAL_TEXT">PARTIAL_TEXT</option>
+                  <option value="REFERENCED">REFERENCED</option>
+                  <option value="LOST_NARRATIVE">LOST_NARRATIVE</option>
+                  <option value="RECONSTRUCTED">RECONSTRUCTED (توضیح الزامی)</option>
+                </select>
+                <textarea id="cms-summary" rows="3" placeholder="خلاصه مستند و بی‌طرفانه به انگلیسی..."></textarea>
+                <input id="cms-docnote" placeholder="توضیح وضعیت مستندات (برای LOST / REFERENCED / RECONSTRUCTED الزامی)" />
+                <label class="row"><input type="checkbox" id="cms-ai" checked /> پیش‌نویس کمکی AI (بدون تایید انسانی قابل انتشار نخواهد بود)</label>
+                <button class="btn" onclick="submitDraft()">ثبت پیش‌نویس</button>
+                <div id="cms-result"></div>
+              </div>
+            </div>
+            <div class="card-subtle">
+              <h3 style="margin-top:0;">میز حقوق جوامع بومی و لاگ ممیزی تغییرات</h3>
+              <div style="display:grid; gap:8px; margin-bottom:14px;">
+                <input id="req-code" value="VAR-000009" placeholder="کد نسخه هدف" class="mono" />
+                <input id="req-name" placeholder="نام نماینده جامعه یا پژوهشگر" />
+                <select id="req-type">
+                  <option value="RESTRICT_ACCESS">RESTRICT_ACCESS (محدودسازی حفاظتی فوری)</option>
+                  <option value="ADD_WARNING">ADD_WARNING (افزودن هشدار فرهنگی)</option>
+                  <option value="CORRECT_METADATA">CORRECT_METADATA (اصلاح متادیتا)</option>
+                  <option value="WITHDRAW_RECORD">WITHDRAW_RECORD (درخواست تعلیق/حذف)</option>
+                </select>
+                <textarea id="req-details" rows="2" placeholder="شرح درخواست..."></textarea>
+                <button class="btn-danger" onclick="submitAccessRequest()">ثبت درخواست حقوق فرهنگی</button>
+                <div id="req-result"></div>
+              </div>
+              <h4 style="margin:8px 0;">تاریخچه ممیزی (Audit Change Log)</h4>
+              <div id="audit-list" style="max-height:180px; overflow:auto; font-size:11.5px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Shared Hover Tooltip -->
+  <div id="viz-tooltip" class="viz-tooltip hidden"></div>
+
+  <!-- Variant Full Detail Dossier Modal (Accessible from EVERY Subsystem!) -->
+  <div id="dossier-modal" class="modal-backdrop hidden" onclick="closeDossier()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="row-between" style="padding-bottom:10px; border-bottom:1px solid var(--border); margin-bottom:12px;">
+        <div id="dossier-header"></div>
+        <button class="btn-sec" onclick="closeDossier()">بستن ✕</button>
+      </div>
+      <div id="dossier-body"></div>
+    </div>
+  </div>
+
+  <script src="/static/viz_map.js"></script>
+  <script src="/static/viz_graph.js"></script>
+  <script src="/static/viz_timeline.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

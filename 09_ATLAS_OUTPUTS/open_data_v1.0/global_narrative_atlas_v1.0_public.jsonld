@@ -1,0 +1,2091 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "gna": "https://global-narrative-atlas.org/ontology/v1.1#",
+    "wikidata": "https://www.wikidata.org/entity/",
+    "periodo": "http://n2t.net/ark:/99152/"
+  },
+  "exported_at": "2026-12-04T12:08:05.277695+00:00",
+  "@graph": [
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000001",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000001",
+      "name": "Chinese Cosmic Egg Creation of Pangu",
+      "alternateName": "盤古開天闢地 (Pángǔ)",
+      "inLanguage": "lzh",
+      "abstract": "Heaven and earth begin fused like a hen's egg containing Pangu. After 18,000 years Pangu awakens, separates light yang (sky) from heavy yin (earth), holds them apart as he grows, and upon his death his body transforms into sun, moon, mountains, rivers, and wind.",
+      "gna:narrativeFamily": "NAR-000001",
+      "gna:community": "Classical Chinese",
+      "gna:region": "REG-05",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "PARTIAL_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00004",
+          "label": "Creation from Cosmic Egg",
+          "thompson": "A641",
+          "berezkin": "B4",
+          "atu": null
+        },
+        {
+          "code": "MOT-00014",
+          "label": "Dismemberment of Primordial Being Forms the Cosmos",
+          "thompson": "A642",
+          "berezkin": "B3",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000002",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000002",
+      "name": "Vedic Golden Embryo / Cosmic Egg (Hiranyagarbha)",
+      "alternateName": "हिरण्यगर्भ सूक्त (Rigveda 10.121)",
+      "inLanguage": "san",
+      "abstract": "A golden embryo/egg (Hiranyagarbha) arises in the beginning upon the primordial waters, establishing heaven and earth as sovereign lord of creation—an early Vedic foundation later elaborated into the Brahmanda (Cosmic Egg) tradition.",
+      "gna:narrativeFamily": "NAR-000001",
+      "gna:community": "Vedic / Hindu Sanskritic",
+      "gna:region": "REG-04",
+      "gna:beliefStatus": "BEL-01",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00004",
+          "label": "Creation from Cosmic Egg",
+          "thompson": "A641",
+          "berezkin": "B4",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000003",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000003",
+      "name": "Finnish-Karelian Waterfowl Cosmic Egg Creation",
+      "alternateName": "Ilmatar ja sotkan munat (Kalevala Runo 1)",
+      "inLanguage": "fin",
+      "abstract": "A waterfowl lays eggs upon the knee of Ilmatar (or Väinämöinen in Karelian oral variants) floating on the primordial sea; when the eggs roll and break, the lower shell forms the earth, the upper shell the sky, the yolk the sun, and the white the moon.",
+      "gna:narrativeFamily": "NAR-000001",
+      "gna:community": "Finnish & Karelian",
+      "gna:region": "REG-03",
+      "gna:beliefStatus": "BEL-06",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00004",
+          "label": "Creation from Cosmic Egg",
+          "thompson": "A641",
+          "berezkin": "B4",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000004",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000004",
+      "name": "Tahitian Creation of Ta'aroa from the Cosmic Shell (Rumia)",
+      "alternateName": "Ta'aroa i roto i te pa'a",
+      "inLanguage": "tah",
+      "abstract": "Ta'aroa exists alone inside an egg-like shell called Rumia floating in darkness. Breaking open the shell, he shapes its inner and outer layers into the dome of the sky and the foundation of the earth, calling forth deities and islands.",
+      "gna:narrativeFamily": "NAR-000001",
+      "gna:community": "Tahitian (Society Islands)",
+      "gna:region": "REG-10",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00004",
+          "label": "Creation from Cosmic Egg",
+          "thompson": "A641",
+          "berezkin": "B4",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000005",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000005",
+      "name": "Dogon Cosmogony of Amma and the World Egg (Contested Ethnography)",
+      "alternateName": "Amma / Po",
+      "inLanguage": "dgo",
+      "abstract": "According to Marcel Griaule's 1940s–1960s recordings, creator deity Amma forms a cosmic egg containing twin placentas and ancestral beings; later field researchers (notably Walter van Beek) disputed how widely these esoteric formulations were held among Dogon communities.",
+      "gna:narrativeFamily": "NAR-000001",
+      "gna:community": "Dogon",
+      "gna:region": "REG-11",
+      "gna:beliefStatus": "BEL-08",
+      "gna:textCompleteness": "SUMMARY_ONLY",
+      "gna:evidenceGrade": "C",
+      "gna:motifs": [
+        {
+          "code": "MOT-00004",
+          "label": "Creation from Cosmic Egg",
+          "thompson": "A641",
+          "berezkin": "B4",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000006",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000006",
+      "name": "K'iche' Maya Creation of Humanity from Maize (Popol Vuh)",
+      "alternateName": "Popol Wuj — Creation Cycle",
+      "inLanguage": "quc",
+      "abstract": "Heart of Sky and Sovereign Plumed Serpent speak earth into being out of stillness and sea, then attempt to shape articulate beings—failing with mud and wood before succeeding with yellow and white maize dough.",
+      "gna:narrativeFamily": "NAR-000001",
+      "gna:community": "K'iche' Maya",
+      "gna:region": "REG-07",
+      "gna:beliefStatus": "BEL-02",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": []
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000007",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000007",
+      "name": "Aztec Creation of the Fifth Sun at Teotihuacan (Tonatiuh)",
+      "alternateName": "Leyenda de los Soles / Teotihuacan",
+      "inLanguage": "nci",
+      "abstract": "After four previous cosmic ages end in cataclysm, the gods gather in darkness at Teotihuacan. Humble Nanahuatzin leaps courageously into the sacred brazier to rise as the Fifth Sun (Tonatiuh), while hesitant Tecuciztecatl becomes the Moon.",
+      "gna:narrativeFamily": "NAR-000001",
+      "gna:community": "Nahua / Mexica (Aztec)",
+      "gna:region": "REG-07",
+      "gna:beliefStatus": "BEL-07",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00010",
+          "label": "Sun Deity Sustaining or Restoring Cosmic Light",
+          "thompson": "A220",
+          "berezkin": "A3",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000008",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000008",
+      "name": "Diné (Navajo) Emergence Through Four Worlds & Migration",
+      "alternateName": "Diné Bahaneʼ",
+      "inLanguage": "nav",
+      "abstract": "Ancestral beings ascend sequentially through distinct lower worlds—fleeing discord and rising floodwaters—to emerge into the Glittering World, establishing the Four Sacred Mountains and ancestral migration pathways.",
+      "gna:narrativeFamily": "NAR-000001",
+      "gna:community": "Diné (Navajo)",
+      "gna:region": "REG-09",
+      "gna:beliefStatus": "BEL-02",
+      "gna:textCompleteness": "SUMMARY_ONLY",
+      "gna:evidenceGrade": "B",
+      "gna:motifs": [
+        {
+          "code": "MOT-00011",
+          "label": "Ancestral Migration / Emergence Across Worlds",
+          "thompson": "F110",
+          "berezkin": "B80",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000009",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000009",
+      "name": "Aboriginal Australian Dreaming Creation (Consent-Governed Entry)",
+      "alternateName": "Tjukurpa / Wangarr (Metadata-Only Reference)",
+      "inLanguage": "pjt",
+      "abstract": "Ancestral creator beings travel across an unformed continent during the Dreaming, shaping landforms, waterholes, law, and songlines; specific ceremonial narratives remain strictly governed by Aboriginal community custodians.",
+      "gna:narrativeFamily": "NAR-000001",
+      "gna:community": "Aboriginal Australian (Consent-Governed)",
+      "gna:region": "REG-10",
+      "gna:beliefStatus": "BEL-02",
+      "gna:textCompleteness": "SUMMARY_ONLY",
+      "gna:evidenceGrade": "B",
+      "gna:motifs": []
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000010",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000010",
+      "name": "Mesopotamian Flood of Utnapishtim (Gilgamesh XI)",
+      "alternateName": "Ša naqba īmuru — Tablet XI",
+      "inLanguage": "akk",
+      "abstract": "Ea secretly warns Utnapishtim of Shuruppak that Enlil plans a universal flood. Utnapishtim builds a massive sealed boat carrying family, artisans, and living creatures, sends out dove, swallow, and raven after grounding on Mount Nimush, offers sacrifice, and receives immortality.",
+      "gna:narrativeFamily": "NAR-000002",
+      "gna:community": "Babylonian / Akkadian",
+      "gna:region": "REG-01",
+      "gna:beliefStatus": "BEL-07",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00001",
+          "label": "Great Deluge / Universal Flood",
+          "thompson": "A1010",
+          "berezkin": "C5",
+          "atu": null
+        },
+        {
+          "code": "MOT-00002",
+          "label": "Warning to Survivor to Build Vessel / Shelter",
+          "thompson": "A1021",
+          "berezkin": "C6A",
+          "atu": null
+        },
+        {
+          "code": "MOT-00003",
+          "label": "Birds Sent Out to Test Floodwaters",
+          "thompson": "A1021.2",
+          "berezkin": "C8",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000011",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000011",
+      "name": "Biblical Flood Narrative of Noah (Genesis 6–9)",
+      "alternateName": "מַבּוּל / תֵּבַת נֹחַ",
+      "inLanguage": "hbo",
+      "abstract": "God instructs righteous Noah to construct an ark preserving his family and pairs of animals through a purifying deluge. After releasing a raven and dove, the ark rests on the mountains of Ararat, Noah offers sacrifice, and God establishes the rainbow covenant.",
+      "gna:narrativeFamily": "NAR-000002",
+      "gna:community": "Ancient Israelite / Jewish",
+      "gna:region": "REG-01",
+      "gna:beliefStatus": "BEL-01",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00001",
+          "label": "Great Deluge / Universal Flood",
+          "thompson": "A1010",
+          "berezkin": "C5",
+          "atu": null
+        },
+        {
+          "code": "MOT-00002",
+          "label": "Warning to Survivor to Build Vessel / Shelter",
+          "thompson": "A1021",
+          "berezkin": "C6A",
+          "atu": null
+        },
+        {
+          "code": "MOT-00003",
+          "label": "Birds Sent Out to Test Floodwaters",
+          "thompson": "A1021.2",
+          "berezkin": "C8",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000012",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000012",
+      "name": "Iranian Cataclysm & Jamshid's Underground Enclosure (Var-e Jamkard)",
+      "alternateName": "ور جمکرد (وندیداد فرگرد ۲)",
+      "inLanguage": "fas",
+      "abstract": "Ahura Mazda warns King Yima (Jamshid) of catastrophic lethal winters and subsequent meltwater floods. Yima constructs a subterranean multi-tiered sanctuary (Var) preserving the finest humans, animals, seeds, and fires to repopulate the earth afterward.",
+      "gna:narrativeFamily": "NAR-000002",
+      "gna:community": "Ancient & Classical Iranian (Avestan/Persian)",
+      "gna:region": "REG-01",
+      "gna:beliefStatus": "BEL-01",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00001",
+          "label": "Great Deluge / Universal Flood",
+          "thompson": "A1010",
+          "berezkin": "C5",
+          "atu": null
+        },
+        {
+          "code": "MOT-00002",
+          "label": "Warning to Survivor to Build Vessel / Shelter",
+          "thompson": "A1021",
+          "berezkin": "C6A",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000013",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000013",
+      "name": "Vedic Flood of Manu and Matsya (Shatapatha Brahmana)",
+      "alternateName": "मनु और मत्स्य (शतपथब्राह्मण १.८.१)",
+      "inLanguage": "san",
+      "abstract": "A tiny fish asks Manu for protection from larger fish, grows gigantic, warns him of a coming flood, and pulls Manu's ship safely to the northern mountain; Manu's subsequent ritual offering generates Ida, renewing humanity.",
+      "gna:narrativeFamily": "NAR-000002",
+      "gna:community": "Vedic / Hindu Sanskritic",
+      "gna:region": "REG-04",
+      "gna:beliefStatus": "BEL-02",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00001",
+          "label": "Great Deluge / Universal Flood",
+          "thompson": "A1010",
+          "berezkin": "C5",
+          "atu": null
+        },
+        {
+          "code": "MOT-00002",
+          "label": "Warning to Survivor to Build Vessel / Shelter",
+          "thompson": "A1021",
+          "berezkin": "C6A",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000014",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000014",
+      "name": "Greek Flood of Deucalion and Pyrrha",
+      "alternateName": "Δευκαλίων καὶ Πύρρα",
+      "inLanguage": "grc",
+      "abstract": "Advised by Prometheus, Deucalion and Pyrrha construct a chest and float through Zeus's deluge for nine days until landing on Mount Parnassus. Casting stones ('bones of their mother') over their shoulders, they regenerate men and women.",
+      "gna:narrativeFamily": "NAR-000002",
+      "gna:community": "Ancient Greek",
+      "gna:region": "REG-03",
+      "gna:beliefStatus": "BEL-07",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "B",
+      "gna:motifs": [
+        {
+          "code": "MOT-00001",
+          "label": "Great Deluge / Universal Flood",
+          "thompson": "A1010",
+          "berezkin": "C5",
+          "atu": null
+        },
+        {
+          "code": "MOT-00002",
+          "label": "Warning to Survivor to Build Vessel / Shelter",
+          "thompson": "A1021",
+          "berezkin": "C6A",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000015",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000015",
+      "name": "Andean Great Flood of Villca Coto (Huarochirí Manuscript)",
+      "alternateName": "Huarochirí — Capítulo 3",
+      "inLanguage": "que",
+      "abstract": "A talking llama warns its herder that the ocean will overflow in five days. Leading his family and llama atop Mount Villca Coto, where all mountain animals gather so tightly the fox's tail dips into the sea and turns black, they survive to repopulate the Andes.",
+      "gna:narrativeFamily": "NAR-000002",
+      "gna:community": "Andean Quechua (Huarochirí / Inca)",
+      "gna:region": "REG-08",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00001",
+          "label": "Great Deluge / Universal Flood",
+          "thompson": "A1010",
+          "berezkin": "C5",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000016",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000016",
+      "name": "Ifugao Great Flood of Mount Amuyao (Philippines)",
+      "alternateName": "Ifugao Flood (Wigan & Bugan)",
+      "inLanguage": "ifb",
+      "abstract": "When a drought strikes the Cordillera, hunters dig into the riverbed and unleash the river god's torrent, submerging the earth; sibling survivors Wigan and Bugan reach Mount Amuyao and Mount Kalawitan and later renew the Ifugao people.",
+      "gna:narrativeFamily": "NAR-000002",
+      "gna:community": "Ifugao (Cordillera)",
+      "gna:region": "REG-06",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "B",
+      "gna:motifs": [
+        {
+          "code": "MOT-00001",
+          "label": "Great Deluge / Universal Flood",
+          "thompson": "A1010",
+          "berezkin": "C5",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000017",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000017",
+      "name": "Lost Full Text of Berossus's Babyloniaca Flood (Xisuthrus)",
+      "alternateName": "Βαβυλωνιακά (Ξίσουθρος — Lost Original)",
+      "inLanguage": "akk",
+      "abstract": "Babylonian priest Berossus wrote a Greek account in which Kronos (Ea) warns King Xisuthrus to bury all written knowledge at Sippar and build a vessel; Xisuthrus sends out birds three times before landing in Armenia and vanishing among the gods.",
+      "gna:narrativeFamily": "NAR-000002",
+      "gna:community": "Babylonian / Akkadian",
+      "gna:region": "REG-01",
+      "gna:beliefStatus": "BEL-07",
+      "gna:textCompleteness": "LOST_NARRATIVE",
+      "gna:evidenceGrade": "C",
+      "gna:motifs": [
+        {
+          "code": "MOT-00001",
+          "label": "Great Deluge / Universal Flood",
+          "thompson": "A1010",
+          "berezkin": "C5",
+          "atu": null
+        },
+        {
+          "code": "MOT-00002",
+          "label": "Warning to Survivor to Build Vessel / Shelter",
+          "thompson": "A1021",
+          "berezkin": "C6A",
+          "atu": null
+        },
+        {
+          "code": "MOT-00003",
+          "label": "Birds Sent Out to Test Floodwaters",
+          "thompson": "A1021.2",
+          "berezkin": "C8",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000018",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000018",
+      "name": "Sumerian Inanna's Descent to the Netherworld",
+      "alternateName": "An-gal-ta ki-gal-šè (Inanna in Kur)",
+      "inLanguage": "sux",
+      "abstract": "Queen of Heaven Inanna descends through seven gates of the Underworld (Kur), stripped of each royal vestment until killed by her sister Ereshkigal. Rescued by Enki's messengers bearing food and water of life, she returns only by offering a substitute (Dumuzi).",
+      "gna:narrativeFamily": "NAR-000003",
+      "gna:community": "Sumerian",
+      "gna:region": "REG-01",
+      "gna:beliefStatus": "BEL-07",
+      "gna:textCompleteness": "PARTIAL_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00005",
+          "label": "Descent to Underworld and Return",
+          "thompson": "F81",
+          "berezkin": "I70",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000019",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000019",
+      "name": "Iranian Visionary Journey of Ardā Wīrāz to Heaven and Hell",
+      "alternateName": "ارداویراف‌نامه (Ardā Wīrāz Nāmag)",
+      "inLanguage": "fas",
+      "abstract": "Selected as the most righteous Zoroastrian, Ardā Wīrāz drinks a sacred narcotic potion so his soul crosses the Chinvat Bridge guided by Srosh and Adur, witnessing paradise, hamistagan, and hell before returning to his body to testify to the living.",
+      "gna:narrativeFamily": "NAR-000003",
+      "gna:community": "Ancient & Classical Iranian (Avestan/Persian)",
+      "gna:region": "REG-01",
+      "gna:beliefStatus": "BEL-04",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00005",
+          "label": "Descent to Underworld and Return",
+          "thompson": "F81",
+          "berezkin": "I70",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000020",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000020",
+      "name": "Greek Descent of Orpheus for Eurydice",
+      "alternateName": "Ὀρφεὺς καὶ Εὐρυδίκη",
+      "inLanguage": "grc",
+      "abstract": "Master musician Orpheus descends into Hades to retrieve his deceased wife Eurydice. Moved by his song, Hades grants her return on condition that Orpheus not look back before emerging; breaking the prohibition at the threshold, he loses her forever and returns alone.",
+      "gna:narrativeFamily": "NAR-000003",
+      "gna:community": "Ancient Greek",
+      "gna:region": "REG-03",
+      "gna:beliefStatus": "BEL-07",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00005",
+          "label": "Descent to Underworld and Return",
+          "thompson": "F81",
+          "berezkin": "I70",
+          "atu": null
+        },
+        {
+          "code": "MOT-00012",
+          "label": "Taboo / Prohibition Violated During Underworld Return",
+          "thompson": "C331",
+          "berezkin": "I71",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000021",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000021",
+      "name": "Japanese Descent of Izanagi to Yomi & Birth of Sun Goddess Amaterasu",
+      "alternateName": "黄泉国訪問 (古事記)",
+      "inLanguage": "ojp",
+      "abstract": "Izanagi descends to Yomi to bring back Izanami, breaks the taboo not to look upon her decaying form, flees pursuing underworld spirits, seals Yomi with a boulder, and performs purification—giving birth to Sun Goddess Amaterasu from his left eye.",
+      "gna:narrativeFamily": "NAR-000003",
+      "gna:community": "Classical Japanese",
+      "gna:region": "REG-05",
+      "gna:beliefStatus": "BEL-02",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00005",
+          "label": "Descent to Underworld and Return",
+          "thompson": "F81",
+          "berezkin": "I70",
+          "atu": null
+        },
+        {
+          "code": "MOT-00010",
+          "label": "Sun Deity Sustaining or Restoring Cosmic Light",
+          "thompson": "A220",
+          "berezkin": "A3",
+          "atu": null
+        },
+        {
+          "code": "MOT-00012",
+          "label": "Taboo / Prohibition Violated During Underworld Return",
+          "thompson": "C331",
+          "berezkin": "I71",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000022",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000022",
+      "name": "Maya Hero Twins' Descent to Xibalba (Popol Vuh)",
+      "alternateName": "Junajpu & Xbʼalanke in Xibalba",
+      "inLanguage": "quc",
+      "abstract": "Hero Twins Hunahpu and Xbalanque descend into the Underworld of Xibalba, survive deadly trials (Dark House, Razor House, Jaguar House, Bat House), outwit and defeat the Lords of Death via self-sacrifice and resurrection, and ascend as the Sun and Moon.",
+      "gna:narrativeFamily": "NAR-000003",
+      "gna:community": "K'iche' Maya",
+      "gna:region": "REG-07",
+      "gna:beliefStatus": "BEL-02",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00005",
+          "label": "Descent to Underworld and Return",
+          "thompson": "F81",
+          "berezkin": "I70",
+          "atu": null
+        },
+        {
+          "code": "MOT-00010",
+          "label": "Sun Deity Sustaining or Restoring Cosmic Light",
+          "thompson": "A220",
+          "berezkin": "A3",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000023",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000023",
+      "name": "Early Irish Voyage of Bran to the Otherworld (Immram Brain)",
+      "alternateName": "Immram Brain maic Febail",
+      "inLanguage": "sga",
+      "abstract": "Summoned by a silver apple branch and Otherworld song, Bran sails across the sea to timeless islands of bliss. When his crew returns to Ireland, centuries have passed and the first man who violates the taboo against stepping on mortal soil turns instantly to ash.",
+      "gna:narrativeFamily": "NAR-000003",
+      "gna:community": "Early Irish Gaelic",
+      "gna:region": "REG-03",
+      "gna:beliefStatus": "BEL-06",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00011",
+          "label": "Ancestral Migration / Emergence Across Worlds",
+          "thompson": "F110",
+          "berezkin": "B80",
+          "atu": null
+        },
+        {
+          "code": "MOT-00012",
+          "label": "Taboo / Prohibition Violated During Underworld Return",
+          "thompson": "C331",
+          "berezkin": "I71",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000024",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000024",
+      "name": "Greek Theft of Fire by Prometheus",
+      "alternateName": "Προμηθεύς (Θεογονία 507–616)",
+      "inLanguage": "grc",
+      "abstract": "When Zeus withholds fire from humanity after the sacrificial trick at Mekone, Prometheus steals fire hidden inside a hollow fennel stalk and restores it to mortals, enduring eternal torment bound to a rock while an eagle devours his regenerating liver.",
+      "gna:narrativeFamily": "NAR-000004",
+      "gna:community": "Ancient Greek",
+      "gna:region": "REG-03",
+      "gna:beliefStatus": "BEL-07",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00006",
+          "label": "Theft or Gift of Fire to Humanity",
+          "thompson": "A1415",
+          "berezkin": "D4",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000025",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000025",
+      "name": "Iranian Discovery of Fire & Sadeh Festival by King Hushang",
+      "alternateName": "پیدایش آتش و جشن سده (شاهنامه فردوسی)",
+      "inLanguage": "fas",
+      "abstract": "Pishdadian King Hushang hurls a stone at a monstrous dark serpent; the stone misses, strikes flint rock, and ignites sparks. Recognizing fire as divine radiance rather than stolen contraband, Hushang institutes the Sadeh festival and teaches metallurgy.",
+      "gna:narrativeFamily": "NAR-000004",
+      "gna:community": "Ancient & Classical Iranian (Avestan/Persian)",
+      "gna:region": "REG-01",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00006",
+          "label": "Theft or Gift of Fire to Humanity",
+          "thompson": "A1415",
+          "berezkin": "D4",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000026",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000026",
+      "name": "Vedic Bringing of Hidden Fire (Agni) by Matarisvan",
+      "alternateName": "मातरिश्वन् और अग्नि (Rigveda 3.9)",
+      "inLanguage": "san",
+      "abstract": "Messenger Matarisvan discovers the hidden sacred fire (Agni) concealed afar and brings him down to the Bhrigus and humanity, establishing fire as the cosmic mediator of ritual and domestic life.",
+      "gna:narrativeFamily": "NAR-000004",
+      "gna:community": "Vedic / Hindu Sanskritic",
+      "gna:region": "REG-04",
+      "gna:beliefStatus": "BEL-01",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00006",
+          "label": "Theft or Gift of Fire to Humanity",
+          "thompson": "A1415",
+          "berezkin": "D4",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000027",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000027",
+      "name": "Māori Acquisition of Fire from Mahuika by Māui",
+      "alternateName": "Ko Māui rāua ko Mahuika",
+      "inLanguage": "mri",
+      "abstract": "Trickster hero Māui extinguishes village fires and visits his fiery ancestress Mahuika, repeatedly tricking her out of her burning fingernails until she unleashes firestorm; escaping as a hawk, Māui preserves the final embers inside kaikomako trees for fire-ploughing.",
+      "gna:narrativeFamily": "NAR-000004",
+      "gna:community": "Māori (Aotearoa)",
+      "gna:region": "REG-10",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00006",
+          "label": "Theft or Gift of Fire to Humanity",
+          "thompson": "A1415",
+          "berezkin": "D4",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000028",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000028",
+      "name": "Tlingit & Haida Raven Steals Daylight and Fire",
+      "alternateName": "Yéil (Raven Cycle)",
+      "inLanguage": "tli",
+      "abstract": "Transforming into a pine needle to be reborn as the grandson of a wealthy chief hoarding sun, moon, and stars in boxes, Raven cries until handed the shining bundles, then transforms back into a bird and flies through the smokehole to release light and fire across the world.",
+      "gna:narrativeFamily": "NAR-000004",
+      "gna:community": "Tlingit & Haida",
+      "gna:region": "REG-09",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00006",
+          "label": "Theft or Gift of Fire to Humanity",
+          "thompson": "A1415",
+          "berezkin": "D4",
+          "atu": null
+        },
+        {
+          "code": "MOT-00010",
+          "label": "Sun Deity Sustaining or Restoring Cosmic Light",
+          "thompson": "A220",
+          "berezkin": "A3",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000029",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000029",
+      "name": "|Xam San Story of How the Mantis Took Fire from the Ostrich",
+      "alternateName": "|Xam Fire Narrative (Lloyd Notebook)",
+      "inLanguage": "xam",
+      "abstract": "In early time, Ostrich keeps fire hidden beneath his wing to cook food alone. Trickster |Kaggen (Mantis) lures Ostrich to stretch his wings toward a fruit tree, snatches the fire, and spreads it to humanity—explaining why Ostrich no longer flies.",
+      "gna:narrativeFamily": "NAR-000004",
+      "gna:community": "|Xam San",
+      "gna:region": "REG-11",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00006",
+          "label": "Theft or Gift of Fire to Humanity",
+          "thompson": "A1415",
+          "berezkin": "D4",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000030",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000030",
+      "name": "Mesopotamian Birth Legend of Sargon of Akkad",
+      "alternateName": "Šarru-kīn šarru dannu",
+      "inLanguage": "akk",
+      "abstract": "Born in secret to an en-priestess, infant Sargon is placed in a reed basket sealed with bitumen and cast upon the Euphrates. Aqqi the water-drawer rescues and raises him as a gardener until goddess Ishtar loves him and elevates him to kingship.",
+      "gna:narrativeFamily": "NAR-000005",
+      "gna:community": "Babylonian / Akkadian",
+      "gna:region": "REG-01",
+      "gna:beliefStatus": "BEL-07",
+      "gna:textCompleteness": "PARTIAL_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00007",
+          "label": "Extraordinary Birth & Exposure of Hero Child",
+          "thompson": "L111.2",
+          "berezkin": null,
+          "atu": "930"
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000031",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000031",
+      "name": "Iranian Exposure of Albino Infant Zal and Rescue by Simurgh",
+      "alternateName": "داستان زال و سیمرغ (شاهنامه فردوسی)",
+      "inLanguage": "fas",
+      "abstract": "Champion Sam abandons his newborn son Zal on Mount Alborz because of the infant's pure white hair. The benevolent mythical bird Simurgh nurtures Zal in her nest; years later, repentant Sam reclaims him, and Simurgh gifts a magic feather for future distress.",
+      "gna:narrativeFamily": "NAR-000005",
+      "gna:community": "Ancient & Classical Iranian (Avestan/Persian)",
+      "gna:region": "REG-01",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00007",
+          "label": "Extraordinary Birth & Exposure of Hero Child",
+          "thompson": "L111.2",
+          "berezkin": null,
+          "atu": "930"
+        },
+        {
+          "code": "MOT-00013",
+          "label": "Hero Nurtured by Mythical Bird or Animal",
+          "thompson": "B535",
+          "berezkin": null,
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000032",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000032",
+      "name": "South Asian Birth & River Exposure of Karna (Son of Sun Deity Surya)",
+      "alternateName": "कर्ण जन्म (महाभारतम्)",
+      "inLanguage": "san",
+      "abstract": "Unwed princess Kunti invokes Sun God Surya using a boon and bears Karna clad in natural golden armor and earrings. Fearing social disgrace, she sets him afloat in a waterproof basket on the Ashva river, where charioteer Adhiratha and Radha adopt him.",
+      "gna:narrativeFamily": "NAR-000005",
+      "gna:community": "Vedic / Hindu Sanskritic",
+      "gna:region": "REG-04",
+      "gna:beliefStatus": "BEL-02",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00007",
+          "label": "Extraordinary Birth & Exposure of Hero Child",
+          "thompson": "L111.2",
+          "berezkin": null,
+          "atu": "930"
+        },
+        {
+          "code": "MOT-00010",
+          "label": "Sun Deity Sustaining or Restoring Cosmic Light",
+          "thompson": "A220",
+          "berezkin": "A3",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000033",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000033",
+      "name": "West African Epic of Sundiata Keita (Prophecy, Exile & Return)",
+      "alternateName": "Sunjata Fasa (Mandinka Griot Oral Epic)",
+      "inLanguage": "mnk",
+      "abstract": "Born to the Buffalo-Woman Sogolon per prophecy, Sundiata spends his childhood unable to walk and mocked by rival queen Sassouma. Overcoming his disability with an iron staff, he endures exile before returning to defeat Sorcerer-King Soumaoro and found the Mali Empire.",
+      "gna:narrativeFamily": "NAR-000005",
+      "gna:community": "Mandinka (Mande Griot Tradition)",
+      "gna:region": "REG-11",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "SUMMARY_ONLY",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00007",
+          "label": "Extraordinary Birth & Exposure of Hero Child",
+          "thompson": "L111.2",
+          "berezkin": null,
+          "atu": "930"
+        },
+        {
+          "code": "MOT-00011",
+          "label": "Ancestral Migration / Emergence Across Worlds",
+          "thompson": "F110",
+          "berezkin": "B80",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000034",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000034",
+      "name": "Sakha (Yakut) Olonkho Epic of Nyurgun Bootur Across Three Worlds",
+      "alternateName": "Дьулуруйар Ньургун Боотур",
+      "inLanguage": "sah",
+      "abstract": "Sent down from the Upper World of the Aiyy deities to defend the Middle World beneath the giant World Tree (Aal Luuk Mas), extraordinary warrior Nyurgun Bootur journeys into the dark Lower World to defeat Abaasy demons and restore cosmic equilibrium.",
+      "gna:narrativeFamily": "NAR-000005",
+      "gna:community": "Sakha (Yakut)",
+      "gna:region": "REG-12",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "SUMMARY_ONLY",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00005",
+          "label": "Descent to Underworld and Return",
+          "thompson": "F81",
+          "berezkin": "I70",
+          "atu": null
+        },
+        {
+          "code": "MOT-00007",
+          "label": "Extraordinary Birth & Exposure of Hero Child",
+          "thompson": "L111.2",
+          "berezkin": null,
+          "atu": "930"
+        },
+        {
+          "code": "MOT-00011",
+          "label": "Ancestral Migration / Emergence Across Worlds",
+          "thompson": "F110",
+          "berezkin": "B80",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000035",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000035",
+      "name": "Egyptian Nightly Battle of Sun God Ra Against Chaos Serpent Apophis",
+      "alternateName": "mdꜣt jmj-dwꜣt (Amduat / Overthrowing Apep)",
+      "inLanguage": "egy",
+      "abstract": "Every night the solar barque of Sun God Ra voyages through the twelve hours of the underworld Duat. At the seventh hour, the colossal chaos serpent Apophis attempts to halt the sun and unravel Ma'at (cosmic order), until Set and Isis bind and spear him so dawn breaks again.",
+      "gna:narrativeFamily": "NAR-000006",
+      "gna:community": "Ancient Egyptian",
+      "gna:region": "REG-02",
+      "gna:beliefStatus": "BEL-07",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00008",
+          "label": "Chaoskampf — Order Deity/Hero Slays Primordial Dragon",
+          "thompson": "A531",
+          "berezkin": "B42",
+          "atu": null
+        },
+        {
+          "code": "MOT-00010",
+          "label": "Sun Deity Sustaining or Restoring Cosmic Light",
+          "thompson": "A220",
+          "berezkin": "A3",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000036",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000036",
+      "name": "Mesopotamian Enuma Elish: Marduk Slays Tiamat and Shapes the Cosmos",
+      "alternateName": "Enūma Eliš (Tablets IV–V)",
+      "inLanguage": "akk",
+      "abstract": "Chosen champion of the younger gods, storm-god Marduk traps primordial saltwater dragon Tiamat in a wind-net, slays her with an arrow, splits her body like a dried fish to form heaven and earth, and establishes cosmic order centered in Babylon.",
+      "gna:narrativeFamily": "NAR-000006",
+      "gna:community": "Babylonian / Akkadian",
+      "gna:region": "REG-01",
+      "gna:beliefStatus": "BEL-07",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00008",
+          "label": "Chaoskampf — Order Deity/Hero Slays Primordial Dragon",
+          "thompson": "A531",
+          "berezkin": "B42",
+          "atu": null
+        },
+        {
+          "code": "MOT-00014",
+          "label": "Dismemberment of Primordial Being Forms the Cosmos",
+          "thompson": "A642",
+          "berezkin": "B3",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000037",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000037",
+      "name": "Iranian Thraetaona / Fereydun Defeats Azhi Dahaka (Zahhak)",
+      "alternateName": "فریدون و ضحاک / Θraētaona & Aži Dahāka",
+      "inLanguage": "fas",
+      "abstract": "Armed with the ox-headed mace and aided by Kaveh's popular uprising (in Shahnameh), hero Fereydun (Avestan Thraetaona) overthrows the three-headed serpent tyrant Azhi Dahaka / Zahhak and chains him inside Mount Damavand until the end of time.",
+      "gna:narrativeFamily": "NAR-000006",
+      "gna:community": "Ancient & Classical Iranian (Avestan/Persian)",
+      "gna:region": "REG-01",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00008",
+          "label": "Chaoskampf — Order Deity/Hero Slays Primordial Dragon",
+          "thompson": "A531",
+          "berezkin": "B42",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000038",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000038",
+      "name": "Vedic Storm God Indra Slays Dragon Vritra to Free the Waters",
+      "alternateName": "इन्द्र और वृत्र (Rigveda 1.32)",
+      "inLanguage": "san",
+      "abstract": "Invigorated by Soma and wielding the thunderbolt Vajra crafted by Tvashtr, storm-god Indra shatters the enclosing serpent-dragon Vritra who coils around the mountains hoarding cosmic waters, releasing the rivers and sun to sustain life.",
+      "gna:narrativeFamily": "NAR-000006",
+      "gna:community": "Vedic / Hindu Sanskritic",
+      "gna:region": "REG-04",
+      "gna:beliefStatus": "BEL-01",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00008",
+          "label": "Chaoskampf — Order Deity/Hero Slays Primordial Dragon",
+          "thompson": "A531",
+          "berezkin": "B42",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000039",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000039",
+      "name": "Norse Sigurd Slays Treasure-Guarding Dragon Fafnir",
+      "alternateName": "Fáfnismál / Vǫlsunga saga",
+      "inLanguage": "non",
+      "abstract": "Greed transforms dwarf-brother Fafnir into a venomous dragon brooding over cursed gold on Gnitaheath. Hero Sigurd digs a pit, pierces Fafnir's belly with reforged sword Gram, tastes the dragon's heart-blood, understands the speech of birds, and exposes Regin's treachery.",
+      "gna:narrativeFamily": "NAR-000006",
+      "gna:community": "Old Norse / Icelandic",
+      "gna:region": "REG-03",
+      "gna:beliefStatus": "BEL-07",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00008",
+          "label": "Chaoskampf — Order Deity/Hero Slays Primordial Dragon",
+          "thompson": "A531",
+          "berezkin": "B42",
+          "atu": null
+        },
+        {
+          "code": "MOT-00009",
+          "label": "Dragon Guarding Treasure Hoard",
+          "thompson": "B11.6.2",
+          "berezkin": null,
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000040",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000040",
+      "name": "Old English Beowulf Confronts the Hoard-Guarding Dragon",
+      "alternateName": "Beowulf (lines 2200–3182)",
+      "inLanguage": "ang",
+      "abstract": "When a runaway steals a golden cup from an ancient barrow hoard, the guardian dragon burns Geatland. Aged King Beowulf fights the fire-breathing beast alongside loyal Wiglaf, slaying the dragon at the cost of his own mortal wound.",
+      "gna:narrativeFamily": "NAR-000006",
+      "gna:community": "Anglo-Saxon / Old English",
+      "gna:region": "REG-03",
+      "gna:beliefStatus": "BEL-06",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00008",
+          "label": "Chaoskampf — Order Deity/Hero Slays Primordial Dragon",
+          "thompson": "A531",
+          "berezkin": "B42",
+          "atu": null
+        },
+        {
+          "code": "MOT-00009",
+          "label": "Dragon Guarding Treasure Hoard",
+          "thompson": "B11.6.2",
+          "berezkin": null,
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000041",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000041",
+      "name": "Reconstructed Proto-Indo-European *Trito Serpent-Slaying Myth (Scholarly Reconstruction)",
+      "alternateName": "*h₁egʷʰim gʷʰen- (Watkins Reconstruction)",
+      "inLanguage": "ine",
+      "abstract": "Comparative philologists reconstruct an ancestral Proto-Indo-European formula ('hero slew the serpent') underlying Vedic Indra/Trita, Avestan Thraetaona, Hittite Illuyanka, and Greek Heracles/Zeus traditions; explicitly flagged as a scholarly reconstruction rather than an attested primary text.",
+      "gna:narrativeFamily": "NAR-000006",
+      "gna:community": "Proto-Indo-European (Scholarly Reconstruction)",
+      "gna:region": "REG-03",
+      "gna:beliefStatus": "BEL-07",
+      "gna:textCompleteness": "RECONSTRUCTED",
+      "gna:evidenceGrade": "B",
+      "gna:motifs": [
+        {
+          "code": "MOT-00008",
+          "label": "Chaoskampf — Order Deity/Hero Slays Primordial Dragon",
+          "thompson": "A531",
+          "berezkin": "B42",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000042",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000042",
+      "name": "Old English Allusion to Sigemund Slaying the Hoard-Dragon (Referenced inside Beowulf)",
+      "alternateName": "Sigemund (Beowulf lines 875–897)",
+      "inLanguage": "ang",
+      "abstract": "A royal scop inside Beowulf briefly summarizes the earlier Germanic legend of Sigemund, who single-handedly pierced a treasure-guarding dragon beneath gray stone and carried off its hoard in his boat—demonstrating a strictly REFERENCED narrative witness.",
+      "gna:narrativeFamily": "NAR-000006",
+      "gna:community": "Anglo-Saxon / Old English",
+      "gna:region": "REG-03",
+      "gna:beliefStatus": "BEL-06",
+      "gna:textCompleteness": "REFERENCED",
+      "gna:evidenceGrade": "B",
+      "gna:motifs": [
+        {
+          "code": "MOT-00008",
+          "label": "Chaoskampf — Order Deity/Hero Slays Primordial Dragon",
+          "thompson": "A531",
+          "berezkin": "B42",
+          "atu": null
+        },
+        {
+          "code": "MOT-00009",
+          "label": "Dragon Guarding Treasure Hoard",
+          "thompson": "B11.6.2",
+          "berezkin": null,
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000043",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000043",
+      "name": "Egyptian Death, Underworld & Resurrection of Osiris by Isis",
+      "alternateName": "Wsjr & ꜣst (Pyramid Texts)",
+      "inLanguage": "egy",
+      "abstract": "Murdered and dismembered by brother Set, King Osiris is reassembled and revived by Isis's devotion and magic to conceive Horus and reign eternally as righteous Lord of the Underworld (Duat).",
+      "gna:narrativeFamily": "NAR-000003",
+      "gna:community": "Ancient Egyptian",
+      "gna:region": "REG-02",
+      "gna:beliefStatus": "BEL-07",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00005",
+          "label": "Descent to Underworld and Return",
+          "thompson": "F81",
+          "berezkin": "I70",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000044",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000044",
+      "name": "Ethiopian Kebra Nagast: Queen Makeda and Extraordinary Lineage of Menelik I",
+      "alternateName": "ክብረ ነገሥት (Kebra Nagast)",
+      "inLanguage": "gez",
+      "abstract": "Queen Makeda of Sheba journeys to Jerusalem seeking wisdom from King Solomon and bears Menelik I. Upon visiting Jerusalem as a young man, Menelik brings the Ark of the Covenant back to Aksum, inaugurating Ethiopia's sacred Solomonic dynasty.",
+      "gna:narrativeFamily": "NAR-000005",
+      "gna:community": "Ethiopian / Ge'ez Tradition",
+      "gna:region": "REG-02",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00007",
+          "label": "Extraordinary Birth & Exposure of Hero Child",
+          "thompson": "L111.2",
+          "berezkin": null,
+          "atu": "930"
+        },
+        {
+          "code": "MOT-00011",
+          "label": "Ancestral Migration / Emergence Across Worlds",
+          "thompson": "F110",
+          "berezkin": "B80",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000045",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000045",
+      "name": "Amazigh Rain Myth of Anzar and the Bride of Rain (Tislit n Unzar)",
+      "alternateName": "Tislit n Unzar (ⵜⵉⵙⵍⵉⵜ ⵏ ⵓⵏⵥⴰⵔ)",
+      "inLanguage": "kab",
+      "abstract": "Rain god Anzar falls in love with a mortal maiden bathing in a sparkling stream. When she initially hesitates, he withdraws the waters into drought until she summons him across the sky as a lightning rainbow, restoring rain and fertility.",
+      "gna:narrativeFamily": "NAR-000006",
+      "gna:community": "Amazigh (Berber / Kabyle)",
+      "gna:region": "REG-02",
+      "gna:beliefStatus": "BEL-05",
+      "gna:textCompleteness": "SUMMARY_ONLY",
+      "gna:evidenceGrade": "B",
+      "gna:motifs": [
+        {
+          "code": "MOT-00018",
+          "label": "Trickster Wins Stories, Wisdom or Rain for Humanity",
+          "thompson": "A1481",
+          "berezkin": "D15",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000046",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000046",
+      "name": "Kushite / Meroitic Protective Order Hymns of Lion-God Apedemek",
+      "alternateName": "Apedemek (Lion Temple of Naqa)",
+      "inLanguage": "xmr",
+      "abstract": "Depicted as a three-headed lion deity and coiled serpent emerging from a lotus at Naqa, Kushite guardian deity Apedemek defends Nubian royal cosmic order, rains, and sovereignty against chaos and invaders.",
+      "gna:narrativeFamily": "NAR-000006",
+      "gna:community": "Kushite / Meroitic Nubian",
+      "gna:region": "REG-02",
+      "gna:beliefStatus": "BEL-07",
+      "gna:textCompleteness": "PARTIAL_TEXT",
+      "gna:evidenceGrade": "B",
+      "gna:motifs": [
+        {
+          "code": "MOT-00008",
+          "label": "Chaoskampf — Order Deity/Hero Slays Primordial Dragon",
+          "thompson": "A531",
+          "berezkin": "B42",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000047",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000047",
+      "name": "Gondi Adivasi Epic of Lingo Bringing Fire, Music & Clan Order",
+      "alternateName": "Pahandi Kupar Lingo (गोंडी)",
+      "inLanguage": "gon",
+      "abstract": "Culture hero Lingo liberates the primordial Gond ancestors imprisoned in a mountain cave by Mahadev, retrieves fire from a giant, invents musical instruments, and organizes the Gond people into harmonious phratries and clans.",
+      "gna:narrativeFamily": "NAR-000004",
+      "gna:community": "Gond (Adivasi)",
+      "gna:region": "REG-04",
+      "gna:beliefStatus": "BEL-02",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "B",
+      "gna:motifs": [
+        {
+          "code": "MOT-00006",
+          "label": "Theft or Gift of Fire to Humanity",
+          "thompson": "A1415",
+          "berezkin": "D4",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000048",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000048",
+      "name": "Korean Founding Myth of Dangun Wanggeom (Bear-Woman Transformation)",
+      "alternateName": "단군신화 (삼국유사)",
+      "inLanguage": "kor",
+      "abstract": "Heavenly prince Hwanung descends to Mount Taebaek to benefit humanity. A tiger and a bear pray to become human; enduring a cave trial of mugwort and garlic, the bear transforms into woman Ungnyeo and bears Dangun, founder of Gojoseon.",
+      "gna:narrativeFamily": "NAR-000005",
+      "gna:community": "Korean & Jeju Shamanic",
+      "gna:region": "REG-05",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00007",
+          "label": "Extraordinary Birth & Exposure of Hero Child",
+          "thompson": "L111.2",
+          "berezkin": null,
+          "atu": "930"
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000049",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000049",
+      "name": "Korean Shamanic Ballad of Princess Bari's Journey to the Underworld",
+      "alternateName": "바리공주 (Baridegi)",
+      "inLanguage": "kor",
+      "abstract": "Abandoned in a jade box as a seventh daughter by a king desiring a son, Princess Bari is rescued by an elderly couple. When her royal parents fall mortally ill, she journeys alone to the Western Underworld, works years for the medicinal water of life, revives them, and becomes the patron deity guiding souls of the dead.",
+      "gna:narrativeFamily": "NAR-000003",
+      "gna:community": "Korean & Jeju Shamanic",
+      "gna:region": "REG-05",
+      "gna:beliefStatus": "BEL-02",
+      "gna:textCompleteness": "SUMMARY_ONLY",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00005",
+          "label": "Descent to Underworld and Return",
+          "thompson": "F81",
+          "berezkin": "I70",
+          "atu": null
+        },
+        {
+          "code": "MOT-00007",
+          "label": "Extraordinary Birth & Exposure of Hero Child",
+          "thompson": "L111.2",
+          "berezkin": null,
+          "atu": "930"
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000050",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000050",
+      "name": "Tibetan Oral Epic of King Gesar of Ling Subduing Demons",
+      "alternateName": "གླིང་གེ་སར་ (Gesar of Ling)",
+      "inLanguage": "bod",
+      "abstract": "Born miraculously as ragged child Joru to cleanse the world of demonic kings and chaos, Gesar wins a legendary horse race to claim the throne of Ling and wages campaigns across the four directions to protect Dharma and community order.",
+      "gna:narrativeFamily": "NAR-000006",
+      "gna:community": "Tibetan (Ling Gesar Tradition)",
+      "gna:region": "REG-05",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "SUMMARY_ONLY",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00007",
+          "label": "Extraordinary Birth & Exposure of Hero Child",
+          "thompson": "L111.2",
+          "berezkin": null,
+          "atu": "930"
+        },
+        {
+          "code": "MOT-00008",
+          "label": "Chaoskampf — Order Deity/Hero Slays Primordial Dragon",
+          "thompson": "A531",
+          "berezkin": "B42",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000051",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000051",
+      "name": "Ainu Kamuy Yukar: Fire Goddess Kamuy Fuchi & Silver-Droplet Owl",
+      "alternateName": "Kamuy Yukar (アイヌ神謡集)",
+      "inLanguage": "ain",
+      "abstract": "Chanted in the first-person voice of spirit deities (kamuy), Ainu oral songs celebrate hearth-fire goddess Kamuy Fuchi as mediator between humans and spirits and recount how generous humble humans are rewarded with abundance over greedy chiefs.",
+      "gna:narrativeFamily": "NAR-000004",
+      "gna:community": "Ainu (Hokkaido / Sakhalin)",
+      "gna:region": "REG-05",
+      "gna:beliefStatus": "BEL-02",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00006",
+          "label": "Theft or Gift of Fire to Humanity",
+          "thompson": "A1415",
+          "berezkin": "D4",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000052",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000052",
+      "name": "Bugis La Galigo: Descent of Batara Guru to Populate the Middle World",
+      "alternateName": "ᨔᨘᨑᨛ ᨁᨒᨗᨁᨚ (Sureq Galigo)",
+      "inLanguage": "bug",
+      "abstract": "When the Middle World lies empty between Upper World and Underworld, supreme deity Patotoqé sends his son Batara Guru inside a bamboo tube down to Luwu (Sulawesi), where he marries We Nyiliq Timoq from the Underworld to begin human civilization.",
+      "gna:narrativeFamily": "NAR-000001",
+      "gna:community": "Bugis (South Sulawesi)",
+      "gna:region": "REG-06",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "SUMMARY_ONLY",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00011",
+          "label": "Ancestral Migration / Emergence Across Worlds",
+          "thompson": "F110",
+          "berezkin": "B80",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000053",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000053",
+      "name": "Vietnamese Origin of Hundred-Egg Ancestors (Lạc Long Quân & Âu Cơ)",
+      "alternateName": "Con Rồng Cháu Tiên (Lĩnh Nam Chích Quái)",
+      "inLanguage": "vie",
+      "abstract": "Dragon Lord of the Sea Lạc Long Quân weds mountain fairy Âu Cơ, who gives birth to a sac of one hundred eggs hatching into one hundred children. Dividing peacefully, fifty follow their father to the coast and fifty their mother to the highlands, founding the Hùng kings.",
+      "gna:narrativeFamily": "NAR-000001",
+      "gna:community": "Vietnamese",
+      "gna:region": "REG-06",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00004",
+          "label": "Creation from Cosmic Egg",
+          "thompson": "A641",
+          "berezkin": "B4",
+          "atu": null
+        },
+        {
+          "code": "MOT-00011",
+          "label": "Ancestral Migration / Emergence Across Worlds",
+          "thompson": "F110",
+          "berezkin": "B80",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000054",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000054",
+      "name": "Javanese & Sundanese Origin of Rice from Dewi Sri (Nyi Pohaci)",
+      "alternateName": "Dewi Sri / Wawacan Sulanjana",
+      "inLanguage": "jav",
+      "abstract": "Hatched from a tear-pearl of the cosmic serpent Antaboga, radiant maiden Dewi Sri dies tragically; from her buried body sprout rice, coconut, and vital crops, establishing Javanese and Sundanese harvest rituals and agricultural guardianship.",
+      "gna:narrativeFamily": "NAR-000004",
+      "gna:community": "Javanese & Sundanese",
+      "gna:region": "REG-06",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "SUMMARY_ONLY",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00014",
+          "label": "Dismemberment of Primordial Being Forms the Cosmos",
+          "thompson": "A642",
+          "berezkin": "B3",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000055",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000055",
+      "name": "Ngaju Dayak Creation from the Cosmic Tree (Batang Garing)",
+      "alternateName": "Batang Garing (Borneo Kaharingan)",
+      "inLanguage": "nij",
+      "abstract": "Upper-world Hornbill (Mahatala) and Lower-world Watersnake (Jata) clash in creative combat atop the primordial Tree of Life (Batang Garing); from the tree's shattered golden branches and fruits emerge the first humans and the ordered cosmos.",
+      "gna:narrativeFamily": "NAR-000001",
+      "gna:community": "Ngaju Dayak (Borneo)",
+      "gna:region": "REG-06",
+      "gna:beliefStatus": "BEL-02",
+      "gna:textCompleteness": "SUMMARY_ONLY",
+      "gna:evidenceGrade": "B",
+      "gna:motifs": [
+        {
+          "code": "MOT-00017",
+          "label": "World Tree / Sacred Tree as Origin of Cosmos or Humanity",
+          "thompson": "A652",
+          "berezkin": "B5",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000056",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000056",
+      "name": "Aztec Quetzalcoatl Descends to Mictlan to Retrieve Ancestral Bones",
+      "alternateName": "Quetzalcōātl in Mictlān (Leyenda de los Soles)",
+      "inLanguage": "nci",
+      "abstract": "To create humanity for the Fifth Sun, Feathered Serpent Quetzalcoatl descends into Mictlan, outwits death lord Mictlantecuhtli's shell-horn trap with bees, escapes with the precious bones of past ages (which shatter into different heights), and mixes them with his own blood to give life to humanity.",
+      "gna:narrativeFamily": "NAR-000003",
+      "gna:community": "Nahua / Mexica (Aztec)",
+      "gna:region": "REG-07",
+      "gna:beliefStatus": "BEL-07",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00005",
+          "label": "Descent to Underworld and Return",
+          "thompson": "F81",
+          "berezkin": "I70",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000057",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000057",
+      "name": "Mixtec Birth of Ancestors from the Sacred Tree of Apoala",
+      "alternateName": "Codex Vindobonensis (Yuta Tnoho)",
+      "inLanguage": "mix",
+      "abstract": "Painted on deer-hide screenfold before Spanish contact, the Mixtec sacred chronicle depicts Lord 9 Wind ordering the cosmos and the first Mixtec noble ancestors emerging directly from the split trunk of a great sacred mother-tree at Apoala.",
+      "gna:narrativeFamily": "NAR-000001",
+      "gna:community": "Mixtec (Ñuu Savi)",
+      "gna:region": "REG-07",
+      "gna:beliefStatus": "BEL-07",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00017",
+          "label": "World Tree / Sacred Tree as Origin of Cosmos or Humanity",
+          "thompson": "A652",
+          "berezkin": "B5",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000058",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000058",
+      "name": "Inca Founding & Migration of Manco Cápac and Mama Ocllo from Lake Titicaca",
+      "alternateName": "Manqu Qhapaq & Mama Uqllu",
+      "inLanguage": "que",
+      "abstract": "Sent forth from Lake Titicaca by their father Sun God Inti with a golden staff, Manco Cápac and Mama Ocllo wander the Andes until the staff sinks effortlessly into the fertile valley of Cusco, where they teach agriculture, weaving, and civic order.",
+      "gna:narrativeFamily": "NAR-000001",
+      "gna:community": "Andean Quechua (Huarochirí / Inca)",
+      "gna:region": "REG-08",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "B",
+      "gna:motifs": [
+        {
+          "code": "MOT-00010",
+          "label": "Sun Deity Sustaining or Restoring Cosmic Light",
+          "thompson": "A220",
+          "berezkin": "A3",
+          "atu": null
+        },
+        {
+          "code": "MOT-00011",
+          "label": "Ancestral Migration / Emergence Across Worlds",
+          "thompson": "F110",
+          "berezkin": "B80",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000059",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000059",
+      "name": "Mapuche Flood & Cosmic Serpent Duel: Trentren Vilu vs. Caicai Vilu",
+      "alternateName": "Trengtreng Filu & Kaykay Filu",
+      "inLanguage": "arn",
+      "abstract": "Angry sea serpent Caicai Vilu raises a colossal ocean flood to drown the earth; benevolent earth serpent Trentren Vilu warns the Mapuche people and raises the mountains higher and higher above the rising tide until the two serpents exhaust their struggle, shaping Chile's jagged archipelago.",
+      "gna:narrativeFamily": "NAR-000006",
+      "gna:community": "Mapuche",
+      "gna:region": "REG-08",
+      "gna:beliefStatus": "BEL-02",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00001",
+          "label": "Great Deluge / Universal Flood",
+          "thompson": "A1010",
+          "berezkin": "C5",
+          "atu": null
+        },
+        {
+          "code": "MOT-00008",
+          "label": "Chaoskampf — Order Deity/Hero Slays Primordial Dragon",
+          "thompson": "A531",
+          "berezkin": "B42",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000060",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000060",
+      "name": "Mbyá Guaraní Creation by First Word (Ayvu Rapyta) & Great Flood",
+      "alternateName": "Ayvu Rapyta (Ñande Ru)",
+      "inLanguage": "gun",
+      "abstract": "In primordial darkness, Our First Father (Ñande Ru) unfolds himself and creates sacred speech-soul (ayvu) and love before shaping the First Earth, later renewed after a cosmic deluge by righteous ancestors singing sacred prayers.",
+      "gna:narrativeFamily": "NAR-000001",
+      "gna:community": "Mbyá Guaraní",
+      "gna:region": "REG-08",
+      "gna:beliefStatus": "BEL-02",
+      "gna:textCompleteness": "SUMMARY_ONLY",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00001",
+          "label": "Great Deluge / Universal Flood",
+          "thompson": "A1010",
+          "berezkin": "C5",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000061",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000061",
+      "name": "Yanomami Fire-Acquisition Oral Tradition (Consent-Respectful Summary)",
+      "alternateName": "Yanomami Fire Origin (Metadata Summary)",
+      "inLanguage": "guu",
+      "abstract": "In Amazonian Yanomami oral tradition, alligator/caiman initially hoards fire inside its mouth until trickster birds make it laugh, snatching the burning ember into the forest trees so humans can cook.",
+      "gna:narrativeFamily": "NAR-000004",
+      "gna:community": "Yanomami (Consent-Respectful)",
+      "gna:region": "REG-08",
+      "gna:beliefStatus": "BEL-02",
+      "gna:textCompleteness": "SUMMARY_ONLY",
+      "gna:evidenceGrade": "B",
+      "gna:motifs": [
+        {
+          "code": "MOT-00006",
+          "label": "Theft or Gift of Fire to Humanity",
+          "thompson": "A1415",
+          "berezkin": "D4",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000062",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000062",
+      "name": "Haudenosaunee (Iroquois) Sky Woman & Earth-Diver Turtle Island Creation",
+      "alternateName": "Aataentsic / Turtle Island",
+      "inLanguage": "moh",
+      "abstract": "Falling from the Sky World through the opening beneath the uprooted Celestial Tree, Sky Woman is caught gently by waterfowl and placed on Great Turtle's back; humble Muskrat succeeds in diving to the ocean floor for mud, which expands into Turtle Island.",
+      "gna:narrativeFamily": "NAR-000001",
+      "gna:community": "Haudenosaunee (Iroquois)",
+      "gna:region": "REG-09",
+      "gna:beliefStatus": "BEL-02",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00015",
+          "label": "Earth-Diver Brings Mud from Primordial Ocean",
+          "thompson": "A812",
+          "berezkin": "C6",
+          "atu": null
+        },
+        {
+          "code": "MOT-00017",
+          "label": "World Tree / Sacred Tree as Origin of Cosmos or Humanity",
+          "thompson": "A652",
+          "berezkin": "B5",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000063",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000063",
+      "name": "Anishinaabe (Ojibwe) Nanabozho, the Great Flood & Muskrat Earth-Diver",
+      "alternateName": "Wenabozho / Anishinaabe Deluge",
+      "inLanguage": "oji",
+      "abstract": "After underwater spirits unleash a deluge submerging the world, trickster-hero Nanabozho climbs a tall pine and builds a raft with surviving animals; after otter and beaver fail, tiny muskrat dives to the seabed and returns clutching earth to recreate the world.",
+      "gna:narrativeFamily": "NAR-000002",
+      "gna:community": "Anishinaabe (Ojibwe)",
+      "gna:region": "REG-09",
+      "gna:beliefStatus": "BEL-02",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00001",
+          "label": "Great Deluge / Universal Flood",
+          "thompson": "A1010",
+          "berezkin": "C5",
+          "atu": null
+        },
+        {
+          "code": "MOT-00015",
+          "label": "Earth-Diver Brings Mud from Primordial Ocean",
+          "thompson": "A812",
+          "berezkin": "C6",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000064",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000064",
+      "name": "Inuit Myth of Sedna (Sea Goddess) and the Angakkuq's Undersea Journey",
+      "alternateName": "ᓴᓐᓇ / Nuliajuk (Baffin Island)",
+      "inLanguage": "iku",
+      "abstract": "Cast overboard in a storm, young Sedna clings to the kayak until her severed fingers transform into seals, walruses, and whales as she sinks to become Mistress of the Deep. During famine, the Inuit shaman (angakkuq) journeys in spirit to the ocean underworld to comb her tangled hair and restore marine game.",
+      "gna:narrativeFamily": "NAR-000003",
+      "gna:community": "Inuit (Central Arctic)",
+      "gna:region": "REG-09",
+      "gna:beliefStatus": "BEL-02",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00005",
+          "label": "Descent to Underworld and Return",
+          "thompson": "F81",
+          "berezkin": "I70",
+          "atu": null
+        },
+        {
+          "code": "MOT-00014",
+          "label": "Dismemberment of Primordial Being Forms the Cosmos",
+          "thompson": "A642",
+          "berezkin": "B3",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000065",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000065",
+      "name": "Cherokee Origin of Fire Brought by Grandmother Water Spider",
+      "alternateName": "ᏣᎳᎩ — First Fire (Kanane'ski Amai'yehi)",
+      "inLanguage": "chr",
+      "abstract": "When lightning ignites a hollow sycamore on an island, Raven, Screech Owl, and Black Racer Snake are all scorched or blackened trying to fetch it. Tiny Water Spider weaves a tusti bowl on her back, skates across the water, and carries a single live coal safely home to the animals.",
+      "gna:narrativeFamily": "NAR-000004",
+      "gna:community": "Cherokee",
+      "gna:region": "REG-09",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00006",
+          "label": "Theft or Gift of Fire to Humanity",
+          "thompson": "A1415",
+          "berezkin": "D4",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000066",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000066",
+      "name": "Māori Separation of Sky Father Ranginui and Earth Mother Papatūānuku",
+      "alternateName": "Ranginui rāua ko Papatūānuku",
+      "inLanguage": "mri",
+      "abstract": "Trapped in perpetual darkness between the tight embrace of Sky Father Ranginui and Earth Mother Papatūānuku, their children debate how to bring light. Forest god Tāne-mahuta plants his shoulders on the earth and pushes the sky upward with his feet, letting daylight enter the world.",
+      "gna:narrativeFamily": "NAR-000001",
+      "gna:community": "Māori (Aotearoa)",
+      "gna:region": "REG-10",
+      "gna:beliefStatus": "BEL-02",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00016",
+          "label": "Separation of Primordial Sky and Earth Parents",
+          "thompson": "A625.2",
+          "berezkin": "B1",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000067",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000067",
+      "name": "Māori Trickster Māui's Fatal Encounter with Hine-nui-te-pō (Origin of Death)",
+      "alternateName": "Ko Māui rāua ko Hine-nui-te-pō",
+      "inLanguage": "mri",
+      "abstract": "Determined to win immortality for humanity, Māui attempts to reverse birth by crawling through the sleeping Goddess of Night and Death, Hine-nui-te-pō, warning his bird companions not to laugh. When the fantail (pīwakawaka) bursts out laughing, she awakens and crushes Māui—sealing mortality for humankind.",
+      "gna:narrativeFamily": "NAR-000003",
+      "gna:community": "Māori (Aotearoa)",
+      "gna:region": "REG-10",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00005",
+          "label": "Descent to Underworld and Return",
+          "thompson": "F81",
+          "berezkin": "I70",
+          "atu": null
+        },
+        {
+          "code": "MOT-00012",
+          "label": "Taboo / Prohibition Violated During Underworld Return",
+          "thompson": "C331",
+          "berezkin": "I71",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000068",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000068",
+      "name": "Hawaiian Fire & Volcano Cycle of Pele and Hi'iakaikapoliopele",
+      "alternateName": "Ka Mo'olelo o Hi'iakaikapoliopele",
+      "inLanguage": "haw",
+      "abstract": "Voyaging from Kahiki to settle at Kīlauea crater, volcano goddess Pele dispatches her beloved younger sister Hi'iaka across the Hawaiian islands on an epic quest fighting mo'o lizard monsters and reviving chief Lohi'au—explaining volcanic fire, healing arts, and hula.",
+      "gna:narrativeFamily": "NAR-000004",
+      "gna:community": "Native Hawaiian",
+      "gna:region": "REG-10",
+      "gna:beliefStatus": "BEL-02",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00006",
+          "label": "Theft or Gift of Fire to Humanity",
+          "thompson": "A1415",
+          "berezkin": "D4",
+          "atu": null
+        },
+        {
+          "code": "MOT-00011",
+          "label": "Ancestral Migration / Emergence Across Worlds",
+          "thompson": "F110",
+          "berezkin": "B80",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000069",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000069",
+      "name": "Yoruba Creation of the Earth at Ile-Ife (Obatala & Oduduwa)",
+      "alternateName": "Ìtàn Ìṣẹ̀dálẹ̀ Ilé-Ifẹ̀ (Ifá Corpus)",
+      "inLanguage": "yor",
+      "abstract": "Supreme deity Olodumare equips Obatala with a golden chain, a snail shell of sacred sand, and a five-toed hen to create land over the primordial waters. After Obatala rests from palm wine, Oduduwa descends, scatters the earth at Ile-Ife, and the hen spreads it outward into the habitable world.",
+      "gna:narrativeFamily": "NAR-000001",
+      "gna:community": "Yoruba",
+      "gna:region": "REG-11",
+      "gna:beliefStatus": "BEL-02",
+      "gna:textCompleteness": "SUMMARY_ONLY",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00015",
+          "label": "Earth-Diver Brings Mud from Primordial Ocean",
+          "thompson": "A812",
+          "berezkin": "C6",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000070",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000070",
+      "name": "Akan / Ashanti Trickster Anansi Wins the Sky-God's Box of Stories",
+      "alternateName": "Anansesem (Kwaku Ananse & Nyame)",
+      "inLanguage": "aka",
+      "abstract": "To buy the Sky-God Nyame's golden box of all stories for humanity, clever spider Anansi fulfills four impossible trials—capturing Python Onini, Hornets Mmoboro, Leopard Osebo, and Fairy Mmoatia using pure wit—earning the eternal title of 'Anansi Stories' (Anansesem).",
+      "gna:narrativeFamily": "NAR-000004",
+      "gna:community": "Akan / Ashanti",
+      "gna:region": "REG-11",
+      "gna:beliefStatus": "BEL-06",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00018",
+          "label": "Trickster Wins Stories, Wisdom or Rain for Humanity",
+          "thompson": "A1481",
+          "berezkin": "D15",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000071",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000071",
+      "name": "Nyanga Epic of Mwindo: Miraculous Birth & Journey to the Underworld",
+      "alternateName": "Karisi — The Mwindo Epic (Congo Basin)",
+      "inLanguage": "nyj",
+      "abstract": "Born speaking and clutching a magic flyswatter despite his father Chief Shemwindo's ban on male heirs, infant Mwindo survives burial and river casting in a sealed drum, pursues his father through the Underworld of Muisa, reconciles his family, and learns humility from Lightning.",
+      "gna:narrativeFamily": "NAR-000005",
+      "gna:community": "Nyanga (Congo Basin)",
+      "gna:region": "REG-11",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "SUMMARY_ONLY",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00005",
+          "label": "Descent to Underworld and Return",
+          "thompson": "F81",
+          "berezkin": "I70",
+          "atu": null
+        },
+        {
+          "code": "MOT-00007",
+          "label": "Extraordinary Birth & Exposure of Hero Child",
+          "thompson": "L111.2",
+          "berezkin": null,
+          "atu": "930"
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000072",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000072",
+      "name": "Zulu Creation of Humanity from the Primordial Bed of Reeds (uNkulunkulu)",
+      "alternateName": "uNkulunkulu / uHlanga (Izinyanga Zokubula)",
+      "inLanguage": "zul",
+      "abstract": "The Great Ancestor uNkulunkulu breaks off from the primordial reed-bed (uHlanga), bringing forth humans, cattle, fire, and wisdom; he sends Chameleon with the message of immortality, but faster Lizard overtakes it with the message of death.",
+      "gna:narrativeFamily": "NAR-000001",
+      "gna:community": "Zulu",
+      "gna:region": "REG-11",
+      "gna:beliefStatus": "BEL-02",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": []
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000073",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000073",
+      "name": "Sámi Sun Goddess Beaivi & Noaidi Spirit Journey to Jabmeaimo",
+      "alternateName": "Beaivi & Jábmiidáibmu (Sámi Oral Tradition)",
+      "inLanguage": "sme",
+      "abstract": "Sun Mother Beaivi rides across the Arctic sky in an antler framework bringing spring greenery back to reindeer herds; when illness strikes, the Sámi noaidi beats a sacred drum to journey into the underworld Jabmeaimo and bargain for the sick person's soul.",
+      "gna:narrativeFamily": "NAR-000003",
+      "gna:community": "Sámi (Sápmi)",
+      "gna:region": "REG-12",
+      "gna:beliefStatus": "BEL-02",
+      "gna:textCompleteness": "SUMMARY_ONLY",
+      "gna:evidenceGrade": "B",
+      "gna:motifs": [
+        {
+          "code": "MOT-00005",
+          "label": "Descent to Underworld and Return",
+          "thompson": "F81",
+          "berezkin": "I70",
+          "atu": null
+        },
+        {
+          "code": "MOT-00010",
+          "label": "Sun Deity Sustaining or Restoring Cosmic Light",
+          "thompson": "A220",
+          "berezkin": "A3",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000074",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000074",
+      "name": "Chukchi Raven Kurkyl Liberates the Sun, Moon & Light Balls",
+      "alternateName": "Куркыль (Chukchi Raven Cycle)",
+      "inLanguage": "ckt",
+      "abstract": "When an evil giant hoards sun, moon, and stars inside skins in a dark tent, Raven (Kurkyl) outwits the giant's household, punctures the hidden bags with his beak, and hurls daylight across the tundra sky.",
+      "gna:narrativeFamily": "NAR-000004",
+      "gna:community": "Chukchi",
+      "gna:region": "REG-12",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "COMPLETE_TEXT",
+      "gna:evidenceGrade": "A",
+      "gna:motifs": [
+        {
+          "code": "MOT-00006",
+          "label": "Theft or Gift of Fire to Humanity",
+          "thompson": "A1415",
+          "berezkin": "D4",
+          "atu": null
+        },
+        {
+          "code": "MOT-00010",
+          "label": "Sun Deity Sustaining or Restoring Cosmic Light",
+          "thompson": "A220",
+          "berezkin": "A3",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000075",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000075",
+      "name": "Buryat Mongolic Waterfowl Earth-Diver Creation of Earth",
+      "alternateName": "Буряад Эхэ Газар (Buryat Cosmogony)",
+      "inLanguage": "bua",
+      "abstract": "Over the endless primeval sea, creator deity Burkhan sends a diving goldeneye duck beneath the waves to retrieve red clay and black earth from the abyss, spreading it across the surface to establish dry land and mountains.",
+      "gna:narrativeFamily": "NAR-000001",
+      "gna:community": "Buryat Mongolic",
+      "gna:region": "REG-12",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "SUMMARY_ONLY",
+      "gna:evidenceGrade": "B",
+      "gna:motifs": [
+        {
+          "code": "MOT-00015",
+          "label": "Earth-Diver Brings Mud from Primordial Ocean",
+          "thompson": "A812",
+          "berezkin": "C6",
+          "atu": null
+        }
+      ]
+    },
+    {
+      "@id": "https://global-narrative-atlas.org/variants/VAR-000076",
+      "@type": "schema:CreativeWork",
+      "identifier": "VAR-000076",
+      "name": "Evenki Mammoth (Seli) and Great Serpent (Dyabdar) Shaping the Siberian Rivers",
+      "alternateName": "Сэли и Дябдар (Evenki Cosmogony)",
+      "inLanguage": "evn",
+      "abstract": "After a diving loon raises initial mud from the primordial sea, giant horned Mammoth (Seli) dredges up hills with its tusks while giant Serpent (Dyabdar) carves winding riverbeds across the Siberian taiga so waters can flow to the Arctic ocean.",
+      "gna:narrativeFamily": "NAR-000001",
+      "gna:community": "Evenki",
+      "gna:region": "REG-12",
+      "gna:beliefStatus": "BEL-03",
+      "gna:textCompleteness": "SUMMARY_ONLY",
+      "gna:evidenceGrade": "B",
+      "gna:motifs": [
+        {
+          "code": "MOT-00015",
+          "label": "Earth-Diver Brings Mud from Primordial Ocean",
+          "thompson": "A812",
+          "berezkin": "C6",
+          "atu": null
+        }
+      ]
+    }
+  ]
+}

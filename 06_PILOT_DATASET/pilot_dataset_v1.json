@@ -1,0 +1,647 @@
+{
+  "dataset_metadata": {
+    "name": "Global Narrative Atlas — Pilot Dataset v1.0",
+    "version": "1.0.0",
+    "phase": "Phase 4 (6 Pilot Families × 12 Regions × 10 Religious Branches)",
+    "curation_mode": "AI-Assisted Draft + Human Structural Verification",
+    "note": "All summaries are original scholarly descriptions; copyrighted modern translations are never copied."
+  },
+  "communities": [
+    {"community_code": "COM-MESO-SUM", "region_code": "REG-01", "sphere": "Mesopotamian", "name_en": "Sumerian", "endonym": "Ki-en-gir", "lang": "sux", "living": false, "under_documented": false},
+    {"community_code": "COM-MESO-AKK", "region_code": "REG-01", "sphere": "Mesopotamian", "name_en": "Babylonian / Akkadian", "endonym": "Akkadû", "lang": "akk", "living": false, "under_documented": false},
+    {"community_code": "COM-IRN-AVS", "region_code": "REG-01", "sphere": "Greater Iranian", "name_en": "Ancient & Classical Iranian (Avestan/Persian)", "endonym": "ایرانیان / Airiia", "lang": "fas", "living": true, "under_documented": false},
+    {"community_code": "COM-HEB-ANC", "region_code": "REG-01", "sphere": "Levantine & Jewish", "name_en": "Ancient Israelite / Jewish", "endonym": "יִשְׂרָאֵל", "lang": "hbo", "living": true, "under_documented": false},
+    {"community_code": "COM-EGY-ANC", "region_code": "REG-02", "sphere": "Nile Valley", "name_en": "Ancient Egyptian", "endonym": "Kemet (km.t)", "lang": "egy", "living": false, "under_documented": false},
+    {"community_code": "COM-GRK-CLS", "region_code": "REG-03", "sphere": "Classical Mediterranean", "name_en": "Ancient Greek", "endonym": "Ἕλληνες", "lang": "grc", "living": false, "under_documented": false},
+    {"community_code": "COM-NRS-OLD", "region_code": "REG-03", "sphere": "Germanic & Nordic", "name_en": "Old Norse / Icelandic", "endonym": "Norrœnir", "lang": "non", "living": false, "under_documented": false},
+    {"community_code": "COM-ANG-SAX", "region_code": "REG-03", "sphere": "Germanic & Nordic", "name_en": "Anglo-Saxon / Old English", "endonym": "Englisc", "lang": "ang", "living": false, "under_documented": false},
+    {"community_code": "COM-FIN-KAR", "region_code": "REG-03", "sphere": "Slavic, Baltic & Finnic", "name_en": "Finnish & Karelian", "endonym": "Suomalaiset / Karjalaiset", "lang": "fin", "living": true, "under_documented": false},
+    {"community_code": "COM-CEL-IRL", "region_code": "REG-03", "sphere": "Celtic", "name_en": "Early Irish Gaelic", "endonym": "Goidel / Éire", "lang": "sga", "living": true, "under_documented": false},
+    {"community_code": "COM-IND-VED", "region_code": "REG-04", "sphere": "Vedic & Sanskritic", "name_en": "Vedic / Hindu Sanskritic", "endonym": "वैदिक / सनातन", "lang": "san", "living": true, "under_documented": false},
+    {"community_code": "COM-CHN-CLS", "region_code": "REG-05", "sphere": "Chinese & Sinitic", "name_en": "Classical Chinese", "endonym": "華夏 / 漢", "lang": "lzh", "living": true, "under_documented": false},
+    {"community_code": "COM-JPN-CLS", "region_code": "REG-05", "sphere": "Japanese", "name_en": "Classical Japanese", "endonym": "大和 / 日本", "lang": "ojp", "living": true, "under_documented": false},
+    {"community_code": "COM-PHL-IFG", "region_code": "REG-06", "sphere": "Maritime Southeast Asia", "name_en": "Ifugao (Cordillera)", "endonym": "Ipugo", "lang": "ifb", "living": true, "under_documented": true},
+    {"community_code": "COM-MAY-KIC", "region_code": "REG-07", "sphere": "Maya Sphere", "name_en": "K'iche' Maya", "endonym": "Kʼicheʼ", "lang": "quc", "living": true, "under_documented": false},
+    {"community_code": "COM-AZT-NAH", "region_code": "REG-07", "sphere": "Central Mexican", "name_en": "Nahua / Mexica (Aztec)", "endonym": "Mēxihcah", "lang": "nci", "living": true, "under_documented": false},
+    {"community_code": "COM-AND-QUE", "region_code": "REG-08", "sphere": "Andean Civilizations", "name_en": "Andean Quechua (Huarochirí / Inca)", "endonym": "Runakuna", "lang": "que", "living": true, "under_documented": true},
+    {"community_code": "COM-NAM-TLG", "region_code": "REG-09", "sphere": "Pacific Northwest", "name_en": "Tlingit & Haida", "endonym": "Lingít / X̱aadas", "lang": "tli", "living": true, "under_documented": true},
+    {"community_code": "COM-NAM-DIN", "region_code": "REG-09", "sphere": "Southwest North America", "name_en": "Diné (Navajo)", "endonym": "Diné", "lang": "nav", "living": true, "under_documented": true},
+    {"community_code": "COM-POL-TAH", "region_code": "REG-10", "sphere": "Polynesia", "name_en": "Tahitian (Society Islands)", "endonym": "Mā'ohi", "lang": "tah", "living": true, "under_documented": true},
+    {"community_code": "COM-POL-MAO", "region_code": "REG-10", "sphere": "Polynesia", "name_en": "Māori (Aotearoa)", "endonym": "Tangata Whenua / Māori", "lang": "mri", "living": true, "under_documented": false},
+    {"community_code": "COM-AUS-ABG", "region_code": "REG-10", "sphere": "Aboriginal Australia", "name_en": "Aboriginal Australian (Consent-Governed)", "endonym": "Tjukurpa / Wangarr Custodians", "lang": "pjt", "living": true, "under_documented": true},
+    {"community_code": "COM-AFR-DOG", "region_code": "REG-11", "sphere": "West Africa", "name_en": "Dogon", "endonym": "Dogon", "lang": "dgo", "living": true, "under_documented": true},
+    {"community_code": "COM-AFR-MAN", "region_code": "REG-11", "sphere": "West Africa", "name_en": "Mandinka (Mande Griot Tradition)", "endonym": "Mandenka", "lang": "mnk", "living": true, "under_documented": true},
+    {"community_code": "COM-AFR-SAN", "region_code": "REG-11", "sphere": "Southern Africa", "name_en": "|Xam San", "endonym": "|Xam-ka !ei", "lang": "xam", "living": false, "under_documented": true},
+    {"community_code": "COM-SIB-YAK", "region_code": "REG-12", "sphere": "Siberian Turkic", "name_en": "Sakha (Yakut)", "endonym": "Саха (Sakha)", "lang": "sah", "living": true, "under_documented": true},
+    {"community_code": "COM-PIE-REC", "region_code": "REG-03", "sphere": "Comparative Philology Reconstruction", "name_en": "Proto-Indo-European (Scholarly Reconstruction)", "endonym": "*PIE (Hypothetical)", "lang": "ine", "living": false, "under_documented": true}
+  ],
+  "motifs": [
+    {"code": "MOT-00001", "label_en": "Great Deluge / Universal Flood", "label_fa": "سیل بزرگ جهانی", "thompson": "A1010", "berezkin": "C5"},
+    {"code": "MOT-00002", "label_en": "Warning to Survivor to Build Vessel / Shelter", "label_fa": "هشدار برای ساخت کشتی یا پناهگاه", "thompson": "A1021", "berezkin": "C6A"},
+    {"code": "MOT-00003", "label_en": "Birds Sent Out to Test Floodwaters", "label_fa": "ارسال پرندگان برای بررسی فرونشستن آب", "thompson": "A1021.2", "berezkin": "C8"},
+    {"code": "MOT-00004", "label_en": "Creation from Cosmic Egg", "label_fa": "آفرینش از تخم کیهانی", "thompson": "A641", "berezkin": "B4"},
+    {"code": "MOT-00005", "label_en": "Descent to Underworld and Return", "label_fa": "فرود به جهان مردگان و بازگشت", "thompson": "F81", "berezkin": "I70"},
+    {"code": "MOT-00006", "label_en": "Theft or Gift of Fire to Humanity", "label_fa": "ربودن یا هدیه آتش به انسان", "thompson": "A1415", "berezkin": "D4"},
+    {"code": "MOT-00007", "label_en": "Extraordinary Birth & Exposure of Hero Child", "label_fa": "تولد غیرعادی و رهاکردن کودک قهرمان", "thompson": "L111.2", "atu": "930"},
+    {"code": "MOT-00008", "label_en": "Chaoskampf — Order Deity/Hero Slays Primordial Dragon", "label_fa": "نبرد نظم با اژدهای آشوب", "thompson": "A531", "berezkin": "B42"},
+    {"code": "MOT-00009", "label_en": "Dragon Guarding Treasure Hoard", "label_fa": "اژدهای نگهبان گنج", "thompson": "B11.6.2"},
+    {"code": "MOT-00010", "label_en": "Sun Deity Sustaining or Restoring Cosmic Light", "label_fa": "ایزد خورشید و پایداری نور کیهانی", "thompson": "A220", "berezkin": "A3"},
+    {"code": "MOT-00011", "label_en": "Ancestral Migration / Emergence Across Worlds", "label_fa": "مهاجرت نیاکانی یا سفر به جهان دیگر", "thompson": "F110", "berezkin": "B80"},
+    {"code": "MOT-00012", "label_en": "Taboo / Prohibition Violated During Underworld Return", "label_fa": "نقض ممنوعیت در بازگشت از جهان مردگان", "thompson": "C331", "berezkin": "I71"},
+    {"code": "MOT-00013", "label_en": "Hero Nurtured by Mythical Bird or Animal", "label_fa": "پرورش قهرمان توسط پرنده یا حیوان اسطوره‌ای", "thompson": "B535"},
+    {"code": "MOT-00014", "label_en": "Dismemberment of Primordial Being Forms the Cosmos", "label_fa": "پدیدآمدن جهان از پیکر موجود نخستین", "thompson": "A642", "berezkin": "B3"}
+  ],
+  "characters": [
+    {"code": "CHR-000001", "name_en": "Utnapishtim", "native": "Ūta-napištim", "cat": "CHR-04", "sub": "Hero / Flood Survivor", "community": "COM-MESO-AKK"},
+    {"code": "CHR-000002", "name_en": "Noah", "native": "נֹחַ", "cat": "CHR-04", "sub": "Prophet / Righteous Survivor", "community": "COM-HEB-ANC"},
+    {"code": "CHR-000003", "name_en": "Jamshid (Yima)", "native": "جمشید / Yima Xšaēta", "cat": "CHR-04", "sub": "King / Culture Hero", "community": "COM-IRN-AVS"},
+    {"code": "CHR-000004", "name_en": "Manu", "native": "मनु", "cat": "CHR-06", "sub": "First Ancestor / Progenitor", "community": "COM-IND-VED"},
+    {"code": "CHR-000005", "name_en": "Matsya", "native": "मत्स्य", "cat": "CHR-01", "sub": "Divine Fish / Avatar", "community": "COM-IND-VED"},
+    {"code": "CHR-000006", "name_en": "Deucalion", "native": "Δευκαλίων", "cat": "CHR-04", "sub": "Hero / Survivor", "community": "COM-GRK-CLS"},
+    {"code": "CHR-000007", "name_en": "Pangu", "native": "盤古", "cat": "CHR-01", "sub": "Primordial Creator Giant", "community": "COM-CHN-CLS"},
+    {"code": "CHR-000008", "name_en": "Ta'aroa", "native": "Ta'aroa", "cat": "CHR-01", "sub": "Creator Deity", "community": "COM-POL-TAH"},
+    {"code": "CHR-000009", "name_en": "Marduk", "native": "ᵈAMAR.UTU", "cat": "CHR-01", "sub": "Storm/Order Deity", "community": "COM-MESO-AKK"},
+    {"code": "CHR-000010", "name_en": "Tiamat", "native": "Tiāmat", "cat": "CHR-03", "sub": "Primordial Sea Dragon/Chaos", "community": "COM-MESO-AKK"},
+    {"code": "CHR-000011", "name_en": "Inanna", "native": "ᵈINANNA", "cat": "CHR-01", "sub": "Goddess of Heaven & Love", "community": "COM-MESO-SUM"},
+    {"code": "CHR-000012", "name_en": "Ardā Wīrāz", "native": "ارداویراف", "cat": "CHR-04", "sub": "Righteous Visionary", "community": "COM-IRN-AVS"},
+    {"code": "CHR-000013", "name_en": "Orpheus", "native": "Ὀρφεύς", "cat": "CHR-04", "sub": "Musician Hero", "community": "COM-GRK-CLS"},
+    {"code": "CHR-000014", "name_en": "Izanagi", "native": "伊邪那岐", "cat": "CHR-01", "sub": "Creator Deity", "community": "COM-JPN-CLS"},
+    {"code": "CHR-000015", "name_en": "Amaterasu", "native": "天照大御神", "cat": "CHR-01", "sub": "Sun Deity", "community": "COM-JPN-CLS"},
+    {"code": "CHR-000016", "name_en": "Hunahpu & Xbalanque", "native": "Junajpu / Xbʼalanke", "cat": "CHR-04", "sub": "Hero Twins (Sun/Moon)", "community": "COM-MAY-KIC"},
+    {"code": "CHR-000017", "name_en": "Māui", "native": "Māui-tikitiki-a-Taranga", "cat": "CHR-04", "sub": "Culture-Hero Trickster", "community": "COM-POL-MAO"},
+    {"code": "CHR-000018", "name_en": "Prometheus", "native": "Προμηθεύς", "cat": "CHR-01", "sub": "Titan / Fire Bringer", "community": "COM-GRK-CLS"},
+    {"code": "CHR-000019", "name_en": "Hushang", "native": "هوشنگ", "cat": "CHR-04", "sub": "Founding King / Culture Hero", "community": "COM-IRN-AVS"},
+    {"code": "CHR-000020", "name_en": "Raven (Yéil)", "native": "Yéil", "cat": "CHR-05", "sub": "Animal Trickster / Light Bringer", "community": "COM-NAM-TLG"},
+    {"code": "CHR-000021", "name_en": "Sargon of Akkad", "native": "Šarru-kīn", "cat": "CHR-04", "sub": "Exposed Royal Hero", "community": "COM-MESO-AKK"},
+    {"code": "CHR-000022", "name_en": "Zal & Simurgh", "native": "زال و سیمرغ", "cat": "CHR-03", "sub": "Hero & Mythical Bird Guardian", "community": "COM-IRN-AVS"},
+    {"code": "CHR-000023", "name_en": "Karna", "native": "कर्ण", "cat": "CHR-04", "sub": "Son of Sun Deity Surya / Hero", "community": "COM-IND-VED"},
+    {"code": "CHR-000024", "name_en": "Surya", "native": "सूर्य", "cat": "CHR-01", "sub": "Sun Deity", "community": "COM-IND-VED"},
+    {"code": "CHR-000025", "name_en": "Sundiata Keita", "native": "Sunjata Keita", "cat": "CHR-04", "sub": "Founder King / Epic Hero", "community": "COM-AFR-MAN"},
+    {"code": "CHR-000026", "name_en": "Ra", "native": "Rꜥ", "cat": "CHR-01", "sub": "Sun Deity", "community": "COM-EGY-ANC"},
+    {"code": "CHR-000027", "name_en": "Apophis (Apep)", "native": "ꜥꜣpp", "cat": "CHR-03", "sub": "Chaos Serpent", "community": "COM-EGY-ANC"},
+    {"code": "CHR-000028", "name_en": "Fereydun (Thraetaona)", "native": "فریدون / Θraētaona", "cat": "CHR-04", "sub": "Order Hero", "community": "COM-IRN-AVS"},
+    {"code": "CHR-000029", "name_en": "Zahhak (Azhi Dahaka)", "native": "ضحاک / Aži Dahāka", "cat": "CHR-03", "sub": "Three-Headed Dragon / Tyrant", "community": "COM-IRN-AVS"},
+    {"code": "CHR-000030", "name_en": "Indra", "native": "इन्द्र", "cat": "CHR-01", "sub": "Storm Deity / Dragon Slayer", "community": "COM-IND-VED"},
+    {"code": "CHR-000031", "name_en": "Vritra", "native": "वृत्र", "cat": "CHR-03", "sub": "Water-Withholding Dragon", "community": "COM-IND-VED"},
+    {"code": "CHR-000032", "name_en": "Fafnir", "native": "Fáfnir", "cat": "CHR-03", "sub": "Dragon Guarding Treasure", "community": "COM-NRS-OLD"},
+    {"code": "CHR-000033", "name_en": "Sigurd", "native": "Sigurðr", "cat": "CHR-04", "sub": "Dragon-Slayer Hero", "community": "COM-NRS-OLD"},
+    {"code": "CHR-000034", "name_en": "Beowulf", "native": "Bēowulf", "cat": "CHR-04", "sub": "King / Dragon-Slayer Hero", "community": "COM-ANG-SAX"},
+    {"code": "CHR-000035", "name_en": "Tonatiuh / Nanahuatzin", "native": "Tōnatiuh", "cat": "CHR-01", "sub": "Sun Deity (Fifth Sun)", "community": "COM-AZT-NAH"},
+    {"code": "CHR-000036", "name_en": "Nyurgun Bootur", "native": "Ньургун Боотур", "cat": "CHR-04", "sub": "Middle-World Hero", "community": "COM-SIB-YAK"}
+  ],
+  "locations": [
+    {"code": "LOC-1001", "name_en": "Shuruppak / Lower Mesopotamia", "cat": "LOC-05", "mode": "POINT", "lon": 45.506, "lat": 31.776, "region": "REG-01"},
+    {"code": "LOC-1002", "name_en": "Mount Damavand / Alborz Range", "cat": "LOC-07", "mode": "POINT", "lon": 52.109, "lat": 35.951, "region": "REG-01"},
+    {"code": "LOC-1003", "name_en": "Mount Ararat", "cat": "LOC-02", "mode": "POINT", "lon": 44.299, "lat": 39.702, "region": "REG-01"},
+    {"code": "LOC-1004", "name_en": "Duat (Egyptian Underworld)", "cat": "LOC-03", "mode": "MYTHOLOGICAL_NON_SPATIAL", "lon": null, "lat": null, "region": "REG-02"},
+    {"code": "LOC-1005", "name_en": "Mount Parnassus", "cat": "LOC-07", "mode": "POINT", "lon": 22.622, "lat": 38.535, "region": "REG-03"},
+    {"code": "LOC-1006", "name_en": "Xibalba (Maya Underworld)", "cat": "LOC-03", "mode": "MYTHOLOGICAL_NON_SPATIAL", "lon": null, "lat": null, "region": "REG-07"},
+    {"code": "LOC-1007", "name_en": "Mount Villca Coto (Andes, Peru)", "cat": "LOC-02", "mode": "POINT", "lon": -76.240, "lat": -12.130, "region": "REG-08"},
+    {"code": "LOC-1008", "name_en": "Yomi-no-Kuni (Japanese Underworld)", "cat": "LOC-03", "mode": "MYTHOLOGICAL_NON_SPATIAL", "lon": null, "lat": null, "region": "REG-05"},
+    {"code": "LOC-1009", "name_en": "Tír na nÓg / Land of Women (Celtic Otherworld)", "cat": "LOC-01", "mode": "MYTHOLOGICAL_NON_SPATIAL", "lon": null, "lat": null, "region": "REG-03"},
+    {"code": "LOC-1010", "name_en": "Teotihuacan (Birthplace of the Fifth Sun)", "cat": "LOC-02", "mode": "POINT", "lon": -98.843, "lat": 19.692, "region": "REG-07"},
+    {"code": "LOC-1011", "name_en": "Niani / Manden Heartland (Mali)", "cat": "LOC-05", "mode": "POINT", "lon": -8.380, "lat": 11.380, "region": "REG-11"},
+    {"code": "LOC-1012", "name_en": "Lena River Basin / Sakha Middle World", "cat": "LOC-07", "mode": "POINT", "lon": 129.730, "lat": 62.035, "region": "REG-12"}
+  ],
+  "narrative_families": [
+    {"code": "NAR-000001", "title_en": "Creation of the World (Cosmogony Family)", "summary_en": "Global analytical family encompassing myths of cosmic origination including Cosmic Egg hatching, primordial waters, chaos-shaping, and world-emergence.", "origin": [-3000, -1500], "attestation": [-2400, -1800], "grade": "A"},
+    {"code": "NAR-000002", "title_en": "The Great Flood (Deluge Family)", "summary_en": "Analytical family of cataclysmic flood/winter narratives where a warned survivor preserves humanity and living creatures; grouping is structural, not an assertion of single monogenesis.", "origin": [-2600, -1800], "attestation": [-1700, -1600], "grade": "A"},
+    {"code": "NAR-000003", "title_en": "Journey to the Underworld & Otherworld", "summary_en": "Narratives in which a deity, hero, visionary, or voyager enters the realm of the dead or otherworld and attempts to return, often encountering a prohibition or transformation.", "origin": [-2500, -1700], "attestation": [-1900, -1600], "grade": "A"},
+    {"code": "NAR-000004", "title_en": "Theft or Gift of Fire & Knowledge", "summary_en": "Narratives describing how humanity obtained fire, light, or foundational technology through a deity, trickster, animal helper, or culture hero.", "origin": [-2000, -800], "attestation": [-1400, -700], "grade": "A"},
+    {"code": "NAR-000005", "title_en": "Extraordinary Birth & Exposure of the Hero", "summary_en": "Narratives featuring miraculous conception/birth, abandonment or prophecy-driven exposure, rescue by fosterers or mythical creatures, and ultimate recognition.", "origin": [-2000, -700], "attestation": [-720, -612], "grade": "A"},
+    {"code": "NAR-000006", "title_en": "Cosmic Order vs. Chaos & Dragon-Slaying", "summary_en": "Narratives of deities or heroes confronting primordial serpents, chaos monsters, or treasure-guarding dragons to establish or defend cosmic and social order.", "origin": [-2500, -1200], "attestation": [-1500, -1100], "grade": "A"}
+  ],
+  "story_variants": [
+    {
+      "code": "VAR-000001", "family": "NAR-000001", "title_en": "Chinese Cosmic Egg Creation of Pangu", "local_title": "盤古開天闢地 (Pángǔ)",
+      "community": "COM-CHN-CLS", "region": "REG-05", "religion": "REL-04", "belief": "BEL-03",
+      "genres": ["GEN-01", "GEN-01.1"], "themes": ["THM-01", "THM-02", "THM-24"], "motifs": ["MOT-00004", "MOT-00014"], "characters": ["CHR-000007"],
+      "source_code": "SRC-000027", "citation": "Sanwu Liji quoted in Yiwen Leiju juan 1",
+      "completeness": "PARTIAL_TEXT", "doc_note": "Original 3rd-century CE Sanwu Liji survives via Tang-era encyclopedia excerpts.",
+      "origin_range": [-300, 220], "written_range": [220, 280], "ms_range": [600, 1000],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Heaven and earth begin fused like a hen's egg containing Pangu. After 18,000 years Pangu awakens, separates light yang (sky) from heavy yin (earth), holds them apart as he grows, and upon his death his body transforms into sun, moon, mountains, rivers, and wind."
+    },
+    {
+      "code": "VAR-000002", "family": "NAR-000001", "title_en": "Vedic Golden Embryo / Cosmic Egg (Hiranyagarbha)", "local_title": "हिरण्यगर्भ सूक्त (Rigveda 10.121)",
+      "community": "COM-IND-VED", "region": "REG-04", "religion": "REL-03", "belief": "BEL-01",
+      "genres": ["GEN-01", "GEN-06"], "themes": ["THM-01", "THM-02", "THM-03"], "motifs": ["MOT-00004"], "characters": [],
+      "source_code": "SRC-000024", "citation": "Rigveda 10.121.1–10",
+      "completeness": "COMPLETE_TEXT", "doc_note": "Orally composed c. 1500-1000 BCE with high mnemonic fidelity; earliest surviving physical manuscripts are medieval.",
+      "origin_range": [-1500, -1000], "oral_comp_range": [-1500, -1000], "written_range": [500, 1400], "ms_range": [1400, 1800],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "A golden embryo/egg (Hiranyagarbha) arises in the beginning upon the primordial waters, establishing heaven and earth as sovereign lord of creation—an early Vedic foundation later elaborated into the Brahmanda (Cosmic Egg) tradition."
+    },
+    {
+      "code": "VAR-000003", "family": "NAR-000001", "title_en": "Finnish-Karelian Waterfowl Cosmic Egg Creation", "local_title": "Ilmatar ja sotkan munat (Kalevala Runo 1)",
+      "community": "COM-FIN-KAR", "region": "REG-03", "religion": "REL-09", "belief": "BEL-06",
+      "genres": ["GEN-01", "GEN-14"], "themes": ["THM-01", "THM-02", "THM-05"], "motifs": ["MOT-00004"], "characters": [],
+      "source_code": "SRC-000022", "citation": "Kalevala Runo 1 / SKVR Oral Variants",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [-500, 1500], "written_range": [1828, 1849], "oral_range": [1828, 1849], "ms_range": [1835, 1849],
+      "grade": "A", "conf": ["HIGH", "HIGH", "MEDIUM"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "A waterfowl lays eggs upon the knee of Ilmatar (or Väinämöinen in Karelian oral variants) floating on the primordial sea; when the eggs roll and break, the lower shell forms the earth, the upper shell the sky, the yolk the sun, and the white the moon."
+    },
+    {
+      "code": "VAR-000004", "family": "NAR-000001", "title_en": "Tahitian Creation of Ta'aroa from the Cosmic Shell (Rumia)", "local_title": "Ta'aroa i roto i te pa'a",
+      "community": "COM-POL-TAH", "region": "REG-10", "religion": "REL-08", "belief": "BEL-03",
+      "genres": ["GEN-01", "GEN-13"], "themes": ["THM-01", "THM-02", "THM-03"], "motifs": ["MOT-00004"], "characters": ["CHR-000008"],
+      "source_code": "SRC-000035", "citation": "Henry (1928) Ancient Tahiti, pp. 336–340",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [500, 1800], "written_range": [1817, 1840], "oral_range": [1817, 1840], "ms_range": [1840, 1928],
+      "grade": "A", "conf": ["HIGH", "HIGH", "MEDIUM"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Ta'aroa exists alone inside an egg-like shell called Rumia floating in darkness. Breaking open the shell, he shapes its inner and outer layers into the dome of the sky and the foundation of the earth, calling forth deities and islands."
+    },
+    {
+      "code": "VAR-000005", "family": "NAR-000001", "title_en": "Dogon Cosmogony of Amma and the World Egg (Contested Ethnography)", "local_title": "Amma / Po",
+      "community": "COM-AFR-DOG", "region": "REG-11", "religion": "REL-06", "belief": "BEL-08",
+      "genres": ["GEN-01"], "themes": ["THM-01", "THM-02"], "motifs": ["MOT-00004"], "characters": [],
+      "source_code": "SRC-000040", "citation": "Griaule & Dieterlen (1948/1965); counter-audited by van Beek (1991)",
+      "completeness": "SUMMARY_ONLY", "doc_note": "Marked DISPUTED in source_confidence due to van Beek's 1991 fieldwork questioning Griaule's esoteric synthesis.",
+      "origin_range": [1400, 1945], "written_range": [1948, 1965], "oral_range": [1946, 1965], "ms_range": [1948, 1965],
+      "grade": "C", "conf": ["DISPUTED", "MEDIUM", "LOW"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "According to Marcel Griaule's 1940s–1960s recordings, creator deity Amma forms a cosmic egg containing twin placentas and ancestral beings; later field researchers (notably Walter van Beek) disputed how widely these esoteric formulations were held among Dogon communities."
+    },
+    {
+      "code": "VAR-000006", "family": "NAR-000001", "title_en": "K'iche' Maya Creation of Humanity from Maize (Popol Vuh)", "local_title": "Popol Wuj — Creation Cycle",
+      "community": "COM-MAY-KIC", "region": "REG-07", "religion": "REL-07", "belief": "BEL-02",
+      "genres": ["GEN-01", "GEN-06"], "themes": ["THM-01", "THM-04", "THM-05"], "motifs": [], "characters": [],
+      "source_code": "SRC-000030", "citation": "Ximénez MS Ayer 1515, fols. 1r–12r & 32r–34r",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [-300, 1550], "written_range": [1554, 1558], "ms_range": [1701, 1703],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Heart of Sky and Sovereign Plumed Serpent speak earth into being out of stillness and sea, then attempt to shape articulate beings—failing with mud and wood before succeeding with yellow and white maize dough."
+    },
+    {
+      "code": "VAR-000007", "family": "NAR-000001", "title_en": "Aztec Creation of the Fifth Sun at Teotihuacan (Tonatiuh)", "local_title": "Leyenda de los Soles / Teotihuacan",
+      "community": "COM-AZT-NAH", "region": "REG-07", "religion": "REL-07", "belief": "BEL-07",
+      "genres": ["GEN-01", "GEN-06"], "themes": ["THM-01", "THM-02", "THM-03", "THM-09"], "motifs": ["MOT-00010"], "characters": ["CHR-000035"],
+      "location": "LOC-1010", "source_code": "SRC-000031", "citation": "Florentine Codex Book 7, ch. 2",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [1300, 1521], "written_range": [1558, 1577], "ms_range": [1575, 1577],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "After four previous cosmic ages end in cataclysm, the gods gather in darkness at Teotihuacan. Humble Nanahuatzin leaps courageously into the sacred brazier to rise as the Fifth Sun (Tonatiuh), while hesitant Tecuciztecatl becomes the Moon."
+    },
+    {
+      "code": "VAR-000008", "family": "NAR-000001", "title_en": "Diné (Navajo) Emergence Through Four Worlds & Migration", "local_title": "Diné Bahaneʼ",
+      "community": "COM-NAM-DIN", "region": "REG-09", "religion": "REL-07", "belief": "BEL-02",
+      "genres": ["GEN-01", "GEN-13", "GEN-17"], "themes": ["THM-01", "THM-21", "THM-02"], "motifs": ["MOT-00011"], "characters": [],
+      "source_code": "SRC-000034", "citation": "Matthews (1897) Navaho Legends, pp. 63–103",
+      "completeness": "SUMMARY_ONLY", "doc_note": "Full ceremonial chants remain community-governed; high-level published ethnographic summary only.",
+      "origin_range": [1000, 1880], "written_range": [1880, 1897], "oral_range": [1880, 1897], "ms_range": [1897, 1897],
+      "grade": "B", "conf": ["HIGH", "HIGH", "MEDIUM"], "access": "PUBLIC", "sacred_flag": true,
+      "summary_en": "Ancestral beings ascend sequentially through distinct lower worlds—fleeing discord and rising floodwaters—to emerge into the Glittering World, establishing the Four Sacred Mountains and ancestral migration pathways."
+    },
+    {
+      "code": "VAR-000009", "family": "NAR-000001", "title_en": "Aboriginal Australian Dreaming Creation (Consent-Governed Entry)", "local_title": "Tjukurpa / Wangarr (Metadata-Only Reference)",
+      "community": "COM-AUS-ABG", "region": "REG-10", "religion": "REL-08", "belief": "BEL-02",
+      "genres": ["GEN-01", "GEN-13"], "themes": ["THM-01", "THM-05", "THM-22"], "motifs": [], "characters": [],
+      "source_code": "SRC-000037", "citation": "AIATSIS Restricted Heritage Catalog Reference",
+      "completeness": "SUMMARY_ONLY", "doc_note": "Restricted metadata-only record pending explicit community custodian consent; sacred text/audio excluded per Section 5.4.",
+      "origin_range": [-10000, 1900], "oral_range": [1930, 2000],
+      "grade": "B", "conf": ["HIGH", "HIGH", "LOW"], "access": "RESTRICTED_METADATA_ONLY", "consent": "PENDING", "sacred_flag": true,
+      "summary_en": "Ancestral creator beings travel across an unformed continent during the Dreaming, shaping landforms, waterholes, law, and songlines; specific ceremonial narratives remain strictly governed by Aboriginal community custodians."
+    },
+    {
+      "code": "VAR-000010", "family": "NAR-000002", "title_en": "Mesopotamian Flood of Utnapishtim (Gilgamesh XI)", "local_title": "Ša naqba īmuru — Tablet XI",
+      "community": "COM-MESO-AKK", "region": "REG-01", "religion": "REL-05", "belief": "BEL-07",
+      "genres": ["GEN-01", "GEN-02"], "themes": ["THM-06", "THM-03", "THM-08"], "motifs": ["MOT-00001", "MOT-00002", "MOT-00003"], "characters": ["CHR-000001"],
+      "location": "LOC-1001", "source_code": "SRC-000007", "citation": "British Museum K.3375, Tablet XI, lines 1–205",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [-2100, -1700], "written_range": [-1700, -1600], "ms_range": [-668, -627],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "events": [
+        {"seq": 1, "code": "EVT-03", "propp": "PROPP-09", "desc": "Ea secretly warns Utnapishtim through a reed wall of the coming deluge."},
+        {"seq": 2, "code": "EVT-07", "propp": "PROPP-15", "desc": "Utnapishtim builds a giant vessel and rides out the six-day storm."},
+        {"seq": 3, "code": "EVT-08", "propp": "PROPP-12", "desc": "Utnapishtim releases a dove, swallow, and raven to test receding waters."},
+        {"seq": 4, "code": "EVT-11", "desc": "Sacrifice offered atop Mount Nimush; gods gather around the scent."},
+        {"seq": 5, "code": "EVT-16", "propp": "PROPP-29", "desc": "Enlil grants immortality to Utnapishtim and his wife."}
+      ],
+      "summary_en": "Ea secretly warns Utnapishtim of Shuruppak that Enlil plans a universal flood. Utnapishtim builds a massive sealed boat carrying family, artisans, and living creatures, sends out dove, swallow, and raven after grounding on Mount Nimush, offers sacrifice, and receives immortality."
+    },
+    {
+      "code": "VAR-000011", "family": "NAR-000002", "title_en": "Biblical Flood Narrative of Noah (Genesis 6–9)", "local_title": "מַבּוּל / תֵּבַת נֹחַ",
+      "community": "COM-HEB-ANC", "region": "REG-01", "religion": "REL-01", "belief": "BEL-01",
+      "genres": ["GEN-06", "GEN-01"], "themes": ["THM-06", "THM-14", "THM-22"], "motifs": ["MOT-00001", "MOT-00002", "MOT-00003"], "characters": ["CHR-000002"],
+      "location": "LOC-1003", "source_code": "SRC-000011", "citation": "Genesis 6:5–9:17",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [-1200, -600], "written_range": [-700, -400], "ms_range": [-200, 100],
+      "grade": "A", "conf": ["HIGH", "HIGH", "MEDIUM"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "God instructs righteous Noah to construct an ark preserving his family and pairs of animals through a purifying deluge. After releasing a raven and dove, the ark rests on the mountains of Ararat, Noah offers sacrifice, and God establishes the rainbow covenant."
+    },
+    {
+      "code": "VAR-000012", "family": "NAR-000002", "title_en": "Iranian Cataclysm & Jamshid's Underground Enclosure (Var-e Jamkard)", "local_title": "ور جمکرد (وندیداد فرگرد ۲)",
+      "community": "COM-IRN-AVS", "region": "REG-01", "religion": "REL-02", "belief": "BEL-01",
+      "genres": ["GEN-06", "GEN-01"], "themes": ["THM-06", "THM-03", "THM-19"], "motifs": ["MOT-00001", "MOT-00002"], "characters": ["CHR-000003"],
+      "source_code": "SRC-000012", "citation": "Avesta, Vendidad Fargard 2.21–43",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [-1400, -600], "written_range": [-500, 500], "ms_range": [1323, 1650],
+      "grade": "A", "conf": ["HIGH", "HIGH", "MEDIUM"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Ahura Mazda warns King Yima (Jamshid) of catastrophic lethal winters and subsequent meltwater floods. Yima constructs a subterranean multi-tiered sanctuary (Var) preserving the finest humans, animals, seeds, and fires to repopulate the earth afterward."
+    },
+    {
+      "code": "VAR-000013", "family": "NAR-000002", "title_en": "Vedic Flood of Manu and Matsya (Shatapatha Brahmana)", "local_title": "मनु और मत्स्य (शतपथब्राह्मण १.८.१)",
+      "community": "COM-IND-VED", "region": "REG-04", "religion": "REL-03", "belief": "BEL-02",
+      "genres": ["GEN-06", "GEN-01"], "themes": ["THM-06", "THM-03", "THM-05"], "motifs": ["MOT-00001", "MOT-00002"], "characters": ["CHR-000004", "CHR-000005"],
+      "source_code": "SRC-000025", "citation": "Shatapatha Brahmana 1.8.1.1–10",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [-1200, -700], "written_range": [-800, -600], "ms_range": [1200, 1800],
+      "grade": "A", "conf": ["HIGH", "HIGH", "MEDIUM"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "A tiny fish asks Manu for protection from larger fish, grows gigantic, warns him of a coming flood, and pulls Manu's ship safely to the northern mountain; Manu's subsequent ritual offering generates Ida, renewing humanity."
+    },
+    {
+      "code": "VAR-000014", "family": "NAR-000002", "title_en": "Greek Flood of Deucalion and Pyrrha", "local_title": "Δευκαλίων καὶ Πύρρα",
+      "community": "COM-GRK-CLS", "region": "REG-03", "religion": "REL-05", "belief": "BEL-07",
+      "genres": ["GEN-01"], "themes": ["THM-06", "THM-04", "THM-24"], "motifs": ["MOT-00001", "MOT-00002"], "characters": ["CHR-000006", "CHR-000018"],
+      "location": "LOC-1005", "source_code": "SRC-000019", "citation": "Pseudo-Apollodorus Bibliotheca 1.7.2",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [-900, -500], "written_range": [-500, 150], "ms_range": [1300, 1500],
+      "grade": "B", "conf": ["HIGH", "HIGH", "MEDIUM"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Advised by Prometheus, Deucalion and Pyrrha construct a chest and float through Zeus's deluge for nine days until landing on Mount Parnassus. Casting stones ('bones of their mother') over their shoulders, they regenerate men and women."
+    },
+    {
+      "code": "VAR-000015", "family": "NAR-000002", "title_en": "Andean Great Flood of Villca Coto (Huarochirí Manuscript)", "local_title": "Huarochirí — Capítulo 3",
+      "community": "COM-AND-QUE", "region": "REG-08", "religion": "REL-07", "belief": "BEL-03",
+      "genres": ["GEN-01", "GEN-05"], "themes": ["THM-06", "THM-05"], "motifs": ["MOT-00001"], "characters": [],
+      "location": "LOC-1007", "source_code": "SRC-000032", "citation": "BNE MS 3169, Chapter 3, fols. 66v–67r",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [500, 1550], "written_range": [1598, 1608], "ms_range": [1598, 1608],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "A talking llama warns its herder that the ocean will overflow in five days. Leading his family and llama atop Mount Villca Coto, where all mountain animals gather so tightly the fox's tail dips into the sea and turns black, they survive to repopulate the Andes."
+    },
+    {
+      "code": "VAR-000016", "family": "NAR-000002", "title_en": "Ifugao Great Flood of Mount Amuyao (Philippines)", "local_title": "Ifugao Flood (Wigan & Bugan)",
+      "community": "COM-PHL-IFG", "region": "REG-06", "religion": "REL-09", "belief": "BEL-03",
+      "genres": ["GEN-01", "GEN-16"], "themes": ["THM-06", "THM-04", "THM-05"], "motifs": ["MOT-00001"], "characters": [],
+      "source_code": "SRC-000029", "citation": "Beyer (1913) Philippine Journal of Science 8(2), pp. 85–95",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [1000, 1900], "written_range": [1913, 1913], "oral_range": [1905, 1913],
+      "grade": "B", "conf": ["HIGH", "HIGH", "MEDIUM"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "When a drought strikes the Cordillera, hunters dig into the riverbed and unleash the river god's torrent, submerging the earth; sibling survivors Wigan and Bugan reach Mount Amuyao and Mount Kalawitan and later renew the Ifugao people."
+    },
+    {
+      "code": "VAR-000017", "family": "NAR-000002", "title_en": "Lost Full Text of Berossus's Babyloniaca Flood (Xisuthrus)", "local_title": "Βαβυλωνιακά (Ξίσουθρος — Lost Original)",
+      "community": "COM-MESO-AKK", "region": "REG-01", "religion": "REL-05", "belief": "BEL-07",
+      "genres": ["GEN-01", "GEN-12"], "themes": ["THM-06", "THM-17"], "motifs": ["MOT-00001", "MOT-00002", "MOT-00003"], "characters": ["CHR-000001"],
+      "source_code": "SRC-000015", "citation": "FGrHist 680 F4b (via Eusebius & Syncellus)",
+      "completeness": "LOST_NARRATIVE", "doc_note": "Original 3rd-century BCE Greek manuscript of Berossus is lost; reconstructed only from secondary ancient excerpts by Alexander Polyhistor, Eusebius, and George Syncellus.",
+      "origin_range": [-290, -278], "written_range": [-290, -278], "ms_range": [800, 1200],
+      "grade": "C", "conf": ["MEDIUM", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Babylonian priest Berossus wrote a Greek account in which Kronos (Ea) warns King Xisuthrus to bury all written knowledge at Sippar and build a vessel; Xisuthrus sends out birds three times before landing in Armenia and vanishing among the gods."
+    },
+    {
+      "code": "VAR-000018", "family": "NAR-000003", "title_en": "Sumerian Inanna's Descent to the Netherworld", "local_title": "An-gal-ta ki-gal-šè (Inanna in Kur)",
+      "community": "COM-MESO-SUM", "region": "REG-01", "religion": "REL-05", "belief": "BEL-07",
+      "genres": ["GEN-01", "GEN-13"], "themes": ["THM-07", "THM-08", "THM-03", "THM-23"], "motifs": ["MOT-00005"], "characters": ["CHR-000011"],
+      "source_code": "SRC-000009", "citation": "ETCSL c.1.4.1 (Nippur Clay Tablets, lines 1–412)",
+      "completeness": "PARTIAL_TEXT", "doc_note": "Minor breaks in ending lines reconstructed across multiple Old Babylonian Nippur tablets.",
+      "origin_range": [-2100, -1800], "written_range": [-1900, -1600], "ms_range": [-1900, -1600],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Queen of Heaven Inanna descends through seven gates of the Underworld (Kur), stripped of each royal vestment until killed by her sister Ereshkigal. Rescued by Enki's messengers bearing food and water of life, she returns only by offering a substitute (Dumuzi)."
+    },
+    {
+      "code": "VAR-000019", "family": "NAR-000003", "title_en": "Iranian Visionary Journey of Ardā Wīrāz to Heaven and Hell", "local_title": "ارداویراف‌نامه (Ardā Wīrāz Nāmag)",
+      "community": "COM-IRN-AVS", "region": "REG-01", "religion": "REL-02", "belief": "BEL-04",
+      "genres": ["GEN-06", "GEN-08"], "themes": ["THM-07", "THM-08", "THM-14"], "motifs": ["MOT-00005"], "characters": ["CHR-000012"],
+      "source_code": "SRC-000013", "citation": "MS K20, Chapters 1–101",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [250, 700], "written_range": [500, 900], "ms_range": [1397, 1550],
+      "grade": "A", "conf": ["HIGH", "HIGH", "MEDIUM"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Selected as the most righteous Zoroastrian, Ardā Wīrāz drinks a sacred narcotic potion so his soul crosses the Chinvat Bridge guided by Srosh and Adur, witnessing paradise, hamistagan, and hell before returning to his body to testify to the living."
+    },
+    {
+      "code": "VAR-000020", "family": "NAR-000003", "title_en": "Greek Descent of Orpheus for Eurydice", "local_title": "Ὀρφεὺς καὶ Εὐρυδίκη",
+      "community": "COM-GRK-CLS", "region": "REG-03", "religion": "REL-05", "belief": "BEL-07",
+      "genres": ["GEN-01", "GEN-10"], "themes": ["THM-07", "THM-12", "THM-15"], "motifs": ["MOT-00005", "MOT-00012"], "characters": ["CHR-000013"],
+      "source_code": "SRC-000019", "citation": "Apollodorus Bibliotheca 1.3.2 (cf. Virgil Georgics 4)",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [-700, -400], "written_range": [-450, 150], "ms_range": [1300, 1500],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "events": [
+        {"seq": 1, "code": "EVT-12", "desc": "Eurydice dies from a serpent bite."},
+        {"seq": 2, "code": "EVT-07", "propp": "PROPP-15", "desc": "Orpheus descends into Hades enchanting the underworld with his lyre."},
+        {"seq": 3, "code": "EVT-04", "propp": "PROPP-02", "desc": "Pluto commands Orpheus not to look back until reaching the upper world."},
+        {"seq": 4, "code": "EVT-05", "propp": "PROPP-03", "desc": "Orpheus turns to check Eurydice, violating the prohibition; she vanishes."},
+        {"seq": 5, "code": "EVT-14", "propp": "PROPP-20", "desc": "Orpheus returns to the living world alone in grief."}
+      ],
+      "summary_en": "Master musician Orpheus descends into Hades to retrieve his deceased wife Eurydice. Moved by his song, Hades grants her return on condition that Orpheus not look back before emerging; breaking the prohibition at the threshold, he loses her forever and returns alone."
+    },
+    {
+      "code": "VAR-000021", "family": "NAR-000003", "title_en": "Japanese Descent of Izanagi to Yomi & Birth of Sun Goddess Amaterasu", "local_title": "黄泉国訪問 (古事記)",
+      "community": "COM-JPN-CLS", "region": "REG-05", "religion": "REL-04", "belief": "BEL-02",
+      "genres": ["GEN-01", "GEN-06"], "themes": ["THM-07", "THM-03", "THM-22"], "motifs": ["MOT-00005", "MOT-00012", "MOT-00010"], "characters": ["CHR-000014", "CHR-000015"],
+      "location": "LOC-1008", "source_code": "SRC-000028", "citation": "Kojiki Book 1, Chapters 9–11",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [300, 710], "written_range": [711, 712], "ms_range": [1371, 1372],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Izanagi descends to Yomi to bring back Izanami, breaks the taboo not to look upon her decaying form, flees pursuing underworld spirits, seals Yomi with a boulder, and performs purification—giving birth to Sun Goddess Amaterasu from his left eye."
+    },
+    {
+      "code": "VAR-000022", "family": "NAR-000003", "title_en": "Maya Hero Twins' Descent to Xibalba (Popol Vuh)", "local_title": "Junajpu & Xbʼalanke in Xibalba",
+      "community": "COM-MAY-KIC", "region": "REG-07", "religion": "REL-07", "belief": "BEL-02",
+      "genres": ["GEN-01", "GEN-10", "GEN-11"], "themes": ["THM-07", "THM-09", "THM-24"], "motifs": ["MOT-00005", "MOT-00010"], "characters": ["CHR-000016"],
+      "location": "LOC-1006", "source_code": "SRC-000030", "citation": "Popol Vuh (Ayer MS 1515), Part III",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [-300, 1550], "written_range": [1554, 1558], "ms_range": [1701, 1703],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Hero Twins Hunahpu and Xbalanque descend into the Underworld of Xibalba, survive deadly trials (Dark House, Razor House, Jaguar House, Bat House), outwit and defeat the Lords of Death via self-sacrifice and resurrection, and ascend as the Sun and Moon."
+    },
+    {
+      "code": "VAR-000023", "family": "NAR-000003", "title_en": "Early Irish Voyage of Bran to the Otherworld (Immram Brain)", "local_title": "Immram Brain maic Febail",
+      "community": "COM-CEL-IRL", "region": "REG-03", "religion": "REL-10", "belief": "BEL-06",
+      "genres": ["GEN-04", "GEN-17", "GEN-10"], "themes": ["THM-21", "THM-08", "THM-16"], "motifs": ["MOT-00011", "MOT-00012"], "characters": [],
+      "location": "LOC-1009", "source_code": "SRC-000023", "citation": "Lebor na hUidre / RIA MS 23 E 25",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [500, 750], "written_range": [650, 800], "ms_range": [1100, 1400],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Summoned by a silver apple branch and Otherworld song, Bran sails across the sea to timeless islands of bliss. When his crew returns to Ireland, centuries have passed and the first man who violates the taboo against stepping on mortal soil turns instantly to ash."
+    },
+    {
+      "code": "VAR-000024", "family": "NAR-000004", "title_en": "Greek Theft of Fire by Prometheus", "local_title": "Προμηθεύς (Θεογονία 507–616)",
+      "community": "COM-GRK-CLS", "region": "REG-03", "religion": "REL-05", "belief": "BEL-07",
+      "genres": ["GEN-01", "GEN-11"], "themes": ["THM-18", "THM-17", "THM-14"], "motifs": ["MOT-00006"], "characters": ["CHR-000018"],
+      "source_code": "SRC-000018", "citation": "Hesiod Theogony 507–616; Works and Days 47–105",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [-900, -700], "written_range": [-730, -680], "ms_range": [100, 1200],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "When Zeus withholds fire from humanity after the sacrificial trick at Mekone, Prometheus steals fire hidden inside a hollow fennel stalk and restores it to mortals, enduring eternal torment bound to a rock while an eagle devours his regenerating liver."
+    },
+    {
+      "code": "VAR-000025", "family": "NAR-000004", "title_en": "Iranian Discovery of Fire & Sadeh Festival by King Hushang", "local_title": "پیدایش آتش و جشن سده (شاهنامه فردوسی)",
+      "community": "COM-IRN-AVS", "region": "REG-01", "religion": "REL-02", "belief": "BEL-03",
+      "genres": ["GEN-02", "GEN-16", "GEN-13"], "themes": ["THM-18", "THM-17", "THM-10"], "motifs": ["MOT-00006"], "characters": ["CHR-000019"],
+      "source_code": "SRC-000014", "citation": "Shahnameh, Reign of Hushang (Florence MS 1217 CE)",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [-1000, 950], "written_range": [977, 1010], "ms_range": [1217, 1341],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Pishdadian King Hushang hurls a stone at a monstrous dark serpent; the stone misses, strikes flint rock, and ignites sparks. Recognizing fire as divine radiance rather than stolen contraband, Hushang institutes the Sadeh festival and teaches metallurgy."
+    },
+    {
+      "code": "VAR-000026", "family": "NAR-000004", "title_en": "Vedic Bringing of Hidden Fire (Agni) by Matarisvan", "local_title": "मातरिश्वन् और अग्नि (Rigveda 3.9)",
+      "community": "COM-IND-VED", "region": "REG-04", "religion": "REL-03", "belief": "BEL-01",
+      "genres": ["GEN-06", "GEN-01"], "themes": ["THM-18", "THM-03", "THM-22"], "motifs": ["MOT-00006"], "characters": [],
+      "source_code": "SRC-000024", "citation": "Rigveda 1.60.1; 3.9.5",
+      "completeness": "COMPLETE_TEXT", "doc_note": "Orally composed in Vedic Sanskrit c. 1500-1000 BCE; preserved orally before medieval manuscript transmission.",
+      "origin_range": [-1500, -1000], "oral_comp_range": [-1500, -1000], "written_range": [500, 1400], "ms_range": [1400, 1800],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Messenger Matarisvan discovers the hidden sacred fire (Agni) concealed afar and brings him down to the Bhrigus and humanity, establishing fire as the cosmic mediator of ritual and domestic life."
+    },
+    {
+      "code": "VAR-000027", "family": "NAR-000004", "title_en": "Māori Acquisition of Fire from Mahuika by Māui", "local_title": "Ko Māui rāua ko Mahuika",
+      "community": "COM-POL-MAO", "region": "REG-10", "religion": "REL-08", "belief": "BEL-03",
+      "genres": ["GEN-01", "GEN-11", "GEN-16"], "themes": ["THM-18", "THM-17", "THM-05"], "motifs": ["MOT-00006"], "characters": ["CHR-000017"],
+      "source_code": "SRC-000036", "citation": "Te Rangikāheke MS GNZMMSS 43, pp. 42–48",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [1000, 1849], "written_range": [1849, 1854], "oral_range": [1849, 1854],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Trickster hero Māui extinguishes village fires and visits his fiery ancestress Mahuika, repeatedly tricking her out of her burning fingernails until she unleashes firestorm; escaping as a hawk, Māui preserves the final embers inside kaikomako trees for fire-ploughing."
+    },
+    {
+      "code": "VAR-000028", "family": "NAR-000004", "title_en": "Tlingit & Haida Raven Steals Daylight and Fire", "local_title": "Yéil (Raven Cycle)",
+      "community": "COM-NAM-TLG", "region": "REG-09", "religion": "REL-07", "belief": "BEL-03",
+      "genres": ["GEN-01", "GEN-11", "GEN-16"], "themes": ["THM-18", "THM-02", "THM-05"], "motifs": ["MOT-00006", "MOT-00010"], "characters": ["CHR-000020"],
+      "source_code": "SRC-000033", "citation": "Swanton (1909) BAE Bulletin 39, Tales 1 & 31",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [500, 1900], "written_range": [1904, 1909], "oral_range": [1904, 1909],
+      "grade": "A", "conf": ["HIGH", "HIGH", "MEDIUM"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Transforming into a pine needle to be reborn as the grandson of a wealthy chief hoarding sun, moon, and stars in boxes, Raven cries until handed the shining bundles, then transforms back into a bird and flies through the smokehole to release light and fire across the world."
+    },
+    {
+      "code": "VAR-000029", "family": "NAR-000004", "title_en": "|Xam San Story of How the Mantis Took Fire from the Ostrich", "local_title": "|Xam Fire Narrative (Lloyd Notebook)",
+      "community": "COM-AFR-SAN", "region": "REG-11", "religion": "REL-06", "belief": "BEL-03",
+      "genres": ["GEN-03", "GEN-11", "GEN-16"], "themes": ["THM-18", "THM-05"], "motifs": ["MOT-00006"], "characters": [],
+      "source_code": "SRC-000038", "citation": "Bleek & Lloyd Archive BC151_A2_1_046 (1874)",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [1000, 1874], "written_range": [1873, 1875], "oral_range": [1873, 1875],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "In early time, Ostrich keeps fire hidden beneath his wing to cook food alone. Trickster |Kaggen (Mantis) lures Ostrich to stretch his wings toward a fruit tree, snatches the fire, and spreads it to humanity—explaining why Ostrich no longer flies."
+    },
+    {
+      "code": "VAR-000030", "family": "NAR-000005", "title_en": "Mesopotamian Birth Legend of Sargon of Akkad", "local_title": "Šarru-kīn šarru dannu",
+      "community": "COM-MESO-AKK", "region": "REG-01", "religion": "REL-05", "belief": "BEL-07",
+      "genres": ["GEN-10", "GEN-12"], "themes": ["THM-09", "THM-10", "THM-15"], "motifs": ["MOT-00007"], "characters": ["CHR-000021"],
+      "source_code": "SRC-000010", "citation": "British Museum K.3401 / K.4470, lines 1–20",
+      "completeness": "PARTIAL_TEXT", "doc_note": "Reverse of tablet damaged; exposure and gardener-rescue opening is fully extant.",
+      "origin_range": [-2200, -720], "written_range": [-720, -612], "ms_range": [-720, -612],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Born in secret to an en-priestess, infant Sargon is placed in a reed basket sealed with bitumen and cast upon the Euphrates. Aqqi the water-drawer rescues and raises him as a gardener until goddess Ishtar loves him and elevates him to kingship."
+    },
+    {
+      "code": "VAR-000031", "family": "NAR-000005", "title_en": "Iranian Exposure of Albino Infant Zal and Rescue by Simurgh", "local_title": "داستان زال و سیمرغ (شاهنامه فردوسی)",
+      "community": "COM-IRN-AVS", "region": "REG-01", "religion": "REL-02", "belief": "BEL-03",
+      "genres": ["GEN-02", "GEN-10"], "themes": ["THM-09", "THM-13", "THM-16"], "motifs": ["MOT-00007", "MOT-00013"], "characters": ["CHR-000022"],
+      "location": "LOC-1002", "source_code": "SRC-000014", "citation": "Shahnameh, Birth of Zal (Florence MS 1217 CE)",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [-500, 950], "written_range": [977, 1010], "ms_range": [1217, 1341],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Champion Sam abandons his newborn son Zal on Mount Alborz because of the infant's pure white hair. The benevolent mythical bird Simurgh nurtures Zal in her nest; years later, repentant Sam reclaims him, and Simurgh gifts a magic feather for future distress."
+    },
+    {
+      "code": "VAR-000032", "family": "NAR-000005", "title_en": "South Asian Birth & River Exposure of Karna (Son of Sun Deity Surya)", "local_title": "कर्ण जन्म (महाभारतम्)",
+      "community": "COM-IND-VED", "region": "REG-04", "religion": "REL-03", "belief": "BEL-02",
+      "genres": ["GEN-02", "GEN-06", "GEN-10"], "themes": ["THM-09", "THM-15", "THM-20"], "motifs": ["MOT-00007", "MOT-00010"], "characters": ["CHR-000023", "CHR-000024"],
+      "source_code": "SRC-000026", "citation": "Mahabharata 3.290–294 (Vana Parva)",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [-600, 200], "written_range": [-400, 400], "ms_range": [1400, 1800],
+      "grade": "A", "conf": ["HIGH", "HIGH", "MEDIUM"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Unwed princess Kunti invokes Sun God Surya using a boon and bears Karna clad in natural golden armor and earrings. Fearing social disgrace, she sets him afloat in a waterproof basket on the Ashva river, where charioteer Adhiratha and Radha adopt him."
+    },
+    {
+      "code": "VAR-000033", "family": "NAR-000005", "title_en": "West African Epic of Sundiata Keita (Prophecy, Exile & Return)", "local_title": "Sunjata Fasa (Mandinka Griot Oral Epic)",
+      "community": "COM-AFR-MAN", "region": "REG-11", "religion": "REL-06", "belief": "BEL-03",
+      "genres": ["GEN-02", "GEN-12", "GEN-14"], "themes": ["THM-09", "THM-10", "THM-15", "THM-21"], "motifs": ["MOT-00007", "MOT-00011"], "characters": ["CHR-000025"],
+      "location": "LOC-1011", "source_code": "SRC-000039", "citation": "Oral Griot Recordings (Niane 1960 / Innes 1974)",
+      "completeness": "SUMMARY_ONLY", "doc_note": "Living oral epic with multiple griot performances; published editions under copyright so documented summary used.",
+      "origin_range": [1235, 1400], "written_range": [1960, 1974], "oral_range": [1950, 1974],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Born to the Buffalo-Woman Sogolon per prophecy, Sundiata spends his childhood unable to walk and mocked by rival queen Sassouma. Overcoming his disability with an iron staff, he endures exile before returning to defeat Sorcerer-King Soumaoro and found the Mali Empire."
+    },
+    {
+      "code": "VAR-000034", "family": "NAR-000005", "title_en": "Sakha (Yakut) Olonkho Epic of Nyurgun Bootur Across Three Worlds", "local_title": "Дьулуруйар Ньургун Боотур",
+      "community": "COM-SIB-YAK", "region": "REG-12", "religion": "REL-09", "belief": "BEL-03",
+      "genres": ["GEN-02", "GEN-14"], "themes": ["THM-02", "THM-09", "THM-11"], "motifs": ["MOT-00007", "MOT-00011", "MOT-00005"], "characters": ["CHR-000036"],
+      "location": "LOC-1012", "source_code": "SRC-000041", "citation": "Oyunsky Canonical Recording (1930s), Cantos 1–9",
+      "completeness": "SUMMARY_ONLY", "doc_note": "Monumental 36,000-line oral epic under modern translation copyright; scholarly summary entered.",
+      "origin_range": [1000, 1850], "written_range": [1929, 1947], "oral_range": [1929, 1947],
+      "grade": "A", "conf": ["HIGH", "HIGH", "MEDIUM"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Sent down from the Upper World of the Aiyy deities to defend the Middle World beneath the giant World Tree (Aal Luuk Mas), extraordinary warrior Nyurgun Bootur journeys into the dark Lower World to defeat Abaasy demons and restore cosmic equilibrium."
+    },
+    {
+      "code": "VAR-000035", "family": "NAR-000006", "title_en": "Egyptian Nightly Battle of Sun God Ra Against Chaos Serpent Apophis", "local_title": "mdꜣt jmj-dwꜣt (Amduat / Overthrowing Apep)",
+      "community": "COM-EGY-ANC", "region": "REG-02", "religion": "REL-05", "belief": "BEL-07",
+      "genres": ["GEN-01", "GEN-13"], "themes": ["THM-02", "THM-03", "THM-11"], "motifs": ["MOT-00008", "MOT-00010"], "characters": ["CHR-000026", "CHR-000027"],
+      "location": "LOC-1004", "source_code": "SRC-000016", "citation": "Papyrus BM EA10188 & Tomb KV34 (Hour 7)",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [-2000, -1500], "written_range": [-1500, -1100], "ms_range": [-312, -305],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Every night the solar barque of Sun God Ra voyages through the twelve hours of the underworld Duat. At the seventh hour, the colossal chaos serpent Apophis attempts to halt the sun and unravel Ma'at (cosmic order), until Set and Isis bind and spear him so dawn breaks again."
+    },
+    {
+      "code": "VAR-000036", "family": "NAR-000006", "title_en": "Mesopotamian Enuma Elish: Marduk Slays Tiamat and Shapes the Cosmos", "local_title": "Enūma Eliš (Tablets IV–V)",
+      "community": "COM-MESO-AKK", "region": "REG-01", "religion": "REL-05", "belief": "BEL-07",
+      "genres": ["GEN-01", "GEN-02", "GEN-13"], "themes": ["THM-01", "THM-11", "THM-10"], "motifs": ["MOT-00008", "MOT-00014"], "characters": ["CHR-000009", "CHR-000010"],
+      "source_code": "SRC-000008", "citation": "Enuma Elish Tablets IV–V (BM K.5419c)",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [-1500, -1100], "written_range": [-1200, -1100], "ms_range": [-700, -500],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Chosen champion of the younger gods, storm-god Marduk traps primordial saltwater dragon Tiamat in a wind-net, slays her with an arrow, splits her body like a dried fish to form heaven and earth, and establishes cosmic order centered in Babylon."
+    },
+    {
+      "code": "VAR-000037", "family": "NAR-000006", "title_en": "Iranian Thraetaona / Fereydun Defeats Azhi Dahaka (Zahhak)", "local_title": "فریدون و ضحاک / Θraētaona & Aži Dahāka",
+      "community": "COM-IRN-AVS", "region": "REG-01", "religion": "REL-02", "belief": "BEL-03",
+      "genres": ["GEN-01", "GEN-02"], "themes": ["THM-11", "THM-10", "THM-14"], "motifs": ["MOT-00008"], "characters": ["CHR-000028", "CHR-000029"],
+      "location": "LOC-1002", "source_code": "SRC-000012", "citation": "Avesta Yasht 19.36–37 & Shahnameh Reign of Zahhak",
+      "completeness": "COMPLETE_TEXT", "doc_note": "Avestan Yasht 19 composed orally c. 1200-600 BCE prior to Sassanian Avestan script codification and 1010 CE Shahnameh redaction.",
+      "origin_range": [-1500, -800], "oral_comp_range": [-1200, -600], "written_range": [400, 1010], "ms_range": [1217, 1650],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Armed with the ox-headed mace and aided by Kaveh's popular uprising (in Shahnameh), hero Fereydun (Avestan Thraetaona) overthrows the three-headed serpent tyrant Azhi Dahaka / Zahhak and chains him inside Mount Damavand until the end of time."
+    },
+    {
+      "code": "VAR-000038", "family": "NAR-000006", "title_en": "Vedic Storm God Indra Slays Dragon Vritra to Free the Waters", "local_title": "इन्द्र और वृत्र (Rigveda 1.32)",
+      "community": "COM-IND-VED", "region": "REG-04", "religion": "REL-03", "belief": "BEL-01",
+      "genres": ["GEN-01", "GEN-06"], "themes": ["THM-11", "THM-02", "THM-05"], "motifs": ["MOT-00008"], "characters": ["CHR-000030", "CHR-000031"],
+      "source_code": "SRC-000024", "citation": "Rigveda 1.32.1–15",
+      "completeness": "COMPLETE_TEXT", "doc_note": "Orally composed c. 1500-1000 BCE; written attestation occurred centuries later.",
+      "origin_range": [-1800, -1200], "oral_comp_range": [-1500, -1000], "written_range": [500, 1400], "ms_range": [1400, 1800],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Invigorated by Soma and wielding the thunderbolt Vajra crafted by Tvashtr, storm-god Indra shatters the enclosing serpent-dragon Vritra who coils around the mountains hoarding cosmic waters, releasing the rivers and sun to sustain life."
+    },
+    {
+      "code": "VAR-000039", "family": "NAR-000006", "title_en": "Norse Sigurd Slays Treasure-Guarding Dragon Fafnir", "local_title": "Fáfnismál / Vǫlsunga saga",
+      "community": "COM-NRS-OLD", "region": "REG-03", "religion": "REL-05", "belief": "BEL-07",
+      "genres": ["GEN-02", "GEN-10"], "themes": ["THM-09", "THM-14", "THM-16"], "motifs": ["MOT-00008", "MOT-00009"], "characters": ["CHR-000032", "CHR-000033"],
+      "source_code": "SRC-000020", "citation": "Codex Regius (Fáfnismál) & Völsunga Saga ch. 18–20",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [500, 1000], "written_range": [1200, 1270], "ms_range": [1270, 1400],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Greed transforms dwarf-brother Fafnir into a venomous dragon brooding over cursed gold on Gnitaheath. Hero Sigurd digs a pit, pierces Fafnir's belly with reforged sword Gram, tastes the dragon's heart-blood, understands the speech of birds, and exposes Regin's treachery."
+    },
+    {
+      "code": "VAR-000040", "family": "NAR-000006", "title_en": "Old English Beowulf Confronts the Hoard-Guarding Dragon", "local_title": "Beowulf (lines 2200–3182)",
+      "community": "COM-ANG-SAX", "region": "REG-03", "religion": "REL-10", "belief": "BEL-06",
+      "genres": ["GEN-02", "GEN-10"], "themes": ["THM-09", "THM-10", "THM-07"], "motifs": ["MOT-00008", "MOT-00009"], "characters": ["CHR-000034"],
+      "source_code": "SRC-000021", "citation": "British Library Cotton MS Vitellius A XV, lines 2200–3182",
+      "completeness": "COMPLETE_TEXT", "doc_note": null,
+      "origin_range": [700, 1000], "written_range": [975, 1025], "ms_range": [975, 1025],
+      "grade": "A", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "When a runaway steals a golden cup from an ancient barrow hoard, the guardian dragon burns Geatland. Aged King Beowulf fights the fire-breathing beast alongside loyal Wiglaf, slaying the dragon at the cost of his own mortal wound."
+    },
+    {
+      "code": "VAR-000041", "family": "NAR-000006", "title_en": "Reconstructed Proto-Indo-European *Trito Serpent-Slaying Myth (Scholarly Reconstruction)", "local_title": "*h₁egʷʰim gʷʰen- (Watkins Reconstruction)",
+      "community": "COM-PIE-REC", "region": "REG-03", "religion": "REL-05", "belief": "BEL-07",
+      "genres": ["GEN-01"], "themes": ["THM-11", "THM-09"], "motifs": ["MOT-00008"], "characters": [],
+      "source_code": "SRC-000042", "citation": "Watkins (1995) How to Kill a Dragon, pp. 297–463",
+      "completeness": "RECONSTRUCTED", "doc_note": "EXPLICIT SCHOLARLY RECONSTRUCTION: No primary Proto-Indo-European text exists; reconstructed comparatively from Vedic, Avestan, Hittite, Greek, and Germanic formulas.",
+      "origin_range": [-4000, -2500], "written_range": null, "ms_range": null,
+      "grade": "B", "conf": ["MEDIUM", "MEDIUM", "LOW"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "Comparative philologists reconstruct an ancestral Proto-Indo-European formula ('hero slew the serpent') underlying Vedic Indra/Trita, Avestan Thraetaona, Hittite Illuyanka, and Greek Heracles/Zeus traditions; explicitly flagged as a scholarly reconstruction rather than an attested primary text."
+    },
+    {
+      "code": "VAR-000042", "family": "NAR-000006", "title_en": "Old English Allusion to Sigemund Slaying the Hoard-Dragon (Referenced inside Beowulf)", "local_title": "Sigemund (Beowulf lines 875–897)",
+      "community": "COM-ANG-SAX", "region": "REG-03", "religion": "REL-10", "belief": "BEL-06",
+      "genres": ["GEN-02", "GEN-10"], "themes": ["THM-09", "THM-11"], "motifs": ["MOT-00008", "MOT-00009"], "characters": [],
+      "source_code": "SRC-000021", "citation": "Beowulf (Cotton MS Vitellius A XV), lines 875–897",
+      "completeness": "REFERENCED", "doc_note": "Full independent Old English lay of Sigemund does not survive; narrative is only referenced in a bardic digression inside Beowulf.",
+      "origin_range": [500, 900], "written_range": [975, 1025], "ms_range": [975, 1025],
+      "grade": "B", "conf": ["HIGH", "HIGH", "HIGH"], "access": "PUBLIC", "sacred_flag": false,
+      "summary_en": "A royal scop inside Beowulf briefly summarizes the earlier Germanic legend of Sigemund, who single-handedly pierced a treasure-guarding dragon beneath gray stone and carried off its hoard in his boat—demonstrating a strictly REFERENCED narrative witness."
+    }
+  ],
+  "variant_divergences": [
+    {
+      "variant_a": "VAR-000010", "variant_b": "VAR-000011", "axis": "DIV-06",
+      "summary_en": "Polytheistic conflict vs. monotheistic moral covenant in Flood causation.",
+      "a_detail": "Babylonian divine assembly quarrels; Enlil sends flood over human noise while Ea secretly warns Utnapishtim.",
+      "b_detail": "One God sends the flood over human violence/corruption and makes a permanent rainbow covenant."
+    },
+    {
+      "variant_a": "VAR-000010", "variant_b": "VAR-000012", "axis": "DIV-02",
+      "summary_en": "Flood ship survival vs. subterranean frost sanctuary (Var-e Jamkard).",
+      "a_detail": "Utnapishtim builds a floating vessel to ride rising stormwaters.",
+      "b_detail": "Jamshid builds an underground three-story enclosure protecting life from apocalyptic winter and meltwater."
+    },
+    {
+      "variant_a": "VAR-000024", "variant_b": "VAR-000025", "axis": "DIV-04",
+      "summary_en": "Defiant theft punished by Zeus vs. providential discovery celebrated in Sadeh festival.",
+      "a_detail": "Prometheus steals forbidden fire in defiance of Zeus and suffers severe punishment.",
+      "b_detail": "King Hushang accidentally sparks fire while battling a monster and honours it with gratitude as divine glory."
+    },
+    {
+      "variant_a": "VAR-000018", "variant_b": "VAR-000020", "axis": "DIV-05",
+      "summary_en": "Female sovereign goddess descending in power vs. male mortal descending for passive spouse.",
+      "a_detail": "Inanna initiates the descent herself as sovereign deity and negotiates her release via substitute.",
+      "b_detail": "Orpheus descends to rescue Eurydice; her fate hinges solely on his obedience to the no-look-back taboo."
+    },
+    {
+      "variant_a": "VAR-000037", "variant_b": "VAR-000038", "axis": "DIV-03",
+      "summary_en": "Binding the serpent alive until eschaton vs. immediate slaying to release waters.",
+      "a_detail": "Fereydun does not kill Zahhak immediately (lest vermin engulf the world) but chains him inside Mount Damavand.",
+      "b_detail": "Indra shatters Vritra outright with his Vajra, immediately freeing the captive rivers."
+    }
+  ],
+  "hypotheses": [
+    {
+      "code": "CON-000001", "source_variant": "VAR-000010", "target_variant": "VAR-000011",
+      "rel_type": "CULTURAL_BORROWING", "origin_model": "CULTURAL_TRANSMISSION",
+      "statement": "Mesopotamian flood traditions (Gilgamesh/Atrahasis) exerted literary/oral influence on the Biblical Genesis Flood narrative via Levantine-Babylonian cultural contact.",
+      "supporting": "Shared multi-motif sequence: divine warning, pitch-sealed vessel, bird scouting (raven & dove), mountain grounding, and sacrifice with pleasing aroma.",
+      "contradicting": "Substantial theological transformation (monotheistic moral cause, covenant rainbow, different dimensions and durations); some scholars propose shared West Semitic oral heritage rather than direct textual copying.",
+      "confidence": "HIGH", "similarity_only": false
+    },
+    {
+      "code": "CON-000002", "source_variant": "VAR-000010", "target_variant": "VAR-000013",
+      "rel_type": "DISPUTED_RELATIONSHIP", "origin_model": "UNDETERMINED",
+      "statement": "Debated historical connection between Mesopotamian deluge accounts and Vedic Manu–Matsya flood narrative.",
+      "supporting": "Broad structural motif of divine warning, boat building, and mountain landing; documented Bronze Age maritime trade between Mesopotamia and Indus Valley.",
+      "contradicting": "Absence of bird-sending sequence, unique growing fish savior (Matsya), distinct post-flood sacrificial creation of Ida, and high plausibility of independent riverine flood ecology.",
+      "confidence": "DISPUTED", "similarity_only": true
+    },
+    {
+      "code": "CON-000003", "source_variant": "VAR-000037", "target_variant": "VAR-000038",
+      "rel_type": "POSSIBLE_COMMON_ANCESTRY", "origin_model": "SHARED_ANCESTRY",
+      "statement": "Shared Proto-Indo-Iranian linguistic and mythic ancestry connecting Avestan Thraetaona vs. Azhi Dahaka and Vedic Trita/Indra vs. Vritra/Ahi.",
+      "supporting": "Direct linguistic cognates: Avestan Aži = Sanskrit Ahi ('serpent/dragon'); Avestan Θraētaona mirrors Vedic Trita Āptya; shared poetic dragon-slaying syntax.",
+      "contradicting": "Historical political re-interpretation in Iran (Zahhak becomes human-tyrant usurper in Shahnameh) vs. naturalistic weather-water release focus in Rigveda 1.32.",
+      "confidence": "HIGH", "similarity_only": false
+    },
+    {
+      "code": "CON-000004", "source_variant": "VAR-000020", "target_variant": "VAR-000021",
+      "rel_type": "INDEPENDENT_PARALLEL", "origin_model": "INDEPENDENT_EMERGENCE",
+      "statement": "Striking structural parallel between Greek Orpheus–Eurydice and Japanese Izanagi–Izanami underworld no-look-back taboo.",
+      "supporting": "Both depict a grieving husband descending to the underworld for a dead wife and losing her by breaking a visual prohibition.",
+      "contradicting": "No credible historical channel linking Archaic Greece and pre-712 CE Japan; classic example warning against inferring historical diffusion solely from motif similarity (cf. Berezkin I71 Eurasian/Circum-Pacific debate).",
+      "confidence": "MEDIUM", "similarity_only": true
+    },
+    {
+      "code": "CON-000005", "source_variant": "VAR-000001", "target_variant": "VAR-000004",
+      "rel_type": "INDEPENDENT_PARALLEL", "origin_model": "INDEPENDENT_EMERGENCE",
+      "statement": "Parallel Cosmic Egg cosmogonies in Classical China (Pangu) and Polynesia (Tahitian Ta'aroa in Rumia).",
+      "supporting": "Both describe a creator emerging from an egg/shell in primordial darkness and splitting shell layers into sky and earth.",
+      "contradicting": "Vast chronological/cultural separation; while Austronesian deep-time maritime ancestry is occasionally speculated, independent universal metaphor of egg-as-birth suffices without direct proof of transmission.",
+      "confidence": "LOW", "similarity_only": true
+    },
+    {
+      "code": "CON-000006", "source_variant": "VAR-000039", "target_variant": "VAR-000040",
+      "rel_type": "POSSIBLE_COMMON_ANCESTRY", "origin_model": "SHARED_ANCESTRY",
+      "statement": "Shared Germanic heroic dragon-hoard tradition linking Old Norse Sigurd–Fafnir and Old English Beowulf (which itself alludes directly to Sigemund slaying a dragon).",
+      "supporting": "Beowulf lines 875–897 explicitly reference the Völsung dragon-slayer Sigemund; both share Germanic alliterative meter, barrow gold-hoard curse, and lethal dragon venom.",
+      "contradicting": "Distinct ethical framing: Sigurd is a young hero claiming treasure whereas Beowulf is an elderly Christianized king sacrificing himself for his people.",
+      "confidence": "HIGH", "similarity_only": false
+    },
+    {
+      "code": "CON-000007", "source_variant": "VAR-000030", "target_variant": "VAR-000032",
+      "rel_type": "SIMILAR_STRUCTURE", "origin_model": "UNDETERMINED",
+      "statement": "Structural parallel of water-exposed infant hero in sealed basket (Mesopotamian Sargon vs. South Asian Karna).",
+      "supporting": "Both share unwed/priestly mother, waterproof river basket, adoption by working-class foster parent, and royal/warrior destiny (Thompson L111.2 / S331).",
+      "contradicting": "No direct textual proof of transmission between Neo-Assyrian Sargon tablets and Mahabharata; motif is widespread across Eurasia (Moses, Romulus, Perseus) and may reflect independent folklore typology.",
+      "confidence": "LOW", "similarity_only": true
+    }
+  ],
+  "research_gaps": [
+    {"region": "REG-06", "category": "MISSING_ORAL_RECORDS", "severity": "HIGH", "desc": "Mainland Southeast Asian indigenous minority oral cosmogonies (Karen, Hmong, Mon) not yet extracted into Pilot."},
+    {"region": "REG-08", "category": "MISSING_ORAL_RECORDS", "severity": "CRITICAL", "desc": "Amazonian and Southern Cone (Mapuche, Yanomami, Tupi-Guaraní) fire and underworld narratives require Wave-1 curation via AILLA."},
+    {"region": "REG-10", "category": "COPYRIGHT_BLOCKED", "severity": "HIGH", "desc": "Aboriginal Australian Dreaming full texts require formal community consent via AIATSIS before any text expansion beyond metadata."},
+    {"region": "REG-11", "category": "UNEXAMINED_ARCHIVE", "severity": "CRITICAL", "desc": "Central and East African Bantu/Nilotic flood and dragon/serpent narratives (Mwindo, Baganda, Luo) awaiting Wave-1 source extraction."},
+    {"region": "REG-12", "category": "LANGUAGE_TRANSLATION_NEEDED", "severity": "HIGH", "desc": "Sámi, Chukchi, and Evenki primary oral texts require Russian/Nordic-to-English scholarly verification."}
+  ]
+}

@@ -1,0 +1,476 @@
+{
+  "kpis": {
+    "cultures_identified": 27,
+    "sources_catalogued": 42,
+    "narratives_collected": 6,
+    "variants_documented": 42,
+    "motifs_indexed": 14,
+    "languages_covered": 27,
+    "primary_sources": 24,
+    "open_research_gaps": 5,
+    "verified_records": 42
+  },
+  "regional_matrix": [
+    {
+      "region_code": "REG-01",
+      "name_en": "Middle East & West Asia",
+      "communities": 4,
+      "variants": 11,
+      "sources": 9,
+      "oral_sources": 0,
+      "open_gaps": 0
+    },
+    {
+      "region_code": "REG-02",
+      "name_en": "North & East Africa",
+      "communities": 1,
+      "variants": 1,
+      "sources": 2,
+      "oral_sources": 0,
+      "open_gaps": 0
+    },
+    {
+      "region_code": "REG-03",
+      "name_en": "Europe",
+      "communities": 6,
+      "variants": 9,
+      "sources": 6,
+      "oral_sources": 0,
+      "open_gaps": 0
+    },
+    {
+      "region_code": "REG-04",
+      "name_en": "South Asia",
+      "communities": 1,
+      "variants": 5,
+      "sources": 3,
+      "oral_sources": 0,
+      "open_gaps": 0
+    },
+    {
+      "region_code": "REG-05",
+      "name_en": "East Asia",
+      "communities": 2,
+      "variants": 2,
+      "sources": 2,
+      "oral_sources": 0,
+      "open_gaps": 0
+    },
+    {
+      "region_code": "REG-06",
+      "name_en": "Southeast Asia",
+      "communities": 1,
+      "variants": 1,
+      "sources": 1,
+      "oral_sources": 1,
+      "open_gaps": 1
+    },
+    {
+      "region_code": "REG-07",
+      "name_en": "Central America & Mexico (Mesoamerica)",
+      "communities": 2,
+      "variants": 3,
+      "sources": 2,
+      "oral_sources": 0,
+      "open_gaps": 0
+    },
+    {
+      "region_code": "REG-08",
+      "name_en": "South America",
+      "communities": 1,
+      "variants": 1,
+      "sources": 1,
+      "oral_sources": 0,
+      "open_gaps": 1
+    },
+    {
+      "region_code": "REG-09",
+      "name_en": "North America",
+      "communities": 2,
+      "variants": 2,
+      "sources": 2,
+      "oral_sources": 2,
+      "open_gaps": 0
+    },
+    {
+      "region_code": "REG-10",
+      "name_en": "Oceania",
+      "communities": 3,
+      "variants": 3,
+      "sources": 3,
+      "oral_sources": 2,
+      "open_gaps": 1
+    },
+    {
+      "region_code": "REG-11",
+      "name_en": "Sub-Saharan Africa",
+      "communities": 3,
+      "variants": 3,
+      "sources": 3,
+      "oral_sources": 2,
+      "open_gaps": 1
+    },
+    {
+      "region_code": "REG-12",
+      "name_en": "North Asia & Circumpolar Arctic",
+      "communities": 1,
+      "variants": 1,
+      "sources": 1,
+      "oral_sources": 1,
+      "open_gaps": 1
+    }
+  ],
+  "queries": {
+    "Q1_Great_Flood_Narratives": {
+      "count": 8,
+      "rows": [
+        {
+          "code": "VAR-000010",
+          "title_en": "Mesopotamian Flood of Utnapishtim (Gilgamesh XI)",
+          "community": "Babylonian / Akkadian",
+          "region_code": "REG-01",
+          "completeness": "COMPLETE_TEXT",
+          "evidence_grade": "A"
+        },
+        {
+          "code": "VAR-000011",
+          "title_en": "Biblical Flood Narrative of Noah (Genesis 6–9)",
+          "community": "Ancient Israelite / Jewish",
+          "region_code": "REG-01",
+          "completeness": "COMPLETE_TEXT",
+          "evidence_grade": "A"
+        },
+        {
+          "code": "VAR-000012",
+          "title_en": "Iranian Cataclysm & Jamshid's Underground Enclosure (Var-e Jamkard)",
+          "community": "Ancient & Classical Iranian (Avestan/Persian)",
+          "region_code": "REG-01",
+          "completeness": "COMPLETE_TEXT",
+          "evidence_grade": "A"
+        },
+        {
+          "code": "VAR-000017",
+          "title_en": "Lost Full Text of Berossus's Babyloniaca Flood (Xisuthrus)",
+          "community": "Babylonian / Akkadian",
+          "region_code": "REG-01",
+          "completeness": "LOST_NARRATIVE",
+          "evidence_grade": "C"
+        },
+        {
+          "code": "VAR-000014",
+          "title_en": "Greek Flood of Deucalion and Pyrrha",
+          "community": "Ancient Greek",
+          "region_code": "REG-03",
+          "completeness": "COMPLETE_TEXT",
+          "evidence_grade": "B"
+        },
+        {
+          "code": "VAR-000013",
+          "title_en": "Vedic Flood of Manu and Matsya (Shatapatha Brahmana)",
+          "community": "Vedic / Hindu Sanskritic",
+          "region_code": "REG-04",
+          "completeness": "COMPLETE_TEXT",
+          "evidence_grade": "A"
+        },
+        {
+          "code": "VAR-000016",
+          "title_en": "Ifugao Great Flood of Mount Amuyao (Philippines)",
+          "community": "Ifugao (Cordillera)",
+          "region_code": "REG-06",
+          "completeness": "COMPLETE_TEXT",
+          "evidence_grade": "B"
+        },
+        {
+          "code": "VAR-000015",
+          "title_en": "Andean Great Flood of Villca Coto (Huarochirí Manuscript)",
+          "community": "Andean Quechua (Huarochirí / Inca)",
+          "region_code": "REG-08",
+          "completeness": "COMPLETE_TEXT",
+          "evidence_grade": "A"
+        }
+      ]
+    },
+    "Q2_Cosmic_Egg_Cultures": {
+      "count": 5,
+      "rows": [
+        {
+          "culture": "Classical Chinese",
+          "region": "East Asia",
+          "code": "VAR-000001",
+          "title_en": "Chinese Cosmic Egg Creation of Pangu",
+          "source_conf": "HIGH"
+        },
+        {
+          "culture": "Finnish & Karelian",
+          "region": "Europe",
+          "code": "VAR-000003",
+          "title_en": "Finnish-Karelian Waterfowl Cosmic Egg Creation",
+          "source_conf": "HIGH"
+        },
+        {
+          "culture": "Tahitian (Society Islands)",
+          "region": "Oceania",
+          "code": "VAR-000004",
+          "title_en": "Tahitian Creation of Ta'aroa from the Cosmic Shell (Rumia)",
+          "source_conf": "HIGH"
+        },
+        {
+          "culture": "Vedic / Hindu Sanskritic",
+          "region": "South Asia",
+          "code": "VAR-000002",
+          "title_en": "Vedic Golden Embryo / Cosmic Egg (Hiranyagarbha)",
+          "source_conf": "HIGH"
+        },
+        {
+          "culture": "Dogon",
+          "region": "Sub-Saharan Africa",
+          "code": "VAR-000005",
+          "title_en": "Dogon Cosmogony of Amma and the World Egg (Contested Ethnography)",
+          "source_conf": "DISPUTED"
+        }
+      ]
+    },
+    "Q3_Underworld_Return_Narratives": {
+      "count": 6,
+      "rows": [
+        {
+          "code": "VAR-000018",
+          "title_en": "Sumerian Inanna's Descent to the Netherworld",
+          "community": "Sumerian",
+          "region": "Middle East & West Asia",
+          "completeness": "PARTIAL_TEXT"
+        },
+        {
+          "code": "VAR-000019",
+          "title_en": "Iranian Visionary Journey of Ardā Wīrāz to Heaven and Hell",
+          "community": "Ancient & Classical Iranian (Avestan/Persian)",
+          "region": "Middle East & West Asia",
+          "completeness": "COMPLETE_TEXT"
+        },
+        {
+          "code": "VAR-000020",
+          "title_en": "Greek Descent of Orpheus for Eurydice",
+          "community": "Ancient Greek",
+          "region": "Europe",
+          "completeness": "COMPLETE_TEXT"
+        },
+        {
+          "code": "VAR-000021",
+          "title_en": "Japanese Descent of Izanagi to Yomi & Birth of Sun Goddess Amaterasu",
+          "community": "Classical Japanese",
+          "region": "East Asia",
+          "completeness": "COMPLETE_TEXT"
+        },
+        {
+          "code": "VAR-000022",
+          "title_en": "Maya Hero Twins' Descent to Xibalba (Popol Vuh)",
+          "community": "K'iche' Maya",
+          "region": "Central America & Mexico (Mesoamerica)",
+          "completeness": "COMPLETE_TEXT"
+        },
+        {
+          "code": "VAR-000034",
+          "title_en": "Sakha (Yakut) Olonkho Epic of Nyurgun Bootur Across Three Worlds",
+          "community": "Sakha (Yakut)",
+          "region": "North Asia & Circumpolar Arctic",
+          "completeness": "SUMMARY_ONLY"
+        }
+      ]
+    },
+    "Q4_Treasure_Guarding_Dragon": {
+      "count": 3,
+      "rows": [
+        {
+          "code": "VAR-000039",
+          "title_en": "Norse Sigurd Slays Treasure-Guarding Dragon Fafnir",
+          "community": "Old Norse / Icelandic",
+          "written_lo": 1200,
+          "written_hi": 1270,
+          "evidence_grade": "A"
+        },
+        {
+          "code": "VAR-000040",
+          "title_en": "Old English Beowulf Confronts the Hoard-Guarding Dragon",
+          "community": "Anglo-Saxon / Old English",
+          "written_lo": 975,
+          "written_hi": 1025,
+          "evidence_grade": "A"
+        },
+        {
+          "code": "VAR-000042",
+          "title_en": "Old English Allusion to Sigemund Slaying the Hoard-Dragon (Referenced inside Beowulf)",
+          "community": "Anglo-Saxon / Old English",
+          "written_lo": 975,
+          "written_hi": 1025,
+          "evidence_grade": "B"
+        }
+      ]
+    },
+    "Q5_Sun_Deity_Narratives": {
+      "count": 6,
+      "rows": [
+        {
+          "code": "VAR-000007",
+          "title_en": "Aztec Creation of the Fifth Sun at Teotihuacan (Tonatiuh)",
+          "community": "Nahua / Mexica (Aztec)",
+          "region": "Central America & Mexico (Mesoamerica)"
+        },
+        {
+          "code": "VAR-000022",
+          "title_en": "Maya Hero Twins' Descent to Xibalba (Popol Vuh)",
+          "community": "K'iche' Maya",
+          "region": "Central America & Mexico (Mesoamerica)"
+        },
+        {
+          "code": "VAR-000021",
+          "title_en": "Japanese Descent of Izanagi to Yomi & Birth of Sun Goddess Amaterasu",
+          "community": "Classical Japanese",
+          "region": "East Asia"
+        },
+        {
+          "code": "VAR-000035",
+          "title_en": "Egyptian Nightly Battle of Sun God Ra Against Chaos Serpent Apophis",
+          "community": "Ancient Egyptian",
+          "region": "North & East Africa"
+        },
+        {
+          "code": "VAR-000028",
+          "title_en": "Tlingit & Haida Raven Steals Daylight and Fire",
+          "community": "Tlingit & Haida",
+          "region": "North America"
+        },
+        {
+          "code": "VAR-000032",
+          "title_en": "South Asian Birth & River Exposure of Karna (Son of Sun Deity Surya)",
+          "community": "Vedic / Hindu Sanskritic",
+          "region": "South Asia"
+        }
+      ]
+    },
+    "Q6_Migration_and_Otherworld": {
+      "count": 4,
+      "rows": [
+        {
+          "code": "VAR-000023",
+          "title_en": "Early Irish Voyage of Bran to the Otherworld (Immram Brain)",
+          "community": "Early Irish Gaelic",
+          "region": "Europe"
+        },
+        {
+          "code": "VAR-000008",
+          "title_en": "Diné (Navajo) Emergence Through Four Worlds & Migration",
+          "community": "Diné (Navajo)",
+          "region": "North America"
+        },
+        {
+          "code": "VAR-000034",
+          "title_en": "Sakha (Yakut) Olonkho Epic of Nyurgun Bootur Across Three Worlds",
+          "community": "Sakha (Yakut)",
+          "region": "North Asia & Circumpolar Arctic"
+        },
+        {
+          "code": "VAR-000033",
+          "title_en": "West African Epic of Sundiata Keita (Prophecy, Exile & Return)",
+          "community": "Mandinka (Mande Griot Tradition)",
+          "region": "Sub-Saharan Africa"
+        }
+      ]
+    },
+    "Q7_Iran_India_Greece_Mesopotamia_Parallels": {
+      "count": 5,
+      "rows": [
+        {
+          "family_code": "NAR-000002",
+          "narrative_family": "The Great Flood (Deluge Family)",
+          "variant_count": 5,
+          "variants": "Babylonian / Akkadian [VAR-000010] | Ancient & Classical Iranian (Avestan/Persian) [VAR-000012] | Vedic / Hindu Sanskritic [VAR-000013] | Ancient Greek [VAR-000014] | Babylonian / Akkadian [VAR-000017]"
+        },
+        {
+          "family_code": "NAR-000003",
+          "narrative_family": "Journey to the Underworld & Otherworld",
+          "variant_count": 3,
+          "variants": "Sumerian [VAR-000018] | Ancient & Classical Iranian (Avestan/Persian) [VAR-000019] | Ancient Greek [VAR-000020]"
+        },
+        {
+          "family_code": "NAR-000004",
+          "narrative_family": "Theft or Gift of Fire & Knowledge",
+          "variant_count": 3,
+          "variants": "Ancient Greek [VAR-000024] | Ancient & Classical Iranian (Avestan/Persian) [VAR-000025] | Vedic / Hindu Sanskritic [VAR-000026]"
+        },
+        {
+          "family_code": "NAR-000005",
+          "narrative_family": "Extraordinary Birth & Exposure of the Hero",
+          "variant_count": 3,
+          "variants": "Babylonian / Akkadian [VAR-000030] | Ancient & Classical Iranian (Avestan/Persian) [VAR-000031] | Vedic / Hindu Sanskritic [VAR-000032]"
+        },
+        {
+          "family_code": "NAR-000006",
+          "narrative_family": "Cosmic Order vs. Chaos & Dragon-Slaying",
+          "variant_count": 3,
+          "variants": "Babylonian / Akkadian [VAR-000036] | Ancient & Classical Iranian (Avestan/Persian) [VAR-000037] | Vedic / Hindu Sanskritic [VAR-000038]"
+        }
+      ]
+    },
+    "Q8_Earliest_Written_2nd_Millennium_BCE": {
+      "count": 4,
+      "rows": [
+        {
+          "code": "VAR-000018",
+          "title_en": "Sumerian Inanna's Descent to the Netherworld",
+          "community": "Sumerian",
+          "origin_lo": -2100,
+          "origin_hi": -1800,
+          "written_lo": -1900,
+          "written_hi": -1600
+        },
+        {
+          "code": "VAR-000010",
+          "title_en": "Mesopotamian Flood of Utnapishtim (Gilgamesh XI)",
+          "community": "Babylonian / Akkadian",
+          "origin_lo": -2100,
+          "origin_hi": -1700,
+          "written_lo": -1700,
+          "written_hi": -1600
+        },
+        {
+          "code": "VAR-000035",
+          "title_en": "Egyptian Nightly Battle of Sun God Ra Against Chaos Serpent Apophis",
+          "community": "Ancient Egyptian",
+          "origin_lo": -2000,
+          "origin_hi": -1500,
+          "written_lo": -1500,
+          "written_hi": -1100
+        },
+        {
+          "code": "VAR-000036",
+          "title_en": "Mesopotamian Enuma Elish: Marduk Slays Tiamat and Shapes the Cosmos",
+          "community": "Babylonian / Akkadian",
+          "origin_lo": -1500,
+          "origin_hi": -1100,
+          "written_lo": -1200,
+          "written_hi": -1100
+        }
+      ]
+    }
+  },
+  "guardrail_tests": {
+    "reject_unmarked_reconstruction": "PASSED (Rejected by DB CHECK constraint)",
+    "reject_unverified_ai_publish": "PASSED (Blocked by Governance Trigger)",
+    "reject_unsourced_publish_principle_1": "PASSED (Blocked by Principle #1 Trigger)"
+  },
+  "qa_checks": {
+    "all_12_regions_have_variants": true,
+    "all_10_religious_branches_covered": true,
+    "text_completeness_states_tested": [
+      "COMPLETE_TEXT",
+      "LOST_NARRATIVE",
+      "PARTIAL_TEXT",
+      "RECONSTRUCTED",
+      "REFERENCED",
+      "SUMMARY_ONLY"
+    ],
+    "all_hypotheses_have_counter_evidence": true,
+    "all_8_queries_returned_results": true,
+    "restricted_indigenous_record_present": true
+  }
+}

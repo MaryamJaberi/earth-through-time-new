@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://global-narrative-atlas.org/schemas/narrative_record_v1.schema.json",
+  "title": "Global Narrative Atlas — Story Variant Submission Schema v1.0",
+  "description": "Validation contract for Research CMS, FastAPI endpoints, and AI-assisted Draft extraction pipelines.",
+  "type": "object",
+  "required": [
+    "canonical_title_en",
+    "narrative_family_code",
+    "summary_en",
+    "text_completeness",
+    "genre_codes",
+    "evidence_grade",
+    "confidence_profile",
+    "access_level",
+    "research_status",
+    "ai_assisted"
+  ],
+  "properties": {
+    "project_code": {
+      "type": "string",
+      "pattern": "^VAR-[0-9]{6}$"
+    },
+    "narrative_family_code": {
+      "type": "string",
+      "pattern": "^NAR-[0-9]{6}$"
+    },
+    "canonical_title_en": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 300
+    },
+    "local_title": {
+      "type": ["string", "null"],
+      "maxLength": 300
+    },
+    "original_language_iso639_3": {
+      "type": ["string", "null"]
+    },
+    "text_completeness": {
+      "type": "string",
+      "enum": [
+        "COMPLETE_TEXT",
+        "PARTIAL_TEXT",
+        "SUMMARY_ONLY",
+        "REFERENCED",
+        "LOST_NARRATIVE",
+        "RECONSTRUCTED"
+      ]
+    },
+    "documentation_status_note": {
+      "type": ["string", "null"]
+    },
+    "summary_en": {
+      "type": "string",
+      "minLength": 20
+    },
+    "original_full_text": {
+      "type": ["string", "null"]
+    },
+    "genre_codes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^GEN-[0-9]{2}(\\.[0-9]+)*$"
+      }
+    },
+    "theme_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^THM-[0-9]{2}$"
+      }
+    },
+    "motif_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^MOT-[0-9]{4,5}$"
+      }
+    },
+    "belief_status_code": {
+      "type": ["string", "null"],
+      "pattern": "^BEL-0[1-8]$"
+    },
+    "temporal_layers": {
+      "type": "object",
+      "properties": {
+        "historical_period_label": {"type": ["string", "null"]},
+        "periodo_uri": {"type": ["string", "null"]},
+        "local_calendar_date": {"type": ["string", "null"]},
+        "estimated_origin_bce_ce": {
+          "type": ["array", "null"],
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"type": "integer"}
+        },
+        "earliest_written_bce_ce": {
+          "type": ["array", "null"],
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"type": "integer"}
+        },
+        "earliest_oral_doc_bce_ce": {
+          "type": ["array", "null"],
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"type": "integer"}
+        },
+        "manuscript_date_bce_ce": {
+          "type": ["array", "null"],
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"type": "integer"}
+        },
+        "publication_year": {"type": ["integer", "null"]}
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_code", "page_folio_section"],
+        "properties": {
+          "source_code": {"type": "string", "pattern": "^SRC-[0-9]{6}$"},
+          "page_folio_section": {"type": "string", "minLength": 1},
+          "is_primary_attestation": {"type": "boolean"}
+        }
+      }
+    },
+    "evidence_grade": {
+      "type": "string",
+      "enum": ["A", "B", "C", "D", "U"]
+    },
+    "confidence_profile": {
+      "type": "object",
+      "required": ["source_confidence", "cultural_attribution_confidence", "chronological_confidence"],
+      "properties": {
+        "source_confidence": {"type": "string", "enum": ["HIGH", "MEDIUM", "LOW", "UNCERTAIN", "DISPUTED"]},
+        "cultural_attribution_confidence": {"type": "string", "enum": ["HIGH", "MEDIUM", "LOW", "UNCERTAIN", "DISPUTED"]},
+        "chronological_confidence": {"type": "string", "enum": ["HIGH", "MEDIUM", "LOW", "UNCERTAIN", "DISPUTED"]}
+      }
+    },
+    "access_level": {
+      "type": "string",
+      "enum": ["PUBLIC", "RESTRICTED_METADATA_ONLY", "REGISTERED_SCHOLARS", "COMMUNITY_ONLY", "EMBARGOED"]
+    },
+    "community_consent": {
+      "type": "string",
+      "enum": ["NOT_APPLICABLE", "OBTAINED", "PENDING", "DECLINED", "CONDITIONAL"]
+    },
+    "sacred_sensitive_flag": {"type": "boolean"},
+    "research_status": {
+      "type": "string",
+      "enum": [
+        "DRAFT", "EXTRACTED", "SOURCE_VERIFIED", "METADATA_REVIEWED",
+        "SCHOLARLY_REVIEWED", "PUBLISHED", "DISPUTED", "SUPERSEDED", "WITHDRAWN"
+      ]
+    },
+    "ai_assisted": {"type": "boolean"},
+    "verified_by_researcher": {"type": ["string", "null"]}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "text_completeness": {"enum": ["RECONSTRUCTED", "LOST_NARRATIVE", "REFERENCED"]}
+        }
+      },
+      "then": {
+        "properties": {
+          "documentation_status_note": {"type": "string", "minLength": 5}
+        },
+        "required": ["documentation_status_note"]
+      }
+    }
+  ]
+}

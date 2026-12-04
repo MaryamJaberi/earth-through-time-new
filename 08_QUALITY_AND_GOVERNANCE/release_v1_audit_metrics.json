@@ -1,0 +1,110 @@
+{
+  "audit_timestamp_utc": "2026-12-04T12:08:04.402094+00:00",
+  "release_version": "1.0.0",
+  "gate_status": "GATE_9_PASSED_GO_LIVE_APPROVED",
+  "corpus_totals": {
+    "narrative_families": 6,
+    "story_variants": 76,
+    "sources": 61,
+    "communities": 55,
+    "motifs": 18,
+    "languages_covered": 55,
+    "hypotheses_with_counter_evidence": 11
+  },
+  "anti_bias_balance": {
+    "regions_covered": 12,
+    "min_variants_per_region": 5,
+    "max_variants_per_region": 11,
+    "mena_plus_europe_share_pct": 26.32,
+    "pilot_baseline_mena_plus_europe_share_pct": 47.6,
+    "regional_counts": {
+      "REG-01": 11,
+      "REG-02": 5,
+      "REG-03": 9,
+      "REG-04": 6,
+      "REG-05": 6,
+      "REG-06": 5,
+      "REG-07": 5,
+      "REG-08": 5,
+      "REG-09": 6,
+      "REG-10": 6,
+      "REG-11": 7,
+      "REG-12": 5
+    },
+    "religions_covered": 10,
+    "text_completeness_states": [
+      "COMPLETE_TEXT",
+      "LOST_NARRATIVE",
+      "PARTIAL_TEXT",
+      "RECONSTRUCTED",
+      "REFERENCED",
+      "SUMMARY_ONLY"
+    ]
+  },
+  "ten_principles_compliance": {
+    "P01_source_grounded": {
+      "pass": true,
+      "checked_variants": 76
+    },
+    "P02_reconstruction_lost_separation": {
+      "pass": true,
+      "special_state_records": 3
+    },
+    "P03_temporal_layer_separation": {
+      "pass": true,
+      "timeline_records": 76
+    },
+    "P04_counter_evidenced_hypotheses": {
+      "pass": true,
+      "hypotheses_audited": 11
+    },
+    "P05_sacred_belief_separation": {
+      "pass": true,
+      "belief_statuses_used": 8
+    },
+    "P06_linguistic_native_script_fidelity": {
+      "pass": true,
+      "native_title_coverage_pct": 100.0
+    },
+    "P07_four_layer_copyright_audit": {
+      "pass": true,
+      "sources_audited": 61
+    },
+    "P08_community_consent_and_restricted_access": {
+      "pass": true,
+      "restricted_record_verified": "VAR-000009"
+    },
+    "P09_uncertainty_and_confidence_grading": {
+      "pass": true,
+      "graded_variants": 76
+    },
+    "P10_ai_human_verification_and_audit": {
+      "pass": true,
+      "ai_assisted_human_verified": 76
+    }
+  },
+  "security_penetration_checks": {
+    "single_variant_endpoint": "PASS (Redacted)",
+    "list_variants_endpoint": "PASS (Zero Leak)",
+    "semantic_search_endpoint": "PASS (Zero Leak)",
+    "comparative_endpoint": "PASS (Zero Leak)",
+    "open_data_exports_json_jsonld_csv": "PASS (Zero Leak)",
+    "unauthorized_write_and_queue_blocks": "PASS (All 403)",
+    "static_path_traversal_blocks": "PASS (All 404)"
+  },
+  "load_benchmark": {
+    "total_requests": 120,
+    "concurrent_workers": 8,
+    "http_200_success_rate_pct": 100.0,
+    "errors": 0,
+    "total_duration_sec": 0.717,
+    "throughput_req_per_sec": 167.5,
+    "latency_ms": {
+      "avg": 45.79,
+      "p50": 38.4,
+      "p95": 158.66,
+      "p99": 163.49,
+      "max": 166.58
+    }
+  }
+}

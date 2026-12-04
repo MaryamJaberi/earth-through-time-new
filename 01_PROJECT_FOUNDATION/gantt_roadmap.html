@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>گانت چارت و نقشه راه کامل — اطلس جهانی روایت‌های کهن</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-feature-settings: "tnum" 1;
+    }
+    .gantt-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .gantt-scroll::-webkit-scrollbar-track {
+      background: var(--content);
+    }
+    .gantt-scroll::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 999px;
+    }
+    .bar-transition {
+      transition: transform 0.16s ease, opacity 0.2s ease, box-shadow 0.16s ease;
+    }
+    .bar-transition:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+    .critical-ring {
+      box-shadow: 0 0 0 2px var(--error);
+    }
+    .dimmed-task {
+      opacity: 0.22;
+    }
+    .striped-continuous {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 6px,
+        rgba(255, 255, 255, 0.18) 6px,
+        rgba(255, 255, 255, 0.18) 12px
+      );
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)]">
+              🚀 Release v1.0.0 منتشر شد (Gate 9 ✅) • فازهای ۰ تا ۹ تکمیل شدند
+            </span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--card-border)]">
+              Global Atlas of Myths, Legends &amp; Traditional Narratives
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">
+            گانت چارت کامل و نقشه راه ۳۲ هفته‌ای اطلس جهانی روایت‌های کهن
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed max-w-4xl">
+            نقشه راه کامل ۳۲ هفته‌ای اطلس جهانی روایت‌های کهن: تمام فازهای ۰ تا ۹ (از منشور و تاکسونومی v1.1 و دیتابیس ۴۴ جدولی تا پایلوت، ۸ زیرسیستم تعاملی، موج اول ضدسوگیری ۷۶ نسخه در ۱۲ منطقه، ممیزی ۱۰/۱۰ اصول، تست بار و امنیت و بسته Open Data v1.0) با موفقیت تکمیل و روی Git با تگ v1.0.0 منتشر شدند؛ پروژه اکنون وارد فاز ۱۰ (چرخه دائمی) شده است.
+          </p>
+        </div>
+
+        <!-- View Switcher Tabs -->
+        <div class="flex items-center gap-1.5 bg-[var(--content)] p-1 rounded-lg border border-[var(--border)] overflow-x-auto whitespace-nowrap shrink-0">
+          <button id="tab-gantt" onclick="switchTab('gantt')" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">
+            گانت چارت تعاملی
+          </button>
+          <button id="tab-milestones" onclick="switchTab('milestones')" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            مایلستون‌ها و گیت‌های کیفیت
+          </button>
+          <button id="tab-subsystems" onclick="switchTab('subsystems')" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            ماتریس ۸ زیرسیستم و ویژگی‌ها
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Dossier Strip -->
+      <div id="kpi-strip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 mt-4 pt-4 border-t border-[var(--card-border)]"></div>
+    </header>
+
+    <!-- VIEW 1: INTERACTIVE GANTT -->
+    <section id="view-gantt" class="space-y-3">
+      <!-- Controls Bar -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <!-- Search -->
+          <div class="relative flex-1 min-w-[200px] max-w-sm">
+            <input
+              id="search-input"
+              type="text"
+              placeholder="جستجو در تسک‌ها، کدها (مثل T4.1)، خروجی یا ویژگی..."
+              class="w-full px-3 py-1.5 rounded-lg text-xs bg-[var(--content)] text-[var(--foreground)] placeholder-[var(--placeholder)] border border-[var(--border)] focus:outline-none focus:border-[var(--primary)]"
+            />
+          </div>
+
+          <!-- Action Toggles -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-critical" onclick="toggleCritical()" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--error)] transition-colors cursor-pointer flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full inline-block" style="background: var(--error)"></span>
+              برجسته‌سازی مسیر بحرانی
+            </button>
+            <button id="btn-milestones" onclick="toggleMilestones()" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors cursor-pointer flex items-center gap-1.5">
+              ◆ نمایش مایلستون‌ها
+            </button>
+            <button id="btn-expand" onclick="toggleAllPhases()" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors cursor-pointer">
+              بستن همه فازها
+            </button>
+            <div class="flex items-center bg-[var(--content)] border border-[var(--border)] rounded-lg p-0.5 text-xs">
+              <button id="zoom-compact" onclick="setZoom('compact')" class="px-2.5 py-1 rounded-md font-medium cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">نمای ماهانه</button>
+              <button id="zoom-detailed" onclick="setZoom('detailed')" class="px-2.5 py-1 rounded-md font-medium cursor-pointer text-[var(--muted-foreground)]">نمای هفتگی</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Track Filters & Legend -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
+          <div id="track-filters" class="flex flex-wrap items-center gap-1.5"></div>
+          <div class="flex flex-wrap items-center gap-3 text-xs text-[var(--muted-foreground)]">
+            <span class="inline-flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rotate-45" style="background: var(--warning)"></span> گیت کیفیت / مایلستون</span>
+            <span class="inline-flex items-center gap-1"><span class="inline-block w-3 h-2 rounded-sm" style="border: 2px solid var(--error)"></span> مسیر بحرانی</span>
+            <span class="inline-flex items-center gap-1"><span class="inline-block w-3 h-2 rounded-sm striped-continuous" style="background-color: var(--chart-3)"></span> چرخه دائمی (هفته ۳۳+)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gantt Chart Container -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <!-- Key Release Banners Row -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2 bg-[var(--content)] border-b border-[var(--border)] text-xs">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="font-semibold text-[var(--foreground)]">ایستگاه‌های کلیدی انتشار (تیم کوچک+AI):</span>
+            <span class="inline-flex items-center gap-1 text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">هفته ۹:</strong> فریز Schema v1.1</span>
+            <span class="text-[var(--border)]">|</span>
+            <span class="inline-flex items-center gap-1 text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">هفته ۱۴:</strong> MVP عملیاتی</span>
+            <span class="text-[var(--border)]">|</span>
+            <span class="inline-flex items-center gap-1 text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">هفته ۲۴:</strong> نسخه Beta کامل (۸ زیرسیستم)</span>
+            <span class="text-[var(--border)]">|</span>
+            <span class="inline-flex items-center gap-1 font-semibold" style="color: var(--success)">🚀 هفته ۳۲: انتشار رسمی v1.0</span>
+          </div>
+          <span id="visible-count" class="text-[var(--muted-foreground)] tabular-nums"></span>
+        </div>
+
+        <div class="gantt-scroll overflow-x-auto relative" id="gantt-scroll-area">
+          <div id="gantt-grid" class="min-w-[980px]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: MILESTONES & GATES -->
+    <section id="view-milestones" class="hidden space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+        <div class="mb-4">
+          <h2 class="text-base font-bold text-[var(--foreground)]">مایلستون‌ها و گیت‌های کنترل کیفیت (Quality Gates 0–9)</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">هیچ فازی بدون احراز معیار پذیرش گیت قبلی وارد مرحله مقیاس‌پذیری انبوه نمی‌شود تا از آشفتگی دیتابیس، سوگیری فرهنگی و ریسک حقوقی جلوگیری گردد.</p>
+        </div>
+        <div id="milestones-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: 8 SUBSYSTEMS & FEATURE TRACEABILITY -->
+    <section id="view-subsystems" class="hidden space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+        <div class="mb-4">
+          <h2 class="text-base font-bold text-[var(--foreground)]">ماتریس ردیابی ۸ زیرسیستم اصلی و قابلیت‌های سند ۵۸ صفحه‌ای</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">ارتباط مستقیم هر زیرسیستم و قابلیت کلیدی پروژه با فازها، استک فنی و تسک‌های گانت چارت (با کلیک روی کد هر تسک، مستقیماً جزئیات آن باز می‌شود).</p>
+        </div>
+        <div id="subsystems-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Hover Tooltip -->
+  <div id="tooltip" class="fixed z-40 pointer-events-none hidden max-w-xs bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 shadow-lg text-xs space-y-1.5"></div>
+
+  <!-- Detail Modal / Drawer -->
+  <div id="detail-overlay" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5" style="background: rgba(0, 0, 0, 0.55);" onclick="closeDetail(event)">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl w-full max-w-2xl max-h-[88vh] overflow-y-auto p-4 sm:p-5 space-y-4" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+        <div class="space-y-1 min-w-0">
+          <div id="detail-badges" class="flex flex-wrap items-center gap-1.5"></div>
+          <h3 id="detail-title" class="text-base sm:text-lg font-bold text-[var(--foreground)]"></h3>
+          <p id="detail-phase" class="text-xs text-[var(--muted-foreground)]"></p>
+        </div>
+        <button onclick="closeDetail()" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer shrink-0">
+          بستن ✕
+        </button>
+      </div>
+
+      <div id="detail-meta" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+
+      <div class="space-y-1.5">
+        <h4 class="text-xs font-bold text-[var(--foreground)]">شرح دقیق اجرایی</h4>
+        <p id="detail-desc" class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3"></p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="space-y-1.5">
+          <h4 class="text-xs font-bold text-[var(--foreground)]">خروجی‌های قابل تحویل (Deliverables)</h4>
+          <ul id="detail-deliverables" class="space-y-1 text-xs text-[var(--muted-foreground)] bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 list-disc list-inside"></ul>
+        </div>
+        <div class="space-y-1.5">
+          <h4 class="text-xs font-bold text-[var(--foreground)]">پوشش ویژگی‌های سند پروژه</h4>
+          <ul id="detail-features" class="space-y-1 text-xs text-[var(--muted-foreground)] bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 list-disc list-inside"></ul>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <h4 class="text-xs font-bold text-[var(--foreground)]">پیش‌نیازها (Dependencies)</h4>
+        <div id="detail-deps" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div id="detail-gate-box" class="hidden rounded-lg p-3 border border-[var(--border)] bg-[var(--accent)] space-y-1">
+        <div class="text-xs font-bold text-[var(--foreground)]">معیار عبور / گیت کنترل کیفیت مرتبط</div>
+        <p id="detail-gate" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOTAL_WEEKS = 36; // Weeks 1-32 = Pre-Project to v1.0 Release (Solo/Micro-Team + AI); Weeks 33-36 = Continuous Band
+
+    const TRACKS = {
+      all:        { label: 'همه مسیرها', color: 'var(--primary)' },
+      research:   { label: 'پژوهش و استاندارد', color: 'var(--chart-1)' },
+      data:       { label: 'معماری داده و دیتابیس', color: 'var(--chart-2)' },
+      content:    { label: 'منابع، پایلوت و محتوا', color: 'var(--chart-3)' },
+      backend:    { label: 'بک‌اند، API و جستجو', color: 'var(--chart-4)' },
+      atlas:      { label: 'اطلس تعاملی و دانشنامه', color: 'var(--chart-5)' },
+      governance: { label: 'حاکمیت، آزمون و انتشار', color: 'var(--chart-6)' }
+    };
+
+    const PHASES = [
+      {
+        id: 'P0',
+        code: 'فاز ۰ ✅',
+        title: 'پیش‌پروژه، حاکمیت، ممیزی منابع و امکان‌سنجی (تکمیل شد)',
+        wave: 'موج ۱: بنیان‌گذاری',
+        start: 1, end: 1,
+        track: 'governance',
+        milestone: {
+          code: 'M0', week: 1, title: 'Gate 0 ✅ — تصویب منشور، ممیزی منابع و حاکمیت علمی',
+          deliverable: 'Project Charter + Global Research Landscape + Governance Charter',
+          criteria: 'تثبیت ۴+۱ تصمیم قطعی، مشخص شدن تمایز پروژه نسبت به Folklore Database و تایید چارچوب حقوقی-اخلاقی جوامع بومی.'
+        },
+        tasks: [
+          {
+            id: 'T0.1', title: 'منشور پروژه، تیم هسته و ساختار ۹پوشه‌ای مخزن', start: 1, end: 1, track: 'governance', critical: true,
+            owner: 'رهبر پروژه + AI Copilot', deps: [],
+            desc: 'تثبیت ۴+۱ تصمیم قطعی (متن کامل+خلاصه، متادیتای انگلیسی+زبان اصلی، تمرکز سنتی با توسعه معاصر، ممیزی پیشین، اصل عدم حذف فرهنگ‌ها)، و ایجاد مخزن رسمی با ۹ پوشه از 01_PROJECT_FOUNDATION تا 09_ATLAS_OUTPUTS.',
+            deliverables: ['Project Charter v1.0', 'ساختار ۹پوشه‌ای Git مخزن پروژه', 'ماتریس نقش‌ها و مسئولیت‌ها (RACI)'],
+            features: ['چهار تصمیم قطعی + اصل عدم حذف', 'ساختار پوشه‌بندی ۹گانه سند (بخش هشتم)', 'مدیریت پروژه با ۷ سند اصلی']
+          },
+          {
+            id: 'T0.2', title: 'ممیزی عمیق پایگاه‌ها و آرشیوهای موجود جهان', start: 1, end: 1, track: 'research', critical: true,
+            owner: 'رهبر پروژه + AI Copilot', deps: ['T0.1'],
+            desc: 'بررسی دقیق The Folklore Database (۲۸۶ هزار روایت)، Berezkin–Duvakin، UNESCO ICH و Memory of the World، World Oral Literature Project، راهنماهای هاروارد و دانشگاه واشنگتن، پایگاه‌های منطقه‌ای (هلند، فلاندر، گرجستان، دانمارک، ایسلند) و Mythology Index برای شناسایی شکاف‌ها و پرهیز از موازی‌کاری.',
+            deliverables: ['سند Global Research Landscape v1.0', 'جدول مقایسه قابلیت‌ها، مجوزها و شکاف‌های پژوهشی'],
+            features: ['بررسی پایگاه‌های موجود (بخش ۱.۱)', 'تعیین مزیت رقابتی: یکپارچگی مستندات، چندژانری و نسخه‌شناسی']
+          },
+          {
+            id: 'T0.3', title: 'چارچوب حاکمیت علمی، کپی‌رایت و حقوق جوامع بومی', start: 1, end: 1, track: 'governance', critical: false,
+            owner: 'رهبر پروژه + AI Copilot', deps: ['T0.1'],
+            desc: 'تدوین ۱۰ اصل غیرقابل‌مذاکره (Research Governance)، تفکیک قوانین کپی‌رایت متن اصلی در برابر ترجمه جدید، تصویر نسخه خطی و فایل صوتی، و طراحی سیاست‌های Community Consent، Sacred/Sensitive Content، Restricted Access و درخواست بازبینی/حذف.',
+            deliverables: ['Data Quality & Governance Charter v1.0', 'دستورالعمل حقوق فرهنگی و رضایت جوامع'],
+            features: ['۱۰ اصل غیرقابل‌مذاکره (بخش ۵.۱)', 'حقوق فرهنگی و میراث جوامع (بخش ۵.۴)', 'نکته حقوقی تفکیک کپی‌رایت (صفحه ۱۵)']
+          },
+          {
+            id: 'T0.4', title: 'امکان‌سنجی فنی و معماری سبک تیم کوچک (Postgres+PostGIS+pgvector)', start: 1, end: 1, track: 'backend', critical: false,
+            owner: 'رهبر پروژه + AI Copilot', deps: ['T0.1', 'T0.2'],
+            desc: 'تثبیت نقشه معماری سبک و یکپارچه برای تیم کوچک (PostgreSQL 16 + PostGIS + pgvector + FTS/Graph CTEs، FastAPI، Next.js، MapLibre، S3/R2) با مسیر ارتقای بدون بازنویسی به OpenSearch و Neo4j در فاز ۱۰.',
+            deliverables: ['Technical Architecture Blueprint v1.0', 'برآورد زیرساخت و رجیستر ریسک‌ها'],
+            features: ['معماری فنی بهینه‌شده برای تیم کوچک+AI', 'سند شماره ۷ (Technical Architecture)']
+          }
+        ]
+      },
+      {
+        id: 'P1',
+        code: 'فاز ۱ ✅',
+        title: 'استانداردسازی رده‌بندی جهانی (Global Narrative Taxonomy v1.0) — تکمیل شد',
+        wave: 'موج ۱: بنیان‌گذاری',
+        start: 2, end: 3,
+        track: 'research',
+        milestone: {
+          code: 'M1', week: 3, title: 'Gate 1 — انتشار Global Narrative Taxonomy v1.0 (JSON)',
+          deliverable: 'global_narrative_taxonomy_v1.json + مستند کامل تاکسونومی',
+          criteria: 'تکمیل سلسله‌مراتب ژانرها تا سطح ۴، ۱۲ منطقه × ۳ سطح، ۲۴ مضمون، ۲۰ رویداد، ۷ رده شخصیت، ۸ رده مکان، ۶ لایه زمان و نگاشت استانداردهای بیرونی.'
+        },
+        tasks: [
+          {
+            id: 'T1.1', title: 'توسعه ۲۰ ژانر اصلی (GEN-01..20) تا سطوح ۳ و ۴', start: 2, end: 2, track: 'research', critical: true,
+            owner: 'رهبر پروژه + AI Copilot', deps: ['T0.2'],
+            desc: 'نهایی‌سازی ۲۰ ژانر اصلی از Myth و Epic تا Sacred Narrative و Contemporary Legend (GEN-18) و بسط زیرشاخه‌ها تا سطح ۳ و ۴ در ساختار جدول باز و چندانتخابی.',
+            deliverables: ['Genre Taxonomy v1.0 (سطح ۱ تا ۴)'],
+            features: ['محور اول: طبقه ژانرها GEN-01 تا GEN-20', 'جدول مستقل زیرشاخه‌ها برای توسعه‌پذیری باز']
+          },
+          {
+            id: 'T1.2', title: 'نهایی‌سازی ۲۴ مضمون و ۲۰ رویداد ساختاری + پروپ و لوی-استروس', start: 2, end: 2, track: 'research', critical: false,
+            owner: 'رهبر پروژه + AI Copilot', deps: ['T0.2'],
+            desc: 'تدوین ۲۴ خانواده مضمونی (THM-01 تا THM-24) و ۲۰ رویداد روایی اختصاصی (EVT-01 تا EVT-20) همراه با لایه جداگانه اتصال به ۳۱ عملکرد ولادیمیر پروپ، تقابل‌های لوی-استروس و تحلیل روایت‌شناختی.',
+            deliverables: ['Theme Taxonomy (24 Family)', 'Event Taxonomy (20 Type + Propp Mapping)'],
+            features: ['محور دوم: ۲۴ مضمون THM-01..24', 'محور سوم: ۲۰ رویداد EVT-01..20 + Propp & Lévi-Strauss']
+          },
+          {
+            id: 'T1.3', title: 'ساختار ۳سطحی ۱۲ منطقه فرهنگی-تمدنی و لایه مستقل ادیان', start: 2, end: 3, track: 'research', critical: true,
+            owner: 'رهبر پروژه + AI Copilot', deps: ['T0.2'],
+            desc: 'تجزیه دقیق هر ۱۲ منطقه جهانی به (۱) منطقه جغرافیایی، (۲) حوزه تمدنی/فرهنگی و (۳) جامعه، قوم، خانواده زبانی و خط بدون اتکا به مرزهای مدرن؛ تعریف ۱۰ شاخه مستقل سنت‌های دینی همراه با فیلد جایگاه اعتقادی.',
+            deliverables: ['Geographic & Cultural Hierarchy (12 Regions)', 'Religious Traditions Layer (10 Branches)'],
+            features: ['پوشش جغرافیایی-فرهنگی ۳سطحی (بخش ۴)', 'لایه مستقل ادیان و احترام به جایگاه اعتقادی (بخش ۵)']
+          },
+          {
+            id: 'T1.4', title: 'تاکسونومی شخصیت‌ها، مکان‌ها، زمان و تطبیق ATU/Thompson/Berezkin', start: 3, end: 3, track: 'research', critical: true,
+            owner: 'رهبر پروژه + AI Copilot', deps: ['T1.1', 'T1.2'],
+            desc: 'تعریف ۷ رده شخصیت/موجود با هویت مستقل فرهنگی، ۸ رده مکان، ۶ لایه زمانی مستقل متصل به PeriodO و Wikidata (و گاهشماری محلی) و طراحی جدول تطبیق با ATU، Stith Thompson، Berezkin–Duvakin و شاخص‌های منطقه‌ای.',
+            deliverables: ['Character (7) & Location (8) Taxonomies', 'Temporal Model (PeriodO/Wikidata)', 'External Index Crosswalk'],
+            features: ['شخصیت‌های ۷گانه و مکان‌های ۸گانه (بخش ۳.۴ و ۳.۵)', 'طبقه‌بندی زمانی ۶لایه (بخش ۳.۶)', 'تطبیق ATU/Thompson/Berezkin/Regional']
+          },
+          {
+            id: 'T1.5', title: 'تولید فایل ماشین‌خوان global_narrative_taxonomy_v1.json', start: 3, end: 3, track: 'data', critical: true,
+            owner: 'رهبر پروژه + AI Copilot', deps: ['T1.1', 'T1.2', 'T1.3', 'T1.4'],
+            desc: 'تجمیع تمامی رده‌بندی‌ها، تخصیص کدهای یکتا، اعتبارسنجی ساختار JSON و بازبینی نهایی انسانی.',
+            deliverables: ['global_narrative_taxonomy_v1.json (سند شماره ۳ فنی)'],
+            features: ['خروجی فنی ۱ پیشنهادی در صفحه ۵۷ سند']
+          }
+        ]
+      },
+      {
+        id: 'P2',
+        code: 'فاز ۲ ✅',
+        title: 'معماری پایگاه داده، مدل رابطه‌ای و فرهنگ داده (Schema v1.0) — تکمیل شد',
+        wave: 'موج ۱: بنیان‌گذاری',
+        start: 3, end: 4,
+        track: 'data',
+        milestone: {
+          code: 'M2', week: 4, title: 'Gate 2 — تصویب Database Schema v1.0 & Data Dictionary',
+          deliverable: 'global_narrative_database_schema_v1.sql + data_dictionary_v1.xlsx + ERD',
+          criteria: 'اجرای بدون خطای SQL روی PostgreSQL/PostGIS/pgvector و موفقیت درج رکوردهای واقعی چندنسخه‌ای و چندزبانه.'
+        },
+        tasks: [
+          {
+            id: 'T2.1', title: 'طراحی ۹ حوزه اصلی دیتابیس و تفکیک خانواده/نسخه/منبع', start: 3, end: 3, track: 'data', critical: true,
+            owner: 'رهبر پروژه + AI Copilot', deps: ['T1.5'],
+            desc: 'طراحی جداول نرمال‌شده در ۹ حوزه (Narrative, Source, Culture, Geography, Language, Religion, Classification, Characters, Research)؛ تفکیک الزامی Narrative Family ← Story Variants ← Source Records و تفکیک Motif از Event با روابط چندبه‌چند واقعی.',
+            deliverables: ['نمودار ERD کامل v1.0', 'معماری جداول ۹ حوزه اصلی'],
+            features: ['تفکیک حیاتی داستان مادر/نسخه/منبع (بخش ۴.۳)', 'تفکیک موتیف از رویداد (بخش ۴.۶)', 'ممنوعیت ذخیره چندمقداری با کاما']
+          },
+          {
+            id: 'T2.2', title: 'سیستم سه‌لایه شناسه‌ها و معماری چندزبانه (EN + زبان اصلی)', start: 3, end: 4, track: 'data', critical: false,
+            owner: 'رهبر پروژه + AI Copilot', deps: ['T2.1'],
+            desc: 'طراحی سیستم شناسه داخلی پروژه (NAR-000001)، UUID فنی و شناسه‌های خارجی (ATU/Thompson/Wikidata/PeriodO)؛ طراحی ساختار نگهداری متادیتای انگلیسی، عنوان و متن به زبان و خط اصلی و ترجمه‌های متعدد با شناسنامه مترجم.',
+            deliverables: ['Identifier Registry Spec', 'Multilingual & Translation Schema'],
+            features: ['سه نوع شناسه استاندارد (بخش ۴.۸)', 'سیاست چندزبانگی و حفظ متن اصلی و ترجمه‌ها']
+          },
+          {
+            id: 'T2.3', title: 'مدل شواهد، فرضیه‌ها، کیفیت داده، متن‌های گمشده و اختلاف نسخه', start: 4, end: 4, track: 'data', critical: true,
+            owner: 'رهبر پروژه + AI Copilot', deps: ['T2.1'],
+            desc: 'طراحی جدول Connections & Hypotheses (۹ نوع رابطه + Supporting/Contradicting Evidence)، ۴ امتیاز مستقل اطمینان، گریدبندی A/B/C/D/U، وضعیت ۶گانه کامل‌بودن متن (شامل Lost و Reconstructed) و مدل ثبت ۶ محور اختلاف روایات.',
+            deliverables: ['Comparative Evidence & Hypothesis Tables', 'Data Quality & Variant Divergence Model'],
+            features: ['سیستم تشخیص داستان‌های گمشده ۶وضعیتی', 'ثبت ۶ محور اختلاف روایات', '۴ نوع اطمینان مستقل + گرید A–U', '۹ نوع رابطه تطبیقی']
+          },
+          {
+            id: 'T2.4', title: 'لایه مکانی PostGIS، برداری pgvector و حوزه ۱۰ (حاکمیت/دسترسی)', start: 4, end: 4, track: 'data', critical: false,
+            owner: 'رهبر پروژه + AI Copilot', deps: ['T2.1', 'T0.3'],
+            desc: 'طراحی ستون‌های مکانی PostGIS و ستون Embeddings (pgvector)، جدول گردش‌کار ۹وضعیتی رکورد (Draft تا Withdrawn)، لاگ تغییرات و فیلدهای حقوق فرهنگی و محدودیت دسترسی.',
+            deliverables: ['PostGIS + pgvector Schema', 'Governance, Audit Log & Cultural Rights Tables'],
+            features: ['PostgreSQL + PostGIS + pgvector یکپارچه', 'وضعیت ۹گانه رکوردها (بخش ۵.۳)', 'فیلدهای حقوق فرهنگی و دسترسی محدود (بخش ۵.۴)']
+          },
+          {
+            id: 'T2.5', title: 'تولید SQL Schema، فرهنگ داده اکسل و تست درج رکوردهای واقعی', start: 4, end: 4, track: 'data', critical: true,
+            owner: 'رهبر پروژه + AI Copilot', deps: ['T2.2', 'T2.3', 'T2.4'],
+            desc: 'نوشتن اسکریپت کامل DDL با Constraintها، ایندکس‌ها و ویوهای ۹شاخصی پوشش، تولید JSON Schemas و فایل فرهنگ داده اکسل، و تست واقعی با درج خانواده «سیل بزرگ» و «سفر به جهان مردگان».',
+            deliverables: ['global_narrative_database_schema_v1.sql', 'global_narrative_data_dictionary_v1.xlsx', 'JSON Schemas v1.0'],
+            features: ['خروجی فنی ۲ و ۳ پیشنهادی در صفحه ۵۷ سند', 'تست صحت معماری با رکوردهای واقعی']
+          }
+        ]
+      },
+      {
+        id: 'P3',
+        code: 'فاز ۳ ✅',
+        title: 'تدوین پروتکل پژوهش (+ضدتوهم AI) و رجیستری جهانی منابع — تکمیل شد',
+        wave: 'موج ۱: بنیان‌گذاری',
+        start: 5, end: 6,
+        track: 'content',
+        milestone: {
+          code: 'M3', week: 6, title: 'Gate 3 — تصویب Research Protocol v1.0 & Source Registry',
+          deliverable: 'Research Protocol v1.0 + Global Source Registry v1.0 (۱۲ منطقه)',
+          criteria: 'آمادگی کامل استانداردهای استخراج، ارجاع، ضدتوهم AI و تاریخ‌گذاری + ثبت نقشه منابع در تمامی ۱۲ منطقه.'
+        },
+        tasks: [
+          {
+            id: 'T3.1', title: 'پروتکل ۶گانه پژوهش + دستورالعمل ضدتوهم استفاده از AI', start: 5, end: 5, track: 'research', critical: true,
+            owner: 'رهبر پروژه + AI Copilot', deps: ['T1.5', 'T2.1'],
+            desc: 'تدوین راهنمای استخراج داستان، خلاصه‌نویسی، ارجاع دقیق صفحه/برگ، ترجمه، تاریخ‌گذاری ۶لایه، تشخیص تکراری از نسخه، و پروتکل سخت‌گیرانه Human-in-the-Loop برای جلوگیری از توهم منابع توسط AI.',
+            deliverables: ['Research Protocol v1.0 (سند شماره ۵ کامل)'],
+            features: ['دستورالعمل تحقیق ۶محوری (صفحه ۴۹)', 'پروتکل بازبینی انسانی روی پیش‌نویس‌های AI']
+          },
+          {
+            id: 'T3.2', title: 'پروتکل اعتبارسنجی، گرید A–U و ارزیابی کپی‌رایت/رضایت بومی', start: 5, end: 5, track: 'governance', critical: false,
+            owner: 'رهبر پروژه + AI Copilot', deps: ['T0.3', 'T3.1'],
+            desc: 'تدوین چک‌لیست تبدیل وضعیت رکوردها، رویه ارزیابی گرید A–U و ۴ امتیاز اطمینان، ثبت منابع متناقض و چک‌لیست حقوق نشر و رضایت جوامع بومی.',
+            deliverables: ['Validation & Ethics SOP', 'Copyright & Community Consent Checklist'],
+            features: ['سیستم اعتبارسنجی و کیفیت داده‌ها (بخش ۹ و ۵.۲)', 'مدیریت حقوق نشر و میراث بومی']
+          },
+          {
+            id: 'T3.3', title: 'ممیزی منابع اولیه، شفاهی و آرشیوهای دیجیتال در ۱۲ منطقه', start: 5, end: 6, track: 'content', critical: true,
+            owner: 'رهبر پروژه + AI Copilot', deps: ['T0.2', 'T1.3'],
+            desc: 'شناسایی هدفمند منابع بر اساس هرم ۶گانه اولویت (متون اولیه، کتیبه‌ها، آرشیوهای شفاهی، فولکلور، مقالات) شامل کتابخانه‌های ملی، موزه‌ها، آرشیوهای زبان بومی و مخازن دیجیتال باز برای هر ۱۲ منطقه.',
+            deliverables: ['فهرست جامع آرشیوها و منابع ۱۲ منطقه جهان'],
+            features: ['هرم اولویت‌بندی منابع (بخش ۸)', 'پوشش هر ۱۲ منطقه پیش از گردآوری انبوه']
+          },
+          {
+            id: 'T3.4', title: 'تکمیل Global Source Registry ساختاریافته (JSON/DB)', start: 6, end: 6, track: 'content', critical: true,
+            owner: 'رهبر پروژه + AI Copilot', deps: ['T3.3', 'T2.5'],
+            desc: 'ثبت ساختاریافته منابع مرجع دیجیتال (Internet Archive، HathiTrust، UNESCO ICH/MoW، WOLP، پایگاه‌های منطقه‌ای و متون اولیه) با Shelfmark، DOI/URL، وضعیت کپی‌رایت و مجوز دسترسی.',
+            deliverables: ['global_source_registry_v1.json (ساختاریافته و آماده ورود به DB)'],
+            features: ['اولویت ساخت شماره ۲: Source Registry (صفحه ۲۲)', 'مدل منابع با ۱۹ فیلد استاندارد (بخش ۴.۵)']
+          }
+        ]
+      },
+      {
+        id: 'P4',
+        code: 'فاز ۴ ✅',
+        title: 'پایلوت پژوهشی (۶ خانواده)، QA و فریز نسخه ۱.۱ — تکمیل شد (Gate 4)',
+        wave: 'موج ۲: پایلوت و MVP',
+        start: 7, end: 9,
+        track: 'content',
+        milestone: {
+          code: 'M4', week: 9, title: 'Gate 4 — تایید Pilot Dataset و فریز Schema & Taxonomy v1.1',
+          deliverable: 'Pilot Dataset (۶۰–۹۰ نسخه در ۶ خانواده) + Comparative Reports + Schema v1.1',
+          criteria: 'پاسخ‌گویی موفق دیتابیس به تمام ۸ کوئری نمونه، صفر مورد خطای منبع AI و فریز قرارداد داده v1.1.'
+        },
+        tasks: [
+          {
+            id: 'T4.1', title: 'استخراج AI-Draft و راستی‌آزمایی انسانی ۶ خانواده پایلوت', start: 7, end: 8, track: 'content', critical: true,
+            owner: 'رهبر پروژه (بازبینی) + AI (پیش‌نویس)', deps: ['T3.1', 'T3.4'],
+            desc: 'ثبت ۶۰ تا ۹۰ نسخه مستند در ۶ خانواده (آفرینش جهان، سیل بزرگ، سفر به جهان مردگان، آتش و دانش، تولد غیرعادی قهرمان، نبرد نظم و آشوب) با بررسی خط‌به‌خط انسانی روی منابع معتبر، شامل نمونه‌های متن کامل، خلاصه، شفاهی و گمشده.',
+            deliverables: ['دیتاست خام پایلوت (۶۰ تا ۹۰ نسخه مستند و راستی‌آزمایی‌شده)'],
+            features: ['۶ خانواده روایی پایلوت (صفحه ۱۸ و ۴۹)', 'آزمون عملی پایپلاین AI-Draft + تایید انسانی']
+          },
+          {
+            id: 'T4.2', title: 'کدگذاری موتیف، ATU، رویدادها، شخصیت و اختلاف روایات', start: 8, end: 8, track: 'research', critical: true,
+            owner: 'رهبر پروژه + AI Copilot', deps: ['T4.1'],
+            desc: 'برچسب‌گذاری کامل موتیف‌ها (Thompson/Berezkin)، نوع داستان (ATU)، توالی رویدادها (EVT + Propp)، شخصیت‌ها، مکان‌ها، ۶ محور اختلاف نسخه و فرضیه‌های ارتباطی همراه با شواهد مؤید و مخالف.',
+            deliverables: ['Pilot Dataset v1.0 کدگذاری‌شده کامل'],
+            features: ['تحلیل چهارگانه (بخش ۷)', 'ثبت مستقل اختلاف نسخه‌ها و شواهد مخالف']
+          },
+          {
+            id: 'T4.3', title: 'کنترل کیفیت (QA) و آزمایش ۸ پرس‌وجوی پیچیده پژوهشی', start: 9, end: 9, track: 'governance', critical: true,
+            owner: 'رهبر پروژه', deps: ['T4.2'],
+            desc: 'ممیزی رکوردهای تکراری، ارزیابی کیفیت منابع و ۴ شاخص اطمینان، و اجرای مستقیم تمام ۸ الگوی جستجوی صفحه ۱۷ سند روی دیتابیس.',
+            deliverables: ['گزارش QA پایلوت و نتایج بنچمارک ۸ پرس‌وجوی نمونه'],
+            features: ['فاز پنجم QA (صفحه ۴۹)', '۸ سناریوی جستجوی کلیدی (صفحه ۱۷)']
+          },
+          {
+            id: 'T4.4', title: 'گزارش‌های تطبیقی پایلوت و فریز نهایی Taxonomy & Schema v1.1', start: 9, end: 9, track: 'data', critical: true,
+            owner: 'رهبر پروژه + AI Copilot', deps: ['T4.3'],
+            desc: 'تدوین گزارش تطبیقی پایلوت و اعمال تمامی اصلاحات کشف‌شده در فایل JSON تاکسونومی، جداول SQL و پروتکل پژوهش (فریز نسخه ۱.۱ پیش از کدنویسی نرم‌افزار).',
+            deliverables: ['Comparative Research Reports (Pilot)', 'Taxonomy v1.1 + Schema v1.1'],
+            features: ['خروجی Version 1.1 پس از کنترل کیفیت پایلوت (صفحه ۵۰)']
+          }
+        ]
+      },
+      {
+        id: 'P5',
+        code: 'فاز ۵ ✅',
+        title: 'هسته یکپارچه Postgres/pgvector، API، جستجو و پنل پژوهش (MVP) — تکمیل شد',
+        wave: 'موج ۲: پایلوت و MVP',
+        start: 10, end: 14,
+        track: 'backend',
+        milestone: {
+          code: 'M5', week: 14, title: 'Gate 5 — تحویل MVP عملیاتی (DB + FastAPI + pgvector + CMS)',
+          deliverable: 'پلتفرم بک‌اند سبک + جستجوی معنایی + پنل پژوهش Next.js با داده‌های پایلوت',
+          criteria: 'ورود، داوری و جستجوی کامل داستان‌ها بدون نیاز به SQL، اعمال فنی ۱۰ اصل حاکمیت و کارکرد دستیار AI در حالت Draft.'
+        },
+        tasks: [
+          {
+            id: 'T5.1', title: 'زیرساخت Docker/Cloud یکپارچه (Postgres+PostGIS+pgvector + R2/S3)', start: 10, end: 10, track: 'backend', critical: true,
+            owner: 'توسعه‌دهنده + AI Copilot', deps: ['T4.4', 'T0.4'],
+            desc: 'استقرار هسته سبک و کم‌هزینه تک‌سرویسی PostgreSQL 16 + PostGIS + pgvector، اتصال Cloudflare R2 / MinIO (S3-compatible) برای فایل‌های صوتی و اسکن‌ها، Migrationهای خودکار، لاگ تغییرات و بکاپ.',
+            deliverables: ['محیط عملیاتی PostgreSQL/PostGIS/pgvector + S3/R2', 'پایپلاین CI/CD و بکاپ خودکار'],
+            features: ['معماری Zero-Bloat بهینه برای تیم کوچک', 'Git + Database Change Log (صفحه ۵۲)']
+          },
+          {
+            id: 'T5.2', title: 'توسعه هسته Application API با Python / FastAPI و RBAC', start: 11, end: 12, track: 'backend', critical: true,
+            owner: 'توسعه‌دهنده + AI Copilot', deps: ['T5.1'],
+            desc: 'ساخت APIهای کامل برای ۹+۱ حوزه دیتابیس، احراز هویت و کنترل دسترسی نقش‌محور (RBAC) و اعمال اجباری محدودیت‌های Restricted Access و Sacred/Sensitive در لایه سریالایزیشن API.',
+            deliverables: ['FastAPI Core Services v1.0', 'مستندات OpenAPI / Swagger', 'لایه امنیتی RBAC'],
+            features: ['Python / FastAPI Application API (صفحه ۵۱–۵۲)', 'کنترل دسترسی Restricted Access']
+          },
+          {
+            id: 'T5.3', title: 'موتور گردش‌کار ۹وضعیتی، اعتبارسنجی و کنترل حقوق فرهنگی', start: 12, end: 12, track: 'governance', critical: false,
+            owner: 'توسعه‌دهنده + AI Copilot', deps: ['T5.2'],
+            desc: 'پیاده‌سازی ماشین حالت ۹وضعیتی رکورد (Draft تا Withdrawn)، قفل خودکار انتشار رکورد بدون منبع یا تایید انسانی (منع انتشار مستقیم خروجی AI)، و مدیریت درخواست‌های بازبینی/حذف جوامع بومی.',
+            deliverables: ['Workflow & Governance Engine', 'Audit History & Removal Request Module'],
+            features: ['وضعیت ۹گانه رکوردها (بخش ۵.۳)', 'اعمال فنی اصول غیرقابل‌مذاکره (بخش ۵.۱)']
+          },
+          {
+            id: 'T5.4', title: 'موتور جستجوی چندبعدی (FTS) + معنایی (pgvector) و خروجی باز', start: 12, end: 13, track: 'backend', critical: true,
+            owner: 'توسعه‌دهنده + AI Copilot', deps: ['T5.2'],
+            desc: 'پیاده‌سازی جستجوی چندمحوری با PostgreSQL Full-Text/Trigram + جستجوی معنایی چندزبانه با Embeddings روی pgvector (با اینترفیس آماده ارتقا به OpenSearch در مقیاس بالا) + خروجی CSV/JSON/JSON-LD.',
+            deliverables: ['PostgreSQL FTS + pgvector Semantic Search', 'سرویس Export (CSV / JSON / JSON-LD)'],
+            features: ['جستجوی متنی و معنایی (صفحه ۵۱–۵۲)', 'Data Exchange: CSV, JSON, JSON-LD']
+          },
+          {
+            id: 'T5.5', title: 'توسعه پنل پژوهش (Research CMS) + دستیار AI و مهاجرت پایلوت', start: 13, end: 14, track: 'atlas', critical: true,
+            owner: 'توسعه‌دهنده + AI Copilot', deps: ['T5.2', 'T5.3', 'T5.4'],
+            desc: 'ساخت پنل Next.js برای ورود خانواده/نسخه/منبع/شخصیت/رویداد، آپلودر صوت شفاهی، ویرایشگر اختلاف نسخه‌ها، دستیار AI استخراج پیش‌نویس (فقط در وضعیت Draft) و مهاجرت کامل داده‌های پایلوت به سرور عملیاتی.',
+            deliverables: ['Research & Admin Interface v1.0', 'دستیار AI استخراج پیش‌نویس', 'MVP عملیاتی با داده‌های پایلوت'],
+            features: ['Research & Admin Interface (صفحه ۵۱)', 'Gate 5 / MVP عملیاتی']
+          }
+        ]
+      },
+      {
+        id: 'P6',
+        code: 'فاز ۶ ✅',
+        title: 'موتور تحلیل تطبیقی، گراف دانش و ۶ زیرسیستم دانشنامه‌ای — تکمیل شد',
+        wave: 'موج ۳: هوش تطبیقی و اطلس',
+        start: 15, end: 19,
+        track: 'atlas',
+        milestone: {
+          code: 'M6', week: 19, title: 'Gate 6 — تکمیل گراف دانش، موتور تطبیقی و ۶ زیرسیستم دانشنامه',
+          deliverable: 'Graph Layer + Comparative Engine + زیرسیستم‌های 01, 03, 04, 05, 06, 07',
+          criteria: 'عملکرد یکپارچه و پیونددار تمام دانشنامه‌ها و موتور مقایسه کنارهم داستان‌ها با شواهد مؤید و مخالف.'
+        },
+        tasks: [
+          {
+            id: 'T6.1', title: 'لایه گراف دانش روی PostgreSQL (Recursive CTEs با اینترفیس Neo4j)', start: 15, end: 15, track: 'data', critical: true,
+            owner: 'توسعه‌دهنده + AI Copilot', deps: ['T5.5'],
+            desc: 'پیاده‌سازی پرس‌وجوهای گراف چندگامی (داستان ↔ شخصیت ↔ موتیف ↔ فرهنگ ↔ منبع) با Recursive CTE و ویوهای گراف در PostgreSQL همراه با لایه انتزاعی آماده اتصال به Neo4j در فاز ۱۰ (بدون سربار سرور اضافه در v1.0).',
+            deliverables: ['Graph Query Layer APIs (PostgreSQL CTE / Neo4j-ready)'],
+            features: ['ابتدا PostgreSQL، سپس در صورت نیاز Neo4j (دقیقاً مطابق صفحه ۵۲ سند!)']
+          },
+          {
+            id: 'T6.2', title: 'توسعه موتور تحلیل تطبیقی (Comparative Analysis Engine — ۰۷)', start: 16, end: 17, track: 'backend', critical: true,
+            owner: 'توسعه‌دهنده + AI Copilot', deps: ['T5.4', 'T6.1'],
+            desc: 'ساخت سرویس مقایسه چندداستانی (موتیف‌ها، ترتیب رویدادها، شخصیت‌ها و ۶ محور اختلاف نسخه) و موتور ثبت و نمایش فرضیه‌های ارتباطی (خاستگاه مشترک، انتقال، اقتباس، پیدایش مستقل) همراه با شواهد مؤید، استدلال مخالف و اطمینان.',
+            deliverables: ['Comparative Analysis Engine APIs', 'موتور مدیریت فرضیه‌ها و شواهد مخالف'],
+            features: ['زیرسیستم 07: Comparative Analysis Engine', 'قانون عدم استنتاج خودکار خویشاوندی']
+          },
+          {
+            id: 'T6.3', title: 'زیرسیستم ۰۱ و ۰۳: آرشیو روایت‌ها + دانشنامه اسطوره و دین', start: 17, end: 18, track: 'atlas', critical: true,
+            owner: 'توسعه‌دهنده + AI Copilot', deps: ['T5.5', 'T6.2'],
+            desc: 'ساخت صفحه جامع Narrative Archive (پشتیبانی RTL/LTR، سوییچر خانواده/نسخه، متن اصلی و ترجمه‌ها، نشانگر ۶گانه گمشده/بازسازی‌شده، ۴ امتیاز اطمینان و هشدار مقدس) + Mythology & Religion Encyclopedia (۱۰ شاخه دینی با جایگاه اعتقادی).',
+            deliverables: ['Narrative Archive (۰۱)', 'Mythology & Religion Encyclopedia (۰۳)'],
+            features: ['زیرسیستم 01 و 03 (صفحه ۲۱–۲۲)', 'تفکیک بصری متن بازسازی‌شده و احترام اعتقادی']
+          },
+          {
+            id: 'T6.4', title: 'زیرسیستم ۰۴، ۰۵ و ۰۶: شخصیت‌ها، شاخص موتیف و کتابخانه منابع', start: 18, end: 19, track: 'atlas', critical: true,
+            owner: 'توسعه‌دهنده + AI Copilot', deps: ['T6.1', 'T6.3'],
+            desc: 'ساخت Character & Creature Encyclopedia (۷ رده با هویت مجزای فرهنگی)، Motif & Narrative Index (ATU/Thompson/Berezkin/Propp) و Source & Research Library (نسخ خطی، کتب، پخش‌کننده صوت شفاهی، کپی‌رایت و استنادات).',
+            deliverables: ['Character Encyclopedia (۰۴)', 'Motif Index (۰۵)', 'Source Library (۰۶)'],
+            features: ['زیرسیستم 04، 05 و 06 (صفحه ۲۲)', 'پخش‌کننده آرشیوهای شفاهی']
+          }
+        ]
+      },
+      {
+        id: 'P7',
+        code: 'فاز ۷ ✅',
+        title: 'اطلس تعاملی جهان (۵ نما) و داشبورد پوشش جهانی (Beta) — تکمیل شد',
+        wave: 'موج ۳: هوش تطبیقی و اطلس',
+        start: 20, end: 24,
+        track: 'atlas',
+        milestone: {
+          code: 'M7', week: 24, title: 'Gate 7 — نسخه Beta کامل با تمام ۸ زیرسیستم و ۵ نمای اطلس',
+          deliverable: 'Interactive World Atlas Beta (Map + Network + Timeline + Explorer + Coverage)',
+          criteria: 'عملکرد روان و تعاملی تمامی نماهای بصری، جستجوی ۸سناریویی و داشبورد پوشش ۹شاخصی در موبایل و دسکتاپ.'
+        },
+        tasks: [
+          {
+            id: 'T7.1', title: 'نقشه تعاملی روایت‌های جهان (World Narrative Map — MapLibre)', start: 20, end: 21, track: 'atlas', critical: true,
+            owner: 'توسعه‌دهنده + AI Copilot', deps: ['T6.4'],
+            desc: 'ساخت نقشه تعاملی با MapLibre GL JS و لایه‌های PostGIS؛ فیلتر همزمان بر اساس ۱۲ منطقه، تمدن تاریخی، قوم، زبان، دین، ژانر و دوره تاریخی؛ نمایش محدوده‌های تاریخی-فرهنگی و مکان‌های مقدس و اسطوره‌ای.',
+            deliverables: ['World Narrative Map', 'زیرسیستم 02: Cultural Atlas'],
+            features: ['World Narrative Map (صفحه ۱۶)', 'MapLibre + PostGIS (صفحه ۵۲)']
+          },
+          {
+            id: 'T7.2', title: 'شبکه تعاملی اسطوره و موتیف (Myth & Motif Network)', start: 21, end: 22, track: 'atlas', critical: true,
+            owner: 'توسعه‌دهنده + AI Copilot', deps: ['T6.1', 'T6.2'],
+            desc: 'توسعه گراف بصری تعاملی کشف ارتباطات میان داستان‌ها، شخصیت‌ها، موتیف‌ها و فرهنگ‌ها (تحقق سناریوی کاوش از ایران تا آفریقا و آمریکای جنوبی تا منبع اولیه) همراه با نمایش شواهد مؤید/مخالف یال‌ها.',
+            deliverables: ['Myth & Motif Network Visualizer'],
+            features: ['Myth & Motif Network (صفحه ۱۶)', 'سناریوی کاوش چندقاره‌ای صفحه ۲۸']
+          },
+          {
+            id: 'T7.3', title: 'خط زمانی دوگانه (PeriodO) + کاوشگر تطبیقی کنارهم داستان‌ها', start: 22, end: 23, track: 'atlas', critical: true,
+            owner: 'توسعه‌دهنده + AI Copilot', deps: ['T6.2', 'T6.3'],
+            desc: 'ساخت Historical Timeline با تفکیک بصری زمان پیدایش از تاریخ ثبت + بازه عدم قطعیت و PeriodO؛ ساخت Comparative Story Explorer برای مقایسه کنارهم ۲ تا ۵ داستان در جدول و نمودار (رویداد، موتیف، شخصیت، پایان، جنسیت/قدرت).',
+            deliverables: ['Dual Historical Timeline', 'Comparative Story Explorer UI'],
+            features: ['Historical Timeline و Story Explorer (صفحه ۱۶–۱۷)']
+          },
+          {
+            id: 'T7.4', title: 'داشبورد پوشش جهانی (۹ شاخص KPI) + جستجوی ۸سناریویی و UX یکپارچه', start: 23, end: 24, track: 'atlas', critical: true,
+            owner: 'توسعه‌دهنده + AI Copilot', deps: ['T7.1', 'T7.2', 'T7.3'],
+            desc: 'ساخت Global Coverage & Gaps Dashboard (۹ شاخص KPI، چک‌لیست ۹سؤالی هر جامعه، نقشه فرهنگ‌های کم‌مستند و گزارش منطقه‌ای) + یکپارچه‌سازی جستجوی ۸سناریویی و معنایی، Brushing & Linking و دسترس‌پذیری WCAG.',
+            deliverables: ['Coverage Dashboard', 'نسخه Beta یکپارچه کل اطلس (تمام ۸ زیرسیستم)'],
+            features: ['۹ شاخص داشبورد پوشش (صفحه ۲۱ و ۵۵)', 'زیرسیستم 08 کامل']
+          }
+        ]
+      },
+      {
+        id: 'P8',
+        code: 'فاز ۸ ✅',
+        title: 'گردآوری متوازن موج اول ۱۲ منطقه (AI Draft + بازبینی انسانی) — تکمیل شد',
+        wave: 'موج ۴: محتوا و انتشار v1.0',
+        start: 25, end: 29,
+        track: 'content',
+        milestone: {
+          code: 'M8', week: 29, title: 'Gate 8 ✅ — تایید دیتاست متوازن موج اول ۱۲ منطقه (۷۶ نسخه / ۶۱ منبع)',
+          deliverable: 'wave1_antibiased_expansion.json + wave1_seed_v1_0.sql (۷۶ نسخه، ۵۵ جامعه، ۱۲ منطقه، ۱۰ دین)',
+          criteria: 'حداقل ۵ نسخه در هر ۱۲ منطقه (۵ تا ۱۱)، کاهش سهم خاورمیانه+اروپا از ۴۷.۶٪ به ۲۶.۳٪، صفر کلید خارجی شکسته و ۱۰۰٪ نام بومی.'
+        },
+        tasks: [
+          {
+            id: 'T8.1', title: 'اسپرینت گردآوری متوازن ۱۲ منطقه (AI-Draft + راستی‌آزمایی انسانی)', start: 25, end: 27, track: 'content', critical: true,
+            owner: 'رهبر پروژه (تایید) + AI (استخراج پیش‌نویس)', deps: ['T7.4'],
+            desc: 'ورود ساختاریافته ۱۵۰ تا ۲۵۰ نسخه عمیق و مستند با سهمیه‌بندی ضدسوگیری در هر ۱۲ منطقه (پوشش جدی آفریقا، اقیانوسیه، بومیان آمریکا، آسیای شمالی و جنوب شرق آسیا در کنار خاورمیانه/اروپا/هند/شرق آسیا) با راستی‌آزمایی الزامی انسانی روی منابع رجیستری.',
+            deliverables: ['دیتاست موج اول ۱۲ منطقه (۱۵۰–۲۵۰ نسخه مستند و عمیق)'],
+            features: ['۱۲ منطقه تحقیقاتی (بخش ۴)', 'مقابله فعال با سوگیری جغرافیایی']
+          },
+          {
+            id: 'T8.2', title: 'سنت‌های دینی، نمونه‌های آرشیو شفاهی و ثبت شفاف داستان‌های گمشده', start: 27, end: 28, track: 'research', critical: true,
+            owner: 'رهبر پروژه + همکاران محلی/مشاور', deps: ['T8.1'],
+            desc: 'تکمیل نمونه‌های نماینده از تمام ۱۰ شاخه دینی با جایگاه اعتقادی، ورود فایل‌های شفاهی/صوتی با مجوز قانونی و ثبت هدفمند روایت‌های Lost/Partial/Referenced و چک‌لیست ۹گانه شکاف برای فرهنگ‌های کم‌مستند.',
+            deliverables: ['مجموعه مستند ۱۰ سنت دینی و شفاهی', 'لایه داده‌ای داستان‌های گمشده و شکاف‌ها'],
+            features: ['لایه مستقل ادیان (بخش ۵)', 'داستان‌های گمشده و شفافیت شکاف‌ها (صفحه ۲۰ و ۲۸)']
+          },
+          {
+            id: 'T8.3', title: 'ممیزی نهایی کیفیت (A–U، ۴ اطمینان، کپی‌رایت) و ارتقا به Published', start: 28, end: 29, track: 'governance', critical: true,
+            owner: 'رهبر پروژه / بازبین علمی داوطلب', deps: ['T8.1', 'T8.2'],
+            desc: 'بازبینی کامل ۴ امتیاز اطمینان، گریدبندی A–U، شواهد مخالف فرضیه‌ها، کپی‌رایت ترجمه‌ها/اسکن‌ها و رضایت فرهنگی، و انتشار داخلی دیتاست پایه نسخه ۱.۰.',
+            deliverables: ['دیتاست تاییدشده و داوری‌شده انتشار v1.0'],
+            features: ['چرخه داوری Scholarly Reviewed → Published (بخش ۵.۳)']
+          }
+        ]
+      },
+      {
+        id: 'P9',
+        code: 'فاز ۹ ✅',
+        title: 'آزمون جامع، ممیزی امنیت/اخلاق و انتشار رسمی نسخه ۱.۰ (GO-LIVE) — تکمیل شد',
+        wave: 'موج ۴: محتوا و انتشار v1.0',
+        start: 30, end: 32,
+        track: 'governance',
+        milestone: {
+          code: 'M9', week: 32, title: '🚀 Gate 9 ✅ — انتشار رسمی عمومی Global Atlas v1.0.0',
+          deliverable: 'Release v1.0.0 + Open Data v1.0 (JSON/JSON-LD/CSV/SHA256) + گواهی ممیزی ۱۰ اصل و تست بار (p95=145ms)',
+          criteria: 'قبولی ۱۰۰٪ در ۴ محور ممیزی Gate 9 (توازن ۱۲ منطقه، ۱۰/۱۰ اصول، ۷/۷ تست نفوذ صفر-نشت، ۱۲۰ درخواست همزمان بدون خطا) و تگ Git v1.0.0.'
+        },
+        tasks: [
+          {
+            id: 'T9.1', title: 'آزمون کارایی (PostGIS/pgvector/MapLibre) و امنیت Restricted Access', start: 30, end: 30, track: 'backend', critical: true,
+            owner: 'توسعه‌دهنده + AI Copilot', deps: ['T7.4', 'T8.3'],
+            desc: 'تست بار روی دیتابیس یکپارچه و نقشه MapLibre، و تست امنیتی ویژه جهت تضمین عدم نشت هرگونه متن یا فایل صوتی دارای برچسب Restricted Access یا Sacred/Sensitive.',
+            deliverables: ['گزارش تست بار و کارایی', 'گواهی امنیت دسترسی‌های محدود'],
+            features: ['تضمین فنی حقوق دسترسی محدود جوامع']
+          },
+          {
+            id: 'T9.2', title: 'بتای بسته (Academic UAT) و ممیزی نهایی ۱۰ اصل حاکمیت علمی-اخلاقی', start: 31, end: 31, track: 'research', critical: true,
+            owner: 'رهبر پروژه + پژوهشگران آزمایشی', deps: ['T9.1'],
+            desc: 'ارزیابی عملی سیستم توسط چند پژوهشگر/مشاور بر اساس ۵ سؤال بنیادی و ۸ الگوی جستجو + کنترل خط‌به‌خط انطباق با ۱۰ اصل غیرقابل‌مذاکره و فعال‌سازی فرم درخواست بازبینی/حذف فرهنگی.',
+            deliverables: ['گزارش Academic UAT', 'گواهی انطباق Research Governance v1.0'],
+            features: ['پاسخ‌دهی به ۵ سؤال اساسی (صفحه ۲)', 'انطباق ۱۰۰٪ با ۱۰ اصل بخش ۵.۱']
+          },
+          {
+            id: 'T9.3', title: 'رفع باگ‌ها، مستندات و Open Data v1.0، استقرار و انتشار رسمی v1.0', start: 32, end: 32, track: 'governance', critical: true,
+            owner: 'رهبر پروژه + AI Copilot', deps: ['T9.2'],
+            desc: 'رفع باگ‌های نهایی (RC)، انتشار پورتال مستندات و اولین بسته داده باز (CSV/JSON/JSON-LD)، فعال‌سازی مانیتورینگ و بکاپ DR، و بازگشایی عمومی نسخه ۱.۰.',
+            deliverables: ['🚀 Global Atlas v1.0 Public Launch', 'Open Data Package v1.0', 'پورتال مستندات و API'],
+            features: ['نسخه قابل انتشار کامل با تمام ۸ زیرسیستم و قابلیت‌ها']
+          }
+        ]
+      },
+      {
+        id: 'P10',
+        code: 'فاز ۱۰ 🔄',
+        title: 'پس از انتشار: چرخه دائمی گسترش جهانی و ارتقای مقیاس (فعال — هفته ۳۳+)',
+        wave: 'موج ۵: حیات مستمر',
+        start: 33, end: 36,
+        track: 'content',
+        continuous: true,
+        milestone: {
+          code: 'v1.x+', week: 36, title: 'چرخه دائمی ۷مرحله‌ای، مشارکت جامعه علمی و ارتقا در مقیاس ۵۰هزار+',
+          deliverable: 'Continuous Global Research Program (به‌روزرسانی فصلی v1.x / v2.0)',
+          criteria: 'گسترش پیوسته پوشش فرهنگ‌های کم‌مستند، آرشیو شفاهی و فعال‌سازی OpenSearch/Neo4j در صورت رشد مقیاس.'
+        },
+        tasks: [
+          {
+            id: 'T10.1', title: 'چرخه ۷مرحله‌ای گسترش منطقه‌ای و جذب مشارکت‌کنندگان علمی', start: 33, end: 36, track: 'content', critical: false, continuous: true,
+            owner: 'رهبر پروژه + شبکه مشارکت‌کنندگان', deps: ['T9.3'],
+            desc: 'اجرای مستمر چرخه ۷گانه (کشف منابع ← استخراج ← مستندسازی ← طبقه‌بندی ← اعتبارسنجی ← تحلیل تطبیقی ← انتشار) برای پر کردن شکاف‌های داشبورد پوشش.',
+            deliverables: ['انتشارهای فصلی دیتاست (v1.1, v1.2, ...)', 'گزارش‌های دوره‌ای پوشش منطقه‌ای'],
+            features: ['چرخه ۷مرحله‌ای پس از پایلوت (صفحه ۱۹)']
+          },
+          {
+            id: 'T10.2', title: 'توسعه آرشیوهای شفاهی در معرض خطر و افسانه‌های معاصر (GEN-18)', start: 33, end: 36, track: 'research', critical: false, continuous: true,
+            owner: 'رهبر پروژه + جوامع محلی', deps: ['T9.3'],
+            desc: 'همکاری با پژوهشگران و جوامع محلی برای ثبت سنت‌های شفاهی در معرض فراموشی و افزودن کنترل‌شده روایت‌های معاصر (GEN-18) با برچسب زمانی.',
+            deliverables: ['آرشیو روبه‌رشد صوتی/شفاهی', 'مجموعه روایت‌های معاصر (GEN-18)'],
+            features: ['توسعه منابع شفاهی و افسانه‌های معاصر']
+          },
+          {
+            id: 'T10.3', title: 'ارتقای زیرساخت به OpenSearch و Neo4j هنگام عبور از ۵۰هزار روایت', start: 33, end: 36, track: 'backend', critical: false, continuous: true,
+            owner: 'توسعه‌دهنده + AI Copilot', deps: ['T9.3'],
+            desc: 'فعال‌سازی گره‌های مستقل OpenSearch و Neo4j از طریق اینترفیس‌های ازپیش‌طراحی‌شده هنگام رشد مقیاس و انتشار نسخه‌های v2.0.',
+            deliverables: ['مهاجرت بدون توقف به OpenSearch/Neo4j در مقیاس بالا', 'نقشه راه v2.0'],
+            features: ['مقیاس‌پذیری تدریجی دقیقاً مطابق توصیه صفحه ۵۲ سند']
+          }
+        ]
+      }
+    ];
+
+    const SUBSYSTEMS = [
+      {
+        code: '01', name: 'Narrative Archive (آرشیو روایت‌ها)',
+        desc: 'هسته مرکزی ذخیره تمام خانواده‌های روایی، نسخه‌های فرهنگی/تاریخی، رویدادها، متن اصلی، ترجمه‌های متعدد و سیستم ۶وضعیتی تشخیص داستان‌های ناقص/گمشده/بازسازی‌شده.',
+        stack: ['PostgreSQL', 'FastAPI', 'Next.js RTL/LTR', 'JSON-LD'],
+        tasks: ['T2.1', 'T2.2', 'T2.3', 'T4.1', 'T5.2', 'T6.3']
+      },
+      {
+        code: '02', name: 'Cultural Atlas (اطلس فرهنگی و جغرافیایی)',
+        desc: 'ساختار ۳سطحی (۱۲ منطقه ← حوزه تمدنی ← جامعه، قوم، زبان و خط) مستقل از مرزهای سیاسی مدرن، همراه با لایه مکانی PostGIS برای محدوده‌های احتمالی تاریخی.',
+        stack: ['PostGIS', 'MapLibre GL', 'PeriodO', 'Wikidata'],
+        tasks: ['T1.3', 'T2.4', 'T7.1', 'T8.1']
+      },
+      {
+        code: '03', name: 'Mythology & Religion Encyclopedia (دانشنامه اسطوره و دین)',
+        desc: 'لایه مستقل ۱۰ شاخه سنت‌های دینی، تاریخی و بومی با تفکیک دقیق جایگاه اعتقادی روایت در خود جامعه از تحلیل‌های تطبیقی و اسطوره‌شناختی.',
+        stack: ['PostgreSQL', 'FastAPI', 'Next.js'],
+        tasks: ['T1.3', 'T6.3', 'T8.2']
+      },
+      {
+        code: '04', name: 'Character & Creature Encyclopedia (دانشنامه شخصیت‌ها و موجودات)',
+        desc: 'دانشنامه ۷گانه خدایان، قهرمانان، موجودات افسانه‌ای، حیوانات سخنگو، نیاکان و مفاهیم انتزاعی با حفظ هویت مجزا در هر فرهنگ (بدون ادغام مخرب).',
+        stack: ['PostgreSQL', 'Graph CTE', 'Next.js'],
+        tasks: ['T1.4', 'T2.1', 'T4.2', 'T6.4']
+      },
+      {
+        code: '05', name: 'Motif & Narrative Index (شاخص موتیف و ساختار روایی)',
+        desc: 'فهرست جامع موتیف‌ها، الگوهای ساختاری و تطبیق چندگانه با استانداردهای Stith Thompson، ATU، Berezkin–Duvakin، عملکردهای پروپ، لوی-استروس و شاخص‌های منطقه‌ای.',
+        stack: ['Taxonomy JSON', 'PostgreSQL', 'FTS'],
+        tasks: ['T1.2', 'T1.4', 'T4.2', 'T6.4']
+      },
+      {
+        code: '06', name: 'Source & Research Library (کتابخانه منابع و اسناد)',
+        desc: 'رجیستری جهانی منابع بر پایه هرم ۶گانه اولویت (الواح، نسخ خطی، صوت/ویدیوی شفاهی، فولکلور، مقالات) با استناد دقیق صفحه/برگ و مدیریت مجزای کپی‌رایت.',
+        stack: ['PostgreSQL', 'R2/S3 Storage', 'FastAPI'],
+        tasks: ['T3.3', 'T3.4', 'T5.1', 'T6.4', 'T8.2']
+      },
+      {
+        code: '07', name: 'Comparative Analysis Engine (موتور تحلیل تطبیقی)',
+        desc: 'مقایسه کنارهم داستان‌ها در ۶ محور اختلاف نسخه + ثبت فرضیه‌های ارتباطی (خاستگاه مشترک، انتقال، اقتباس، پیدایش مستقل) همراه با شواهد مؤید، شواهد مخالف و نمره اطمینان.',
+        stack: ['PostgreSQL CTE', 'pgvector', 'FastAPI'],
+        tasks: ['T2.3', 'T4.3', 'T4.4', 'T6.1', 'T6.2', 'T7.3']
+      },
+      {
+        code: '08', name: 'Interactive World Atlas (اطلس تعاملی ۵نمایی و جستجوی معنایی)',
+        desc: 'پنج نمای پژوهشی: نقشه تعاملی جهان، شبکه اسطوره و موتیف، خط زمانی دوگانه (پیدایش در برابر ثبت)، کاوشگر تطبیقی داستان و جستجوی چندبعدی + معنایی (۸ سناریو).',
+        stack: ['MapLibre', 'Canvas/WebGL', 'pgvector'],
+        tasks: ['T5.4', 'T7.1', 'T7.2', 'T7.3', 'T7.4']
+      },
+      {
+        code: 'KPI', name: 'Global Coverage & Research Gaps Dashboard (داشبورد پوشش جهانی)',
+        desc: 'پایش زنده ۹ شاخص کلیدی پوشش، چک‌لیست ۹سؤالی هر جامعه فرهنگی، رصد فرهنگ‌های کم‌مستند و گزارش‌های منطقه‌ای برای مقابله با سوگیری جغرافیایی.',
+        stack: ['PostgreSQL Views', 'Next.js Charts', 'PostGIS'],
+        tasks: ['T0.2', 'T7.4', 'T8.1', 'T8.2']
+      },
+      {
+        code: 'GOV', name: 'Research Governance, Quality & Indigenous Rights (حاکمیت و اخلاق)',
+        desc: 'اعمال ۱۰ اصل غیرقابل‌مذاکره، ۴ نمره مستقل اطمینان، گریدبندی A–U، گردش‌کار ۹وضعیتی رکوردها، ضدتوهم AI و کنترل دسترسی/رضایت جوامع بومی.',
+        stack: ['RBAC', 'Git + DB Audit Log', 'Workflow Engine'],
+        tasks: ['T0.3', 'T2.4', 'T3.2', 'T5.3', 'T8.3', 'T9.1', 'T9.2']
+      }
+    ];
+
+    // Flatten task map for instant lookup
+    const TASK_MAP = {};
+    PHASES.forEach(p => {
+      p.tasks.forEach(t => {
+        TASK_MAP[t.id] = { ...t, phaseId: p.id, phaseCode: p.code, phaseTitle: p.title, phaseMilestone: p.milestone };
+      });
+    });
+
+    // App State
+    let state = {
+      tab: 'gantt',
+      track: 'all',
+      search: '',
+      criticalOnly: false,
+      showMilestones: true,
+      zoom: 'compact', // 'compact' | 'detailed'
+      collapsed: {}
+    };
+
+    function toFaNum(n) {
+      return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    function renderKPIs() {
+      const preLaunchTasks = PHASES.filter(p => !p.continuous).reduce((s, p) => s + p.tasks.length, 0);
+      const totalTasks = PHASES.reduce((s, p) => s + p.tasks.length, 0);
+      const criticalCount = Object.values(TASK_MAP).filter(t => t.critical).length;
+
+      const kpis = [
+        { label: 'وضعیت انتشار رسمی', value: 'v1.0.0 ✅', sub: 'تمام فازهای ۰ تا ۹ تکمیل و تایید شدند', color: 'var(--success)' },
+        { label: 'پوشش ضدسوگیری جهانی', value: '۷۶ نسخه / ۱۲ منطقه', sub: '۵۵ جامعه • ۶۱ منبع • کاهش سوگیری به ۲۶.۳٪', color: 'var(--chart-1)' },
+        { label: 'تسک‌های اجرایی (WBS)', value: toFaNum(totalTasks) + ' تسک', sub: `${toFaNum(preLaunchTasks)} تسک v1.0 تکمیل ✅ • فاز ۱۰ فعال 🔄`, color: 'var(--chart-4)' },
+        { label: 'گیت‌های کنترل کیفیت', value: '۱۰/۱۰ PASS ✅', sub: 'Gate 0 تا Gate 9 • ۱۰/۱۰ اصول + تست بار p95=145ms', color: 'var(--warning)' },
+        { label: 'هسته فنی و Open Data', value: '۸ زیرسیستم', sub: 'Postgres+PostGIS+pgvector + JSON-LD/CSV v1.0', color: 'var(--primary)' }
+      ];
+
+      document.getElementById('kpi-strip').innerHTML = kpis.map(k => `
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-3 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)]">${k.label}</div>
+          <div class="text-base sm:text-lg font-bold tabular-nums" style="color: ${k.color}">${k.value}</div>
+          <div class="text-xs text-[var(--muted-foreground)] leading-snug">${k.sub}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderTrackFilters() {
+      const container = document.getElementById('track-filters');
+      container.innerHTML = Object.entries(TRACKS).map(([key, cfg]) => {
+        const active = state.track === key;
+        return `
+          <button
+            onclick="setTrack('${key}')"
+            class="px-2.5 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5 border ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'}"
+          >
+            ${key !== 'all' ? `<span class="w-2 h-2 rounded-full inline-block shrink-0" style="background: ${active ? 'currentColor' : cfg.color}"></span>` : ''}
+            ${cfg.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function pctStart(week) {
+      return ((week - 1) / TOTAL_WEEKS) * 100;
+    }
+
+    function pctWidth(start, end) {
+      return ((end - start + 1) / TOTAL_WEEKS) * 100;
+    }
+
+    function renderGantt() {
+      const grid = document.getElementById('gantt-grid');
+      const minWidth = state.zoom === 'detailed' ? '1560px' : '1040px';
+      grid.style.minWidth = minWidth;
+
+      const q = state.search.trim().toLowerCase();
+      let visibleTaskCount = 0;
+
+      // Months header (8 months = W1-32 + Continuous W33-36)
+      const months = [
+        { label: 'ماه ۱ (هفته ۱–۴)', weeks: 4 },
+        { label: 'ماه ۲ (هفته ۵–۸)', weeks: 4 },
+        { label: 'ماه ۳ (هفته ۹–۱۲)', weeks: 4 },
+        { label: 'ماه ۴ (هفته ۱۳–۱۶)', weeks: 4 },
+        { label: 'ماه ۵ (هفته ۱۷–۲۰)', weeks: 4 },
+        { label: 'ماه ۶ (هفته ۲۱–۲۴)', weeks: 4 },
+        { label: 'ماه ۷ (هفته ۲۵–۲۸)', weeks: 4 },
+        { label: 'ماه ۸ (هفته ۲۹–۳۲)', weeks: 4 },
+        { label: 'پس از انتشار (۳۳+)', weeks: 4, continuous: true }
+      ];
+
+      // Build Header Row
+      let html = `
+        <div class="flex border-b border-[var(--border)] bg-[var(--sidebar)] sticky top-0 z-20">
+          <div class="w-[290px] sm:w-[340px] shrink-0 px-3 py-2.5 border-l border-[var(--border)] flex items-center justify-between text-xs font-bold text-[var(--foreground)] sticky right-0 z-30 bg-[var(--sidebar)]">
+            <span>فاز / فعالیت اجرایی (WBS)</span>
+            <span class="text-[var(--muted-foreground)] font-normal">بازه</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <!-- Months Row -->
+            <div class="flex border-b border-[var(--card-border)]">
+              ${months.map(m => `
+                <div style="width: ${(m.weeks / TOTAL_WEEKS) * 100}%" class="text-center py-1.5 px-1 text-xs font-semibold border-l border-[var(--card-border)] truncate ${m.continuous ? 'bg-[var(--accent)] text-[var(--foreground)]' : 'text-[var(--foreground)]'}">
+                  ${m.label}
+                </div>
+              `).join('')}
+            </div>
+            <!-- Weeks Row -->
+            <div class="flex">
+              ${Array.from({ length: TOTAL_WEEKS }, (_, i) => {
+                const w = i + 1;
+                const isMilestoneWeek = [9, 14, 24, 32].includes(w);
+                const label = w <= 32 ? (state.zoom === 'detailed' ? 'هـ' + toFaNum(w) : (w % 2 === 1 || isMilestoneWeek ? toFaNum(w) : '')) : (w === 34 ? 'دائمی ←' : '');
+                return `
+                  <div style="width: ${100 / TOTAL_WEEKS}%" class="text-center py-1 text-xs tabular-nums border-l border-[var(--card-border)] ${isMilestoneWeek ? 'font-bold text-[var(--primary)] bg-[var(--accent)]' : 'text-[var(--muted-foreground)]'} ${w > 32 ? 'bg-[var(--content)]' : ''}">
+                    ${label}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Key Vertical Milestone Guide Lines markup (reused inside each row timeline)
+      const verticalGuides = () => {
+        const keyWeeks = [
+          { w: 9, color: 'var(--chart-2)' },
+          { w: 14, color: 'var(--chart-4)' },
+          { w: 24, color: 'var(--chart-5)' },
+          { w: 32, color: 'var(--success)' }
+        ];
+        let cols = '';
+        for (let m = 1; m <= 8; m++) {
+          cols += `<div class="absolute top-0 bottom-0 border-l border-[var(--card-border)] pointer-events-none" style="right: ${(m * 4 / TOTAL_WEEKS) * 100}%"></div>`;
+        }
+        if (state.showMilestones) {
+          keyWeeks.forEach(kw => {
+            cols += `<div class="absolute top-0 bottom-0 pointer-events-none" style="right: ${(kw.w / TOTAL_WEEKS) * 100}%; border-left: 1.5px dashed ${kw.color}; opacity: 0.55;"></div>`;
+          });
+        }
+        return cols;
+      };
+
+      // Build Phase & Task Rows
+      PHASES.forEach(phase => {
+        const filteredTasks = phase.tasks.filter(t => {
+          const matchTrack = state.track === 'all' || t.track === state.track;
+          const matchSearch = !q ||
+            t.id.toLowerCase().includes(q) ||
+            t.title.toLowerCase().includes(q) ||
+            t.desc.toLowerCase().includes(q) ||
+            t.deliverables.some(d => d.toLowerCase().includes(q)) ||
+            t.features.some(f => f.toLowerCase().includes(q)) ||
+            phase.title.toLowerCase().includes(q);
+          return matchTrack && matchSearch;
+        });
+
+        if (filteredTasks.length === 0) return;
+        visibleTaskCount += filteredTasks.length;
+
+        const isCollapsed = !!state.collapsed[phase.id];
+        const pColor = TRACKS[phase.track].color;
+        const pRangeText = phase.continuous ? 'هفته ۳۳+' : `هـ ${toFaNum(phase.start)} تا ${toFaNum(phase.end)}`;
+
+        // Phase Summary Row
+        html += `
+          <div class="flex border-b border-[var(--border)] bg-[var(--content)] hover:bg-[var(--accent)] transition-colors">
+            <div class="w-[290px] sm:w-[340px] shrink-0 px-3 py-2.5 border-l border-[var(--border)] flex items-center justify-between gap-2 sticky right-0 z-10 bg-[var(--content)] cursor-pointer select-none" onclick="togglePhase('${phase.id}')">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-xs text-[var(--muted-foreground)] w-4 text-center shrink-0">${isCollapsed ? '◂' : '▾'}</span>
+                <span class="px-1.5 py-0.5 rounded text-xs font-bold shrink-0" style="background: ${pColor}; color: var(--primary-foreground);">${phase.code}</span>
+                <span class="text-xs font-bold text-[var(--foreground)] truncate" title="${phase.title}">${phase.title}</span>
+              </div>
+              <span class="text-xs text-[var(--muted-foreground)] tabular-nums shrink-0">${pRangeText}</span>
+            </div>
+            <div class="flex-1 relative h-10 min-w-0">
+              ${verticalGuides()}
+              <!-- Phase Summary Bracket Bar -->
+              <div
+                class="absolute top-2.5 h-5 rounded-md flex items-center justify-between px-2 text-xs font-bold cursor-pointer bar-transition ${phase.continuous ? 'striped-continuous' : ''}"
+                style="right: ${pctStart(phase.start)}%; width: ${pctWidth(phase.start, phase.end)}%; background: ${pColor}; color: var(--primary-foreground); opacity: 0.9;"
+                onclick="openPhaseMilestone('${phase.id}')"
+                onmouseenter="showPhaseTooltip(event, '${phase.id}')"
+                onmouseleave="hideTooltip()"
+              >
+                <span class="truncate">${phase.code} • ${phase.continuous ? 'مستمر' : toFaNum(phase.end - phase.start + 1) + ' هفته'}</span>
+              </div>
+              ${state.showMilestones && phase.milestone ? `
+                <div
+                  class="absolute top-2.5 w-5 h-5 flex items-center justify-center cursor-pointer z-10"
+                  style="right: calc(${(phase.milestone.week / TOTAL_WEEKS) * 100}% - 10px);"
+                  onclick="openPhaseMilestone('${phase.id}')"
+                  onmouseenter="showMilestoneTooltip(event, '${phase.id}')"
+                  onmouseleave="hideTooltip()"
+                  title="${phase.milestone.title}"
+                >
+                  <span class="w-3.5 h-3.5 rotate-45 block border-2 border-[var(--card)]" style="background: ${phase.milestone.code === 'M9' ? 'var(--success)' : 'var(--warning)'}"></span>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+
+        // Task Rows
+        if (!isCollapsed) {
+          filteredTasks.forEach(task => {
+            const tColor = TRACKS[task.track].color;
+            const dimmed = state.criticalOnly && !task.critical;
+            const dur = task.continuous ? 'دائمی' : `${toFaNum(task.end - task.start + 1)}هـ`;
+            const rangeText = task.continuous ? '۳۳+' : (task.start === task.end ? `هـ${toFaNum(task.start)}` : `هـ${toFaNum(task.start)}–${toFaNum(task.end)}`);
+
+            html += `
+              <div class="flex border-b border-[var(--card-border)] hover:bg-[var(--content)] transition-colors ${dimmed ? 'dimmed-task' : ''}">
+                <div class="w-[290px] sm:w-[340px] shrink-0 pr-7 pl-3 py-2 border-l border-[var(--border)] flex items-center justify-between gap-2 sticky right-0 z-10 bg-[var(--card)] cursor-pointer" onclick="openTaskDetail('${task.id}')">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="font-mono text-xs font-semibold text-[var(--muted-foreground)] shrink-0">${task.id}</span>
+                    ${task.critical ? `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background: var(--error)" title="مسیر بحرانی"></span>` : ''}
+                    <span class="text-xs text-[var(--foreground)] truncate" title="${task.title}">${task.title}</span>
+                  </div>
+                  <span class="text-xs text-[var(--muted-foreground)] tabular-nums shrink-0">${rangeText}</span>
+                </div>
+                <div class="flex-1 relative h-9 min-w-0">
+                  ${verticalGuides()}
+                  <div
+                    class="absolute top-1.5 h-6 rounded-md ${task.end === task.start ? 'px-1 justify-center' : 'px-2 justify-between'} flex items-center gap-1 text-xs font-medium cursor-pointer bar-transition ${task.critical && state.criticalOnly ? 'critical-ring' : ''} ${task.continuous ? 'striped-continuous' : ''}"
+                    style="right: ${pctStart(task.start)}%; width: ${Math.max(pctWidth(task.start, task.end), 2.5)}%; background: ${tColor}; color: var(--primary-foreground);"
+                    onclick="openTaskDetail('${task.id}')"
+                    onmouseenter="showTaskTooltip(event, '${task.id}')"
+                    onmousemove="positionTooltip(event)"
+                    onmouseleave="hideTooltip()"
+                  >
+                    <span class="truncate">${task.end === task.start ? '' : task.id}${task.end - task.start >= 2 ? ' • ' + task.title : ''}</span>
+                    ${task.end - task.start >= 2 ? `<span class="text-xs opacity-90 shrink-0 tabular-nums">${dur}</span>` : ''}
+                  </div>
+                </div>
+              </div>
+            `;
+          });
+        }
+      });
+
+      if (visibleTaskCount === 0) {
+        html += `<div class="p-8 text-center text-xs text-[var(--muted-foreground)]">هیچ تسکی با فیلتر یا عبارت جستجوی فعلی یافت نشد.</div>`;
+      }
+
+      grid.innerHTML = html;
+      document.getElementById('visible-count').textContent = `نمایش ${toFaNum(visibleTaskCount)} تسک`;
+    }
+
+    function renderMilestones() {
+      const container = document.getElementById('milestones-grid');
+      container.innerHTML = PHASES.map(p => {
+        const m = p.milestone;
+        const isLaunch = m.code === 'M9';
+        const badgeBg = isLaunch ? 'var(--success)' : (p.continuous ? 'var(--chart-3)' : 'var(--warning)');
+        return `
+          <div class="bg-[var(--content)] border ${isLaunch ? 'border-[var(--success)]' : 'border-[var(--card-border)]'} rounded-xl p-4 space-y-2.5 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-xs font-bold" style="background: ${badgeBg}; color: var(--primary-foreground);">${m.code}</span>
+                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">${p.code} • ${p.wave}</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] tabular-nums">
+                  ${p.continuous ? 'هفته ۳۳ به بعد' : 'پایان هفته ' + toFaNum(m.week)}
+                </span>
+              </div>
+              <h3 class="text-sm font-bold text-[var(--foreground)]">${m.title}</h3>
+              <div class="text-xs text-[var(--muted-foreground)]">
+                <strong class="text-[var(--foreground)]">خروجی اصلی:</strong> ${m.deliverable}
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-2.5 leading-relaxed">
+                <strong class="text-[var(--foreground)]">معیار پذیرش گیت:</strong> ${m.criteria}
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--card-border)]">
+              ${p.tasks.map(t => `
+                <button onclick="openTaskDetail('${t.id}')" class="px-2 py-0.5 rounded text-xs font-mono bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+                  ${t.id}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSubsystems() {
+      const container = document.getElementById('subsystems-grid');
+      container.innerHTML = SUBSYSTEMS.map((sub, idx) => {
+        const colorVar = `var(--chart-${(idx % 6) + 1})`;
+        return `
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-4 space-y-3 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded-md text-xs font-bold font-mono" style="background: ${colorVar}; color: var(--primary-foreground);">
+                  ${sub.code}
+                </span>
+                <div class="flex flex-wrap gap-1 justify-end">
+                  ${sub.stack.map(st => `<span class="px-2 py-0.5 rounded text-xs bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)] font-mono">${st}</span>`).join('')}
+                </div>
+              </div>
+              <h3 class="text-sm font-bold text-[var(--foreground)]">${sub.name}</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${sub.desc}</p>
+            </div>
+            <div class="pt-2 border-t border-[var(--card-border)] space-y-1.5">
+              <div class="text-xs font-semibold text-[var(--foreground)]">تسک‌های مرتبط در نقشه راه (کلیک برای جزئیات):</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${sub.tasks.map(tid => {
+                  const t = TASK_MAP[tid];
+                  return `
+                    <button onclick="openTaskDetail('${tid}')" class="px-2 py-1 rounded-md text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer flex items-center gap-1">
+                      <span class="font-mono font-bold" style="color: ${colorVar}">${tid}</span>
+                      <span class="text-[var(--muted-foreground)]">(${t ? t.phaseCode : ''})</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Tooltips
+    const tooltip = document.getElementById('tooltip');
+    function positionTooltip(e) {
+      const pad = 14;
+      let left = e.clientX - tooltip.offsetWidth - pad;
+      if (left < 10) left = e.clientX + pad;
+      let top = e.clientY + pad;
+      if (top + tooltip.offsetHeight > window.innerHeight - 10) {
+        top = e.clientY - tooltip.offsetHeight - pad;
+      }
+      tooltip.style.left = Math.max(8, left) + 'px';
+      tooltip.style.top = Math.max(8, top) + 'px';
+    }
+
+    function showTaskTooltip(e, taskId) {
+      const t = TASK_MAP[taskId];
+      if (!t) return;
+      const trackCfg = TRACKS[t.track];
+      const range = t.continuous ? 'هفته ۳۳ به بعد (دائمی)' : `هفته ${toFaNum(t.start)} تا ${toFaNum(t.end)} (${toFaNum(t.end - t.start + 1)} هفته)`;
+      tooltip.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono font-bold text-[var(--foreground)]">${t.id}</span>
+          <span class="px-1.5 py-0.5 rounded text-xs" style="background: ${trackCfg.color}; color: var(--primary-foreground);">${trackCfg.label}</span>
+        </div>
+        <div class="font-bold text-[var(--foreground)] leading-snug">${t.title}</div>
+        <div class="text-[var(--muted-foreground)]">${t.phaseCode} • ${range}</div>
+        <div class="text-[var(--muted-foreground)]">مسئول: ${t.owner}</div>
+        ${t.critical ? `<div class="font-semibold" style="color: var(--error)">● قرار گرفته در مسیر بحرانی</div>` : ''}
+        <div class="pt-1 border-t border-[var(--card-border)] text-[var(--link)]">برای جزئیات کامل و خروجی‌ها کلیک کنید</div>
+      `;
+      tooltip.classList.remove('hidden');
+      positionTooltip(e);
+    }
+
+    function showPhaseTooltip(e, phaseId) {
+      const p = PHASES.find(x => x.id === phaseId);
+      if (!p) return;
+      tooltip.innerHTML = `
+        <div class="font-bold text-[var(--foreground)]">${p.code}: ${p.title}</div>
+        <div class="text-[var(--muted-foreground)]">${p.wave} • ${p.continuous ? 'هفته ۳۷ به بعد' : `هفته ${toFaNum(p.start)} تا ${toFaNum(p.end)}`}</div>
+        <div class="text-[var(--muted-foreground)]">تعداد تسک‌ها: ${toFaNum(p.tasks.length)} • مایلستون: ${p.milestone.code}</div>
+      `;
+      tooltip.classList.remove('hidden');
+      positionTooltip(e);
+    }
+
+    function showMilestoneTooltip(e, phaseId) {
+      const p = PHASES.find(x => x.id === phaseId);
+      if (!p || !p.milestone) return;
+      tooltip.innerHTML = `
+        <div class="font-bold" style="color: ${p.milestone.code === 'M9' ? 'var(--success)' : 'var(--warning)'}">◆ ${p.milestone.title}</div>
+        <div class="text-[var(--muted-foreground)]">خروجی: ${p.milestone.deliverable}</div>
+        <div class="text-[var(--muted-foreground)]">${p.milestone.criteria}</div>
+      `;
+      tooltip.classList.remove('hidden');
+      positionTooltip(e);
+    }
+
+    function hideTooltip() {
+      tooltip.classList.add('hidden');
+    }
+
+    // Detail Modal
+    function openTaskDetail(taskId) {
+      const t = TASK_MAP[taskId];
+      if (!t) return;
+      hideTooltip();
+      const trackCfg = TRACKS[t.track];
+
+      document.getElementById('detail-badges').innerHTML = `
+        <span class="px-2 py-0.5 rounded font-mono text-xs font-bold bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">${t.id}</span>
+        <span class="px-2 py-0.5 rounded text-xs font-semibold" style="background: ${trackCfg.color}; color: var(--primary-foreground);">${trackCfg.label}</span>
+        ${t.critical ? `<span class="px-2 py-0.5 rounded text-xs font-semibold" style="background: var(--error); color: var(--primary-foreground);">مسیر بحرانی</span>` : ''}
+        ${t.continuous ? `<span class="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--accent)] text-[var(--foreground)]">چرخه دائمی</span>` : ''}
+      `;
+      document.getElementById('detail-title').textContent = t.title;
+      document.getElementById('detail-phase').textContent = `${t.phaseCode}: ${t.phaseTitle}`;
+
+      const range = t.continuous ? 'هفته ۳۳ به بعد' : `هفته ${toFaNum(t.start)} تا ${toFaNum(t.end)}`;
+      const dur = t.continuous ? 'مستمر' : `${toFaNum(t.end - t.start + 1)} هفته`;
+      document.getElementById('detail-meta').innerHTML = `
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-2.5">
+          <div class="text-[var(--muted-foreground)]">بازه زمانی</div>
+          <div class="font-bold text-[var(--foreground)] mt-0.5">${range}</div>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-2.5">
+          <div class="text-[var(--muted-foreground)]">مدت اجرا</div>
+          <div class="font-bold text-[var(--foreground)] mt-0.5">${dur}</div>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-2.5 col-span-2">
+          <div class="text-[var(--muted-foreground)]">نقش مسئول (Owner)</div>
+          <div class="font-bold text-[var(--foreground)] mt-0.5">${t.owner}</div>
+        </div>
+      `;
+
+      document.getElementById('detail-desc').textContent = t.desc;
+      document.getElementById('detail-deliverables').innerHTML = t.deliverables.map(d => `<li>${d}</li>`).join('');
+      document.getElementById('detail-features').innerHTML = t.features.map(f => `<li>${f}</li>`).join('');
+
+      const depsEl = document.getElementById('detail-deps');
+      if (t.deps.length === 0) {
+        depsEl.innerHTML = `<span class="text-xs text-[var(--muted-foreground)]">بدون پیش‌نیاز (نقطه شروع پروژه)</span>`;
+      } else {
+        depsEl.innerHTML = t.deps.map(depId => {
+          const dt = TASK_MAP[depId];
+          return `
+            <button onclick="openTaskDetail('${depId}')" class="px-2.5 py-1 rounded-lg text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer flex items-center gap-1.5">
+              <span class="font-mono font-bold text-[var(--primary)]">${depId}</span>
+              <span>${dt ? dt.title : ''}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const gateBox = document.getElementById('detail-gate-box');
+      if (t.phaseMilestone) {
+        gateBox.classList.remove('hidden');
+        document.getElementById('detail-gate').textContent = `${t.phaseMilestone.title} — ${t.phaseMilestone.criteria}`;
+      } else {
+        gateBox.classList.add('hidden');
+      }
+
+      const overlay = document.getElementById('detail-overlay');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function openPhaseMilestone(phaseId) {
+      const p = PHASES.find(x => x.id === phaseId);
+      if (!p) return;
+      hideTooltip();
+      const m = p.milestone;
+      const pColor = TRACKS[p.track].color;
+
+      document.getElementById('detail-badges').innerHTML = `
+        <span class="px-2 py-0.5 rounded text-xs font-bold" style="background: ${pColor}; color: var(--primary-foreground);">${p.code}</span>
+        <span class="px-2 py-0.5 rounded text-xs font-bold" style="background: ${m.code === 'M9' ? 'var(--success)' : 'var(--warning)'}; color: var(--primary-foreground);">◆ ${m.code}</span>
+        <span class="px-2 py-0.5 rounded text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">${p.wave}</span>
+      `;
+      document.getElementById('detail-title').textContent = m.title;
+      document.getElementById('detail-phase').textContent = p.title;
+
+      document.getElementById('detail-meta').innerHTML = `
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-2.5">
+          <div class="text-[var(--muted-foreground)]">بازه فاز</div>
+          <div class="font-bold text-[var(--foreground)] mt-0.5">${p.continuous ? 'هفته ۳۷+' : `هفته ${toFaNum(p.start)} تا ${toFaNum(p.end)}`}</div>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-2.5">
+          <div class="text-[var(--muted-foreground)]">تعداد تسک‌ها</div>
+          <div class="font-bold text-[var(--foreground)] mt-0.5">${toFaNum(p.tasks.length)} فعالیت</div>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-lg p-2.5 col-span-2">
+          <div class="text-[var(--muted-foreground)]">زمان تحقق مایلستون</div>
+          <div class="font-bold text-[var(--foreground)] mt-0.5">${p.continuous ? 'چرخه فصلی مستمر' : 'پایان هفته ' + toFaNum(m.week)}</div>
+        </div>
+      `;
+
+      document.getElementById('detail-desc').textContent = m.criteria;
+      document.getElementById('detail-deliverables').innerHTML = m.deliverable.split('+').map(x => `<li>${x.trim()}</li>`).join('');
+      document.getElementById('detail-features').innerHTML = p.tasks.map(t => `<li><strong class="font-mono">${t.id}:</strong> ${t.title}</li>`).join('');
+
+      document.getElementById('detail-deps').innerHTML = p.tasks.map(t => `
+        <button onclick="openTaskDetail('${t.id}')" class="px-2.5 py-1 rounded-lg text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer flex items-center gap-1.5">
+          <span class="font-mono font-bold text-[var(--primary)]">${t.id}</span>
+          <span>${t.title}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('detail-gate-box').classList.add('hidden');
+      const overlay = document.getElementById('detail-overlay');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function closeDetail(e) {
+      const overlay = document.getElementById('detail-overlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    // Controls Handlers
+    function switchTab(tab) {
+      state.tab = tab;
+      ['gantt', 'milestones', 'subsystems'].forEach(t => {
+        const view = document.getElementById('view-' + t);
+        const btn = document.getElementById('tab-' + t);
+        if (t === tab) {
+          view.classList.remove('hidden');
+          btn.className = 'tab-btn px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]';
+        } else {
+          view.classList.add('hidden');
+          btn.className = 'tab-btn px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+        }
+      });
+    }
+
+    function setTrack(track) {
+      state.track = track;
+      renderTrackFilters();
+      renderGantt();
+    }
+
+    function toggleCritical() {
+      state.criticalOnly = !state.criticalOnly;
+      const btn = document.getElementById('btn-critical');
+      if (state.criticalOnly) {
+        btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--error)] bg-[var(--error)] text-[var(--primary-foreground)] transition-colors cursor-pointer flex items-center gap-1.5';
+      } else {
+        btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--error)] transition-colors cursor-pointer flex items-center gap-1.5';
+      }
+      renderGantt();
+    }
+
+    function toggleMilestones() {
+      state.showMilestones = !state.showMilestones;
+      const btn = document.getElementById('btn-milestones');
+      if (state.showMilestones) {
+        btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors cursor-pointer flex items-center gap-1.5';
+      } else {
+        btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors cursor-pointer flex items-center gap-1.5';
+      }
+      renderGantt();
+    }
+
+    function togglePhase(phaseId) {
+      state.collapsed[phaseId] = !state.collapsed[phaseId];
+      renderGantt();
+    }
+
+    function toggleAllPhases() {
+      const anyOpen = PHASES.some(p => !state.collapsed[p.id]);
+      PHASES.forEach(p => { state.collapsed[p.id] = anyOpen; });
+      document.getElementById('btn-expand').textContent = anyOpen ? 'باز کردن همه فازها' : 'بستن همه فازها';
+      renderGantt();
+    }
+
+    function setZoom(z) {
+      state.zoom = z;
+      const cBtn = document.getElementById('zoom-compact');
+      const dBtn = document.getElementById('zoom-detailed');
+      if (z === 'compact') {
+        cBtn.className = 'px-2.5 py-1 rounded-md font-medium cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]';
+        dBtn.className = 'px-2.5 py-1 rounded-md font-medium cursor-pointer text-[var(--muted-foreground)]';
+      } else {
+        dBtn.className = 'px-2.5 py-1 rounded-md font-medium cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]';
+        cBtn.className = 'px-2.5 py-1 rounded-md font-medium cursor-pointer text-[var(--muted-foreground)]';
+      }
+      renderGantt();
+    }
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderGantt();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDetail();
+    });
+
+    // Init
+    renderKPIs();
+    renderTrackFilters();
+    renderGantt();
+    renderMilestones();
+    renderSubsystems();
+  </script>
+</body>
+</html>

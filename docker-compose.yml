@@ -1,0 +1,83 @@
+# ============================================================================
+# Global Atlas of Myths, Legends & Traditional Narratives
+# Lean Production Stack (Solo / Micro-Team + AI — Phase 5 MVP)
+# Services:
+#   1. db      : PostgreSQL 16 + PostGIS 3.4 + pgvector (Unified Core Engine)
+#   2. minio   : S3-Compatible Object Storage (Oral Audio/Video, MSS Scans, Exports)
+#   3. backend : Python FastAPI Application & Governance API
+#   4. frontend: Next.js (TypeScript + Tailwind + MapLibre GL JS)
+# ============================================================================
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: gna_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-global_narrative_atlas}
+      POSTGRES_USER: ${POSTGRES_USER:-gna_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_in_production}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./03_DATABASE/global_narrative_database_schema_v1.1.sql:/docker-entrypoint-initdb.d/01_schema_v1_1.sql:ro
+      - ./06_PILOT_DATASET/pilot_seed_full.sql:/docker-entrypoint-initdb.d/02_pilot_seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-gna_admin} -d ${POSTGRES_DB:-global_narrative_atlas}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  minio:
+    image: minio/minio:latest
+    container_name: gna_minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY:-gna_minio_admin}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY:-change_me_minio_secret}
+    ports:
+      - "${S3_PORT:-9000}:9000"
+      - "${S3_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio_data:/data
+
+  backend:
+    build:
+      context: .
+      dockerfile: 07_TECHNICAL_SYSTEM/backend/Dockerfile
+    container_name: gna_backend
+    restart: unless-stopped
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-gna_admin}:${POSTGRES_PASSWORD:-change_me_in_production}@db:5432/${POSTGRES_DB:-global_narrative_atlas}
+      S3_ENDPOINT_URL: http://minio:9000
+      S3_BUCKET: ${S3_BUCKET:-gna-archives}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-gna_minio_admin}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-change_me_minio_secret}
+      API_SECRET_KEY: ${API_SECRET_KEY:-dev_secret_change_in_prod}
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      minio:
+        condition: service_started
+
+  frontend:
+    build:
+      context: ./07_TECHNICAL_SYSTEM/frontend
+      dockerfile: Dockerfile
+    container_name: gna_frontend
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:${BACKEND_PORT:-8000}/api/v1
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      - backend
+
+volumes:
+  pg_data:
+  minio_data:
