@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Myth Atlas — اطلس جهانی اسطوره‌ها و روایت‌های کهن</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1222;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-fg: #082f49;
+      --origin: #34d399;
+      --diffusion: #fbbf24;
+      --independent: #c084fc;
+      --danger: #f87171;
+      --radius: 12px;
+    }
+    body.light {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0284c7;
+      --primary-fg: #ffffff;
+      --origin: #059669;
+      --diffusion: #d97706;
+      --independent: #7c3aed;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .container { max-width: 1380px; margin: 0 auto; padding: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .subcard {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .badge-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .kpis { display: flex; flex-wrap: wrap; gap: 10px; }
+    .kpi {
+      min-width: 92px;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .kpi-val { font-size: 19px; font-weight: 800; }
+    .kpi-lbl { font-size: 11px; color: var(--muted); }
+    .pill-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--primary); }
+    button.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .tab-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .grid-map {
+      display: grid;
+      grid-template-columns: minmax(0, 1.9fr) minmax(320px, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 1024px) {
+      .grid-map { grid-template-columns: 1fr; }
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 820px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .ltr { direction: ltr; }
+    .map-box {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .inspector { max-height: 700px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 13px; }
+    h1 { margin: 4px 0; font-size: 22px; }
+    h2 { margin: 0 0 6px; font-size: 16px; }
+    h3 { margin: 0 0 6px; font-size: 14.5px; }
+    input, select, textarea {
+      font-family: inherit;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+    }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: right; }
+    th { background: var(--surface-2); color: var(--muted); font-weight: 700; }
+    .center { text-align: center; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); align-items: center; }
+    .line-sample { display: inline-block; width: 20px; height: 0; vertical-align: middle; margin-left: 5px; }
+    .toast {
+      position: fixed; bottom: 20px; left: 20px; z-index: 99;
+      background: var(--primary); color: var(--primary-fg);
+      padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 13px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    .map-node { cursor: pointer; }
+    .map-node:hover circle { filter: brightness(1.2); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header class="card header">
+      <div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="badge badge-primary">Global Myth Atlas v1.0</span>
+          <span class="badge">پایگاه داده رابطه‌ای ۱۴ جدولی (SQLite / PostgreSQL)</span>
+          <button id="theme-toggle" style="padding:2px 9px; font-size:12px;">تغییر تم (روشن/تیره)</button>
+        </div>
+        <h1>اطلس جهانی اسطوره‌ها و روایت‌های کهن</h1>
+        <div class="muted text-xs">
+          کاوش منشأ، پراکندگی جغرافیایی و تکرار داستان‌های کهن با تفکیک علمی <strong>ریشه مشترک</strong>، <strong>انتقال فرهنگی</strong> و <strong>پیدایش مستقل</strong>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div id="kpi-stories" class="kpi-val">—</div><div class="kpi-lbl">پرونده موضوعی</div></div>
+        <div class="kpi"><div id="kpi-variants" class="kpi-val">—</div><div class="kpi-lbl">نسخه روایت</div></div>
+        <div class="kpi"><div id="kpi-cultures" class="kpi-val">—</div><div class="kpi-lbl">فرهنگ و تمدن</div></div>
+        <div class="kpi"><div id="kpi-connections" class="kpi-val">—</div><div class="kpi-lbl">ارتباط مستند</div></div>
+      </div>
+    </header>
+
+    <!-- STORY SELECTOR -->
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <span class="text-xs muted" style="font-weight:700;">انتخاب پرونده پژوهشی (۱۰ موضوع سند):</span>
+      <div class="legend">
+        <span><span class="line-sample" style="border-top:2.5px solid var(--origin);"></span>ریشه مشترک (ارثی)</span>
+        <span><span class="line-sample" style="border-top:2.5px dashed var(--diffusion);"></span>انتقال فرهنگی (تماس)</span>
+        <span><span class="line-sample" style="border-top:2.5px dotted var(--independent);"></span>پیدایش مستقل / همگرایی</span>
+      </div>
+    </div>
+    <div id="story-pills" class="pill-bar"></div>
+
+    <!-- MAIN TABS -->
+    <nav class="tabs">
+      <div class="tab-group">
+        <button class="tab-btn active" data-tab="map">نقشه جغرافیایی و مسیرها</button>
+        <button class="tab-btn" data-tab="timeline">خط زمانی کهن‌ترین شواهد</button>
+        <button class="tab-btn" data-tab="search">جستجوی چندبعدی</button>
+        <button class="tab-btn" data-tab="compare">ماتریس موتیف‌ها و مقایسه</button>
+        <button class="tab-btn" data-tab="hypotheses">فرضیه‌ها و شواهد موافق/مخالف</button>
+        <button class="tab-btn" data-tab="add">+ ثبت روایت / ارتباط جدید</button>
+      </div>
+      <div class="tab-group">
+        <button class="mech-btn active" data-mech="all">همه روابط</button>
+        <button class="mech-btn" data-mech="common_origin">ریشه مشترک</button>
+        <button class="mech-btn" data-mech="diffusion">انتقال فرهنگی</button>
+        <button class="mech-btn" data-mech="independent">پیدایش مستقل</button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: MAP -->
+    <section id="view-map" class="grid-map">
+      <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <h2 id="map-heading">پراکندگی جغرافیایی روایت‌ها</h2>
+            <div id="map-desc" class="text-xs muted"></div>
+          </div>
+          <div style="display:flex; gap:6px; font-size:11.5px;">
+            <span class="badge">A: مستند</span>
+            <span class="badge">B: قوی</span>
+            <span class="badge">C: محتمل</span>
+            <span class="badge">D: فرضی</span>
+          </div>
+        </div>
+        <div class="map-box ltr">
+          <svg id="world-map" viewBox="0 0 1000 500" style="width:100%; height:auto; display:block;">
+            <defs>
+              <marker id="arr-diff" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" style="fill: var(--diffusion);"></path>
+              </marker>
+              <marker id="arr-orig" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" style="fill: var(--origin);"></path>
+              </marker>
+            </defs>
+            <g stroke="var(--border)" stroke-width="0.5" stroke-dasharray="3,4" opacity="0.45">
+              <line x1="0" y1="125" x2="1000" y2="125"/><line x1="0" y1="250" x2="1000" y2="250"/>
+              <line x1="0" y1="375" x2="1000" y2="375"/><line x1="250" y1="0" x2="250" y2="500"/>
+              <line x1="500" y1="0" x2="500" y2="500"/><line x1="750" y1="0" x2="750" y2="500"/>
+            </g>
+            <g fill="var(--surface)" stroke="var(--border)" stroke-width="1">
+              <path d="M 45,75 L 95,62 L 155,60 L 210,70 L 245,95 L 285,115 L 315,120 L 325,140 L 295,165 L 270,195 L 250,210 L 235,235 L 255,255 L 240,265 L 220,255 L 200,235 L 185,205 L 165,180 L 145,145 L 115,125 L 70,110 Z"/>
+              <path d="M 330,45 L 405,35 L 430,65 L 400,105 L 365,105 L 340,75 Z"/>
+              <path d="M 275,260 L 315,265 L 365,295 L 395,320 L 385,365 L 350,415 L 320,455 L 300,455 L 295,400 L 280,350 L 265,305 Z"/>
+              <path d="M 470,145 L 485,120 L 515,105 L 545,80 L 580,75 L 610,90 L 635,105 L 620,135 L 595,150 L 565,155 L 545,168 L 525,155 L 505,162 L 480,158 Z"/>
+              <path d="M 472,115 L 485,112 L 490,128 L 476,132 Z"/>
+              <path d="M 475,175 L 525,168 L 575,178 L 600,190 L 625,225 L 640,240 L 615,285 L 605,335 L 575,375 L 550,380 L 535,340 L 520,290 L 495,255 L 465,235 L 455,205 Z"/>
+              <path d="M 628,315 L 640,310 L 642,340 L 628,342 Z"/>
+              <path d="M 595,150 L 635,105 L 685,80 L 765,75 L 855,85 L 925,100 L 905,135 L 865,160 L 845,195 L 815,225 L 785,245 L 765,225 L 745,245 L 725,215 L 705,240 L 685,210 L 655,205 L 635,220 L 610,205 L 598,180 Z"/>
+              <path d="M 880,145 L 895,135 L 900,155 L 882,168 Z"/>
+              <path d="M 775,260 L 815,265 L 835,275 L 795,280 Z"/>
+              <path d="M 840,255 L 875,260 L 880,275 L 845,275 Z"/>
+              <path d="M 815,315 L 875,305 L 915,330 L 910,375 L 865,385 L 820,370 L 805,345 Z"/>
+              <path d="M 955,378 L 972,368 L 978,388 L 958,402 Z"/>
+            </g>
+            <g id="map-arcs"></g>
+            <g id="map-nodes"></g>
+          </svg>
+        </div>
+      </div>
+
+      <aside class="card inspector" id="inspector"></aside>
+    </section>
+
+    <!-- TAB 2: TIMELINE -->
+    <section id="view-timeline" class="card hidden">
+      <h2>خط زمانی کهن‌ترین گواه‌های مکتوب</h2>
+      <p class="text-xs muted" style="margin-top:0;">تاریخ ثبت مکتوب الزاماً تاریخ پیدایش شفاهی روایت نیست؛ نوار کم‌رنگ پیش از نشانگر نشان‌دهنده سابقه شفاهی احتمالی است.</p>
+      <div id="timeline-list" style="display:flex; flex-direction:column; gap:10px; margin-top:12px;"></div>
+    </section>
+
+    <!-- TAB 3: MULTIDIMENSIONAL SEARCH -->
+    <section id="view-search" class="card hidden">
+      <h2>جستجوی چندبعدی در کل بانک اطلاعاتی</h2>
+      <div class="grid-3" style="margin:12px 0;">
+        <div>
+          <label>جستجوی متنی (نام داستان، شخصیت، منبع، خلاصه)</label>
+          <input id="search-q" type="text" placeholder="مثلاً: اژدها، پرنده، گِل، آذرخش، ریگ‌ودا..." />
+        </div>
+        <div>
+          <label>فیلتر فرهنگ و تمدن</label>
+          <select id="search-culture"><option value="">همه فرهنگ‌ها</option></select>
+        </div>
+        <div>
+          <label>فیلتر موتیف تکرارشونده</label>
+          <select id="search-motif"><option value="">همه موتیف‌ها</option></select>
+        </div>
+      </div>
+      <div id="search-count" class="text-xs muted" style="margin-bottom:10px;"></div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>عنوان نسخه</th>
+              <th>پرونده</th>
+              <th>تمدن و زبان</th>
+              <th>کهن‌ترین گواه</th>
+              <th>منبع اولیه</th>
+              <th>اطمینان</th>
+            </tr>
+          </thead>
+          <tbody id="search-results"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: COMPARE & MOTIF MATRIX -->
+    <section id="view-compare" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+      <div class="card">
+        <h2>ماتریس تکرار موتیف‌ها در پرونده انتخابی</h2>
+        <div style="overflow-x:auto; margin-top:10px;">
+          <table id="motif-matrix"></table>
+        </div>
+      </div>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+          <h2>مقایسه روبه‌روی دو روایت</h2>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <select id="cmp-a" style="width:auto;"></select>
+            <span class="muted text-xs">در برابر</span>
+            <select id="cmp-b" style="width:auto;"></select>
+          </div>
+        </div>
+        <div id="cmp-body" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: HYPOTHESES -->
+    <section id="view-hypotheses" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="card">
+        <h2>فرضیه‌های ریشه‌شناسی، شواهد موافق و شواهد مخالف</h2>
+        <p class="text-xs muted" style="margin:0;">اصل بنیادین پروژه: هیچ‌گاه فرضیه را با شواهد تاریخی اشتباه نگیر.</p>
+      </div>
+      <div id="hypotheses-grid" class="grid-2"></div>
+    </section>
+
+    <!-- TAB 6: ADD VARIANT / CONNECTION -->
+    <section id="view-add" class="hidden grid-2">
+      <form id="form-variant" class="card" style="display:flex; flex-direction:column; gap:10px;">
+        <h2>ثبت نسخه روایت جدید (ذخیره مستقیم در SQLite)</h2>
+        <div class="grid-2">
+          <div><label>پرونده موضوعی *</label><select name="story_id" id="f-story" required></select></div>
+          <div><label>عنوان فارسی روایت *</label><input name="translated_title" required placeholder="مثلاً: رستم و اژدها" /></div>
+          <div><label>فرهنگ و تمدن</label><select name="culture_id" id="f-culture"></select></div>
+          <div><label>موقعیت جغرافیایی (روی نقشه)</label><select name="location_id" id="f-location"></select></div>
+          <div><label>زبان اصلی</label><select name="language_id" id="f-language"></select></div>
+          <div><label>سال تقریبی کهن‌ترین گواه (منفی = پ.م.)</label><input name="estimated_composition_year" type="number" placeholder="-800" /></div>
+          <div><label>برچسب دوره تاریخی</label><input name="estimated_composition_date" placeholder="مثلاً: حدود ۸۰۰ پ.م." /></div>
+          <div><label>سطح اطمینان علمی</label>
+            <select name="confidence_level">
+              <option value="A">A — مستند</option>
+              <option value="B" selected>B — قوی</option>
+              <option value="C">C — محتمل</option>
+              <option value="D">D — فرضی</option>
+            </select>
+          </div>
+        </div>
+        <div><label>منبع اولیه (متن، کتیبه یا کتاب معتبر)</label><input name="custom_source" placeholder="مثلاً: شاهنامه فردوسی، خوان سوم رستم" /></div>
+        <div class="grid-2">
+          <div><label>قهرمان / کنشگر</label><input name="hero_role" /></div>
+          <div><label>رقیب / هیولا</label><input name="antagonist_role" /></div>
+        </div>
+        <div><label>سطح ۱: داده مستند (خلاصه آنچه در متن اصلی آمده) *</label><textarea name="documented_level_1" rows="3" required></textarea></div>
+        <div><label>سطح ۲: تفسیر علمی</label><textarea name="interpretation_level_2" rows="2"></textarea></div>
+        <div><label>سطح ۳: فرضیه ریشه‌شناسی</label><textarea name="hypothesis_level_3" rows="2"></textarea></div>
+        <button type="submit" class="active" style="padding:10px;">ثبت در پایگاه داده</button>
+      </form>
+
+      <form id="form-connection" class="card" style="display:flex; flex-direction:column; gap:10px; align-self:start;">
+        <h2>ثبت ارتباط تطبیقی بین دو روایت</h2>
+        <div><label>پرونده موضوعی *</label><select name="story_id" id="fc-story" required></select></div>
+        <div><label>روایت مبدأ *</label><select name="source_variant_id" id="fc-src" required></select></div>
+        <div><label>روایت مقصد *</label><select name="target_variant_id" id="fc-tgt" required></select></div>
+        <div class="grid-2">
+          <div>
+            <label>نوع ارتباط *</label>
+            <select name="relationship_type" required>
+              <option value="common_origin">ریشه مشترک (ارثی)</option>
+              <option value="diffusion">انتقال فرهنگی (تماس)</option>
+              <option value="independent">پیدایش مستقل / همگرایی</option>
+            </select>
+          </div>
+          <div>
+            <label>درجه اطمینان</label>
+            <select name="confidence_level">
+              <option value="A">A — مستند</option>
+              <option value="B">B — قوی</option>
+              <option value="C" selected>C — محتمل</option>
+              <option value="D">D — فرضی</option>
+            </select>
+          </div>
+        </div>
+        <div><label>توضیح علمی و دلیل ارتباط *</label><textarea name="connection_description" rows="3" required placeholder="دلیل زبان‌شناختی، تاریخی یا ساختاری این ارتباط را بنویسید..."></textarea></div>
+        <button type="submit" class="active" style="padding:10px;">ثبت ارتباط روی نقشه</button>
+      </form>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
