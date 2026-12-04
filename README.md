@@ -47,8 +47,8 @@ No automated tests live in this repo; it is tested from outside (crawler and use
 | Doc | What it is |
 |---|---|
 | [STATUS.md](STATUS.md) | What works, what is half-done, known bugs, data locations, counts (last verified 2026-12-04) |
-| [GOALS.md](GOALS.md) | **Draft** goals proposed by Claude — not approved by Maryam |
-| [ROADMAP.md](ROADMAP.md) | Placeholder until GOALS.md is approved |
+| [GOALS.md](GOALS.md) | Goals (approved 2026-12-04) |
+| [ROADMAP.md](ROADMAP.md) | Milestones and issues with effort estimates |
 | [docs/project-brief.fa.md](docs/project-brief.fa.md) | Maryam's brief (Persian): goal, firm decisions, sources, next step |
 | [docs/claude-code-prompt.md](docs/claude-code-prompt.md) | Copy-paste starting prompt for Claude Code sessions (Persian) |
 | [prototype/README.md](prototype/README.md) | The React prototype: what it contributed, two caveats (Persian) |
