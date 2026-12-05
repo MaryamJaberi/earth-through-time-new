@@ -116,7 +116,7 @@ _Tabar's short stubs are filled, source coverage is counted, and open gaps fall 
 
 ## Myth Atlas
 
-**Priority:** 4 · **Mode:** active · **Progress:** ░░░░░░░░░░ 0% (0/16 issues closed) · **Total effort:** 100 h
+**Priority:** 4 · **Mode:** active · **Progress:** ░░░░░░░░░░ 0% (0/16 issues closed) · **Total effort:** 101 h
 
 **Direction.** One Myth Atlas built from the three imported myth projects (merge option B): the Global Myth Atlas schema is the core, the Global Narrative Atlas is mined for stories and sources as data, and the Iran-centred view is the first lens. It is published as a reproducible static export (JSON + HTML) on GitHub Pages, synced by the portfolio site like the other projects, and links to Earth Through Time for deep-time maps instead of copying it.
 
@@ -127,7 +127,7 @@ _Tabar's short stubs are filled, source coverage is counted, and open gaps fall 
 | M1 — Project set-up | 9 h | 0 h | ░░░░░░░░░░ 0% (0/3) |
 | M2 — One data core | 42 h | 0 h | ░░░░░░░░░░ 0% (0/5) |
 | M3 — Static export and Iran lens | 33 h | 0 h | ░░░░░░░░░░ 0% (0/4) |
-| M4 — Publish and sync | 16 h | 0 h | ░░░░░░░░░░ 0% (0/4) |
+| M4 — Publish and sync | 17 h | 0 h | ░░░░░░░░░░ 0% (0/4) |
 
 ```mermaid
 gantt
@@ -136,7 +136,7 @@ gantt
     axisFormat %s h
     todayMarker off
     section M1 Project set-up
-    Create repo myth-atlas-new and decide on an AI … (1h) :crit, mythatlasM11, 0, 1
+    Create the private repo myth-atlas-new  move th… (1h) :crit, mythatlasM11, 0, 1
     Scaffold myth-atlas-new  AGENTS.md  README  STA… (4h) :mythatlasM12, 1, 5
     Draft Myth Atlas GOALS.md and get it approved (4h) :mythatlasM13, 5, 9
     section M2 One data core
@@ -150,10 +150,10 @@ gantt
     Retire server-only features from the static site (4h) :mythatlasM33, 69, 73
     Add CI  rebuild on every push and check reprodu… (5h) :mythatlasM34, 73, 78
     section M4 Publish and sync
-    Add myth-atlas-new to the site's tools/sync.sh (5h) :mythatlasM41, 78, 83
-    Replace the hand-published /iran-myth-atlas/ wi… (5h) :mythatlasM42, 83, 88
-    Cross-link the Myth Atlas and Earth Through Tim… (4h) :mythatlasM43, 88, 92
-    Review the live Myth Atlas and decide on the im… (2h) :crit, mythatlasM44, 92, 94
+    Add myth-atlas-new to the site's tools/sync.sh (6h) :mythatlasM41, 78, 84
+    Replace the hand-published /iran-myth-atlas/ wi… (5h) :mythatlasM42, 84, 89
+    Cross-link the Myth Atlas and Earth Through Tim… (4h) :mythatlasM43, 89, 93
+    Review the live Myth Atlas and decide on the im… (2h) :crit, mythatlasM44, 93, 95
 ```
 
 ### Done so far
@@ -166,15 +166,16 @@ gantt
 
 ### Next (unblocked)
 
-- `M1.1` [Create repo myth-atlas-new and decide on an AI Studio bridge](https://github.com/MaryamJaberi/earth-through-time-new/issues/27) — 1 h, maryam
+- `M1.1` [Create the private repo myth-atlas-new; move these issues there](https://github.com/MaryamJaberi/earth-through-time-new/issues/27) — 1 h, maryam
 
 ### Blockers / waiting on Maryam
 
-- The new repository myth-atlas-new must be created by the owner, with a yes/no on an AI Studio bridge
+- Maryam creates the empty private repo myth-atlas-new (no AI Studio bridge for now); then the issues move there
+- Publishing a private repo through the site's sync needs a read-only token secret (Maryam)
 - The Myth Atlas goals need the owner's approval before build work starts
 - Site-side PRs (sync.sh, replacing the hand-published copy) are merged by the owner
 - The import/* branches stay as they are until the owner decides otherwise
-- `M1.1` [Create repo myth-atlas-new and decide on an AI Studio bridge](https://github.com/MaryamJaberi/earth-through-time-new/issues/27)
+- `M1.1` [Create the private repo myth-atlas-new; move these issues there](https://github.com/MaryamJaberi/earth-through-time-new/issues/27)
 - `M4.4` [Review the live Myth Atlas and decide on the import/* branches](https://github.com/MaryamJaberi/earth-through-time-new/issues/38)
 
 ### M1 — Project set-up
@@ -183,7 +184,7 @@ _The Myth Atlas has its own repository with rules, status and approved goals, so
 
 | Task | Effort | Size | Owner | Depends on | State |
 |---|---:|:-:|:-:|---|:-:|
-| `M1.1` [Create repo myth-atlas-new and decide on an AI Studio bridge](https://github.com/MaryamJaberi/earth-through-time-new/issues/27) | 1 h | S | maryam | — | ⬜ |
+| `M1.1` [Create the private repo myth-atlas-new; move these issues there](https://github.com/MaryamJaberi/earth-through-time-new/issues/27) | 1 h | S | maryam | — | ⬜ |
 | `M1.2` [Scaffold myth-atlas-new: AGENTS.md, README, STATUS, layout](https://github.com/MaryamJaberi/earth-through-time-new/issues/28) | 4 h | S | claude | [earth-through-time-new#27](https://github.com/MaryamJaberi/earth-through-time-new/issues/27) | ⬜ |
 | `M1.3` [Draft Myth Atlas GOALS.md and get it approved](https://github.com/MaryamJaberi/earth-through-time-new/issues/29) | 4 h | S | both | [earth-through-time-new#28](https://github.com/MaryamJaberi/earth-through-time-new/issues/28), [earth-through-time-new#30](https://github.com/MaryamJaberi/earth-through-time-new/issues/30) | ⬜ |
 
@@ -212,11 +213,11 @@ _A build script produces a static JSON + HTML site with no server, whose first v
 
 ### M4 — Publish and sync
 
-_/iran-myth-atlas/ on the portfolio site is produced by the sync from myth-atlas-new instead of by hand, and the Myth Atlas and Earth Through Time link to each other._ · effort 16 h
+_/iran-myth-atlas/ on the portfolio site is produced by the sync from myth-atlas-new instead of by hand, and the Myth Atlas and Earth Through Time link to each other._ · effort 17 h
 
 | Task | Effort | Size | Owner | Depends on | State |
 |---|---:|:-:|:-:|---|:-:|
-| `M4.1` [Add myth-atlas-new to the site's tools/sync.sh](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/46) | 5 h | M | claude | [earth-through-time-new#37](https://github.com/MaryamJaberi/earth-through-time-new/issues/37) | ⬜ |
+| `M4.1` [Add myth-atlas-new to the site's tools/sync.sh](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/46) | 6 h | M | claude | [earth-through-time-new#37](https://github.com/MaryamJaberi/earth-through-time-new/issues/37) | ⬜ |
 | `M4.2` [Replace the hand-published /iran-myth-atlas/ with the synced build](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/47) | 5 h | M | claude | [MaryamJaberi.github.io#46](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/46) | ⬜ |
 | `M4.3` [Cross-link the Myth Atlas and Earth Through Time; fix portfolio text](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/48) | 4 h | S | claude | [MaryamJaberi.github.io#47](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/47) | ⬜ |
 | `M4.4` [Review the live Myth Atlas and decide on the import/* branches](https://github.com/MaryamJaberi/earth-through-time-new/issues/38) | 2 h | S | maryam | [MaryamJaberi.github.io#47](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/47) | ⬜ |
